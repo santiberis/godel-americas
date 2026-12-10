@@ -1,0 +1,6 @@
+name = "godel-americas"
+version = "0.1.0"
+defaultTargets = ["GodelAmericas"]
+
+[[lean_lib]]
+name = "GodelAmericas"
