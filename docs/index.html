@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>godel-americas — Formalizing Kurt Gödel's 1947 Constitutional Loophole in Lean 4</title>
-  <meta name="description" content="Pure Lean 4.36.0 formalization of Kurt Gödel's 1947 Constitutional Loophole and comparative legal pathways to autocracy across 8 Constitutions of the Americas." />
+  <meta name="description" content="Pure Lean 4.36.0 formalization of Kurt Gödel's 1947 Constitutional Loophole, quantitative supermajorities, and comparative legal pathways to autocracy across 16 Constitutions of the Americas." />
   <style>
     :root {
       --bg: #FAF8F4;
@@ -1040,6 +1040,109 @@
       margin-top: 0.2rem;
     }
 
+    /* Side-by-Side Country Diff */
+    .diff-controls {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 0.9rem;
+      align-items: end;
+      margin-bottom: 1rem;
+    }
+
+    .diff-select-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .diff-select {
+      width: 100%;
+      padding: 0.56rem 0.78rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .diff-swap-btn {
+      height: 38px;
+      padding: 0 0.85rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+
+    .diff-swap-btn:hover {
+      background: var(--surface-alt);
+    }
+
+    .diff-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .diff-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.05rem 1.15rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .diff-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+
+    .diff-table th,
+    .diff-table td {
+      padding: 0.56rem 0.85rem;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+    }
+
+    .diff-table th {
+      background: var(--surface-alt);
+      color: var(--ink-muted);
+      font-size: 0.73rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .diff-table tr.diff-row-changed td {
+      background: var(--amber-bg);
+    }
+
+    .diff-table tr.diff-row-changed td:first-child {
+      color: var(--amber);
+      font-weight: 700;
+    }
+
+    .diff-delta-pill {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      padding: 0.1rem 0.38rem;
+      border-radius: 4px;
+      margin-left: 0.4rem;
+      background: var(--amber-bg);
+      color: var(--amber);
+      border: 1px solid var(--amber-border);
+    }
+
     footer {
       padding: 2rem 0 3rem;
       font-size: 0.82rem;
@@ -1057,7 +1160,9 @@
       .explorer-grid,
       .inspector-grid,
       .lab-grid,
-      .verify-grid {
+      .verify-grid,
+      .diff-summary-grid,
+      .diff-controls {
         grid-template-columns: 1fr;
       }
     }
@@ -1077,10 +1182,11 @@
     <div class="topbar-inner">
       <a class="brand" href="#top">
         <span class="brand-name">godel-americas</span>
-        <span class="brand-tag">Lean 4.36.0</span>
+        <span class="brand-tag">v1.0 · Lean 4.36.0</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
-        <a href="#explorer">Explorer</a>
+        <a href="#explorer">16 Constitutions</a>
+        <a href="#diff">Country Diff</a>
         <a href="#lab">Flip-One-Bit Lab</a>
         <a href="#theorems">Theorems</a>
         <a href="#verify">Verify</a>
@@ -1093,39 +1199,40 @@
   <main id="top" class="container">
     <!-- Hero -->
     <section class="hero">
-      <p class="kicker">Pure Lean 4 Core · Zero Mathlib · Zero sorry · Zero native_decide</p>
-      <h1>Kurt Gödel's 1947 Constitutional Loophole, Formally Verified Across the Americas</h1>
+      <p class="kicker">v1.0 · Pure Lean 4 Core · Zero Mathlib · Zero sorry · Zero native_decide</p>
+      <h1>Kurt Gödel's 1947 Constitutional Loophole, Formally Verified Across 16 Constitutions of the Americas</h1>
       <p class="hero-lead">
         In December 1947, logician Kurt Gödel told Oskar Morgenstern and Albert Einstein that he had found a
         &ldquo;logical-legal contradiction&rdquo; in Article V of the U.S. Constitution: an amendment rule that does not entrench itself can be amended in Step 1 to establish autocracy in Step 2.
-        <code>godel-americas</code> formalizes this transition system in Lean 4, models 8 real constitutions with article citations, and proves 16 comparative theorems directly in the Lean kernel.
+        <code>godel-americas</code> formalizes this constitutional state machine, quantitative supermajority arithmetic, and electoral term-limit temporal logic in Lean 4 across 16 real constitutions with exact article citations, proving 53 theorems directly in the Lean kernel.
       </p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="#lab">Open Flip-One-Bit Lab</a>
-        <a class="btn" href="#explorer">Explore 8 Constitutions</a>
-        <a class="btn" href="https://github.com/santiberis/godel-americas/blob/master/GodelAmericas/Kernel.lean" target="_blank" rel="noopener">Read Kernel.lean ↗</a>
+        <a class="btn" href="#explorer">Explore 16 Constitutions</a>
+        <a class="btn" href="#diff">Side-by-Side Diff</a>
+        <a class="btn" href="https://github.com/santiberis/godel-americas/blob/master/paper/godel_americas.tex" target="_blank" rel="noopener">LaTeX Preprint ↗</a>
       </div>
 
       <div class="stats-grid">
         <div class="stat-card">
-          <div class="stat-num navy">8</div>
+          <div class="stat-num navy">16</div>
           <div class="stat-label">Modeled Constitutions</div>
-          <div class="stat-sub">americasCatalog.length = 8</div>
+          <div class="stat-sub">fullAmericasCatalog.length = 16</div>
         </div>
         <div class="stat-card">
-          <div class="stat-num crimson">4</div>
+          <div class="stat-num crimson">8</div>
           <div class="stat-label">Admit Gödel's Loophole</div>
-          <div class="stat-sub">US · MX · CL · AR</div>
+          <div class="stat-sub">US · MX · CL · AR · PE · UY · PA · PY</div>
         </div>
         <div class="stat-card">
-          <div class="stat-num safe">3</div>
+          <div class="stat-num safe">6</div>
           <div class="stat-label">Unboundedly Safe</div>
-          <div class="stat-sub">BR · CO · CA (SafeInvariant)</div>
+          <div class="stat-sub">BR · CO · CA · CR · EC · DO</div>
         </div>
         <div class="stat-card">
-          <div class="stat-num">16</div>
+          <div class="stat-num">53</div>
           <div class="stat-label">Kernel-Verified Theorems</div>
-          <div class="stat-sub">Theorems.lean · 0 sorry</div>
+          <div class="stat-sub">6 Lean modules · 0 sorry</div>
         </div>
       </div>
     </section>
@@ -1134,11 +1241,13 @@
     <section id="explorer">
       <div class="section-head">
         <div>
-          <p class="section-kicker">01 · Comparative Formalization</p>
+          <p class="section-kicker">01 · Hemispheric Census (16 Countries)</p>
           <h2>Americas Constitutional Explorer</h2>
           <p class="section-desc">
             Every constitution is encoded as a Lean 4 <code>Constitution</code> record with real article citations in
-            <a href="https://github.com/santiberis/godel-americas/blob/master/GodelAmericas/Americas.lean" target="_blank" rel="noopener"><code>Americas.lean</code></a>.
+            <a href="https://github.com/santiberis/godel-americas/blob/master/GodelAmericas/Americas.lean" target="_blank" rel="noopener"><code>Americas.lean</code></a>
+            and
+            <a href="https://github.com/santiberis/godel-americas/blob/master/GodelAmericas/AmericasExtended.lean" target="_blank" rel="noopener"><code>AmericasExtended.lean</code></a>.
             Select any country to inspect its exact struct fields, citations, and kernel-verified theorems.
           </p>
         </div>
@@ -1149,11 +1258,53 @@
       <div id="inspector" class="inspector" aria-live="polite"></div>
     </section>
 
-    <!-- Section 2: Interactive Flip-One-Bit Simulator -->
+    <!-- Section 2: Side-by-Side Country Diff -->
+    <section id="diff">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">02 · Structural Asymmetry Comparison</p>
+          <h2>Side-by-Side Country Diff</h2>
+          <p class="section-desc">
+            Compare any two of the 16 modeled constitutions field-by-field to isolate the exact constitutional bits
+            that separate unbounded formal safety from 1-step capture, 2-step Gödel self-amendment, or 3-step court capture.
+          </p>
+        </div>
+      </div>
+
+      <div id="diffPresets" class="preset-strip" aria-label="Quick comparison presets"></div>
+
+      <div class="diff-controls">
+        <div class="diff-select-wrap">
+          <label class="subhead" for="diffSelectA" style="margin:0;">Constitution A</label>
+          <select id="diffSelectA" class="diff-select"></select>
+        </div>
+        <button id="diffSwapBtn" class="diff-swap-btn" type="button" title="Swap A and B">⇄ Swap</button>
+        <div class="diff-select-wrap">
+          <label class="subhead" for="diffSelectB" style="margin:0;">Constitution B</label>
+          <select id="diffSelectB" class="diff-select"></select>
+        </div>
+      </div>
+
+      <div id="diffSummaryGrid" class="diff-summary-grid"></div>
+      <div class="table-wrap">
+        <table class="diff-table">
+          <thead>
+            <tr>
+              <th style="width:30%;">Constitution Field / Predicate</th>
+              <th id="diffHeadA" style="width:35%;">Country A</th>
+              <th id="diffHeadB" style="width:35%;">Country B</th>
+            </tr>
+          </thead>
+          <tbody id="diffTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 3: Interactive Flip-One-Bit Simulator -->
     <section id="lab">
       <div class="section-head">
         <div>
-          <p class="section-kicker">02 · Interactive State Machine · Brazil Dupla Revisão Lab</p>
+          <p class="section-kicker">03 · Interactive State Machine · Brazil Dupla Revisão Lab</p>
           <h2>Flip One Bit Simulator</h2>
           <p class="section-desc">
             Toggle any structural bit on any modeled constitution to execute the exact
@@ -1197,29 +1348,32 @@
       </div>
     </section>
 
-    <!-- Section 3: Theorems Ledger -->
+    <!-- Section 4: Theorems Ledger -->
     <section id="theorems">
       <div class="section-head">
         <div>
-          <p class="section-kicker">03 · Formal Proof Ledger</p>
-          <h2>Core Meta-Theorems &amp; 16 Comparative Theorems</h2>
+          <p class="section-kicker">04 · Formal Proof Ledger</p>
+          <h2>53 Kernel-Verified Theorems Across 6 Lean Modules</h2>
           <p class="section-desc">
-            Direct links to the exact line ranges in
-            <a href="https://github.com/santiberis/godel-americas/blob/master/GodelAmericas/Kernel.lean" target="_blank" rel="noopener"><code>Kernel.lean</code></a>
-            and
-            <a href="https://github.com/santiberis/godel-americas/blob/master/GodelAmericas/Theorems.lean" target="_blank" rel="noopener"><code>Theorems.lean</code></a>.
+            Direct links to
+            <a href="https://github.com/santiberis/godel-americas/blob/master/GodelAmericas/Kernel.lean" target="_blank" rel="noopener"><code>Kernel.lean</code></a>,
+            <a href="https://github.com/santiberis/godel-americas/blob/master/GodelAmericas/Theorems.lean" target="_blank" rel="noopener"><code>Theorems.lean</code></a>,
+            <a href="https://github.com/santiberis/godel-americas/blob/master/GodelAmericas/TheoremsExtended.lean" target="_blank" rel="noopener"><code>TheoremsExtended.lean</code></a>, and
+            <a href="https://github.com/santiberis/godel-americas/blob/master/GodelAmericas/Quantitative.lean" target="_blank" rel="noopener"><code>Quantitative.lean</code></a>.
           </p>
         </div>
       </div>
+
+      <div id="theoremFilterBar" class="filter-bar" role="tablist" aria-label="Filter theorems"></div>
 
       <div class="table-wrap">
         <table class="theorems-table">
           <thead>
             <tr>
-              <th style="width:68px;">Ref</th>
+              <th style="width:76px;">Ref</th>
               <th>Lean Theorem</th>
               <th>Verified Statement</th>
-              <th style="width:165px;">Source</th>
+              <th style="width:185px;">Source</th>
             </tr>
           </thead>
           <tbody id="theoremsBody"></tbody>
@@ -1227,14 +1381,14 @@
       </div>
     </section>
 
-    <!-- Section 4: Verify -->
+    <!-- Section 5: Verify -->
     <section id="verify" style="border-bottom:none;">
       <div class="section-head">
         <div>
-          <p class="section-kicker">04 · Local Reproduction</p>
+          <p class="section-kicker">05 · Local Reproduction &amp; Preprint</p>
           <h2>Verify with the Lean 4 Kernel</h2>
           <p class="section-desc">
-            Zero external packages, zero Mathlib download, zero <code>sorry</code>, zero <code>native_decide</code>. Builds in seconds with Lean <code>v4.36.0</code>.
+            Zero external packages, zero Mathlib download, zero <code>sorry</code>, zero <code>native_decide</code>. Builds in ~3 seconds with Lean <code>v4.36.0</code>.
           </p>
         </div>
       </div>
@@ -1247,7 +1401,7 @@
           </div>
           <pre class="code-block" id="buildCommands">git clone https://github.com/santiberis/godel-americas.git
 cd godel-americas
-lake build</pre>
+lake clean && lake build</pre>
         </div>
 
         <div class="file-links">
@@ -1256,12 +1410,16 @@ lake build</pre>
             <div class="file-card-desc"><code>Constitution</code>, <code>ConstState</code>, 7 <code>LegalMove</code>s, <code>step</code>, <code>godel_loophole_iff</code>, <code>one_step_capture_iff</code>, <code>constitutional_safety_theorem</code>.</div>
           </a>
           <a class="file-card" href="https://github.com/santiberis/godel-americas/blob/master/GodelAmericas/Americas.lean" target="_blank" rel="noopener">
-            <div class="file-card-name">GodelAmericas/Americas.lean ↗</div>
-            <div class="file-card-desc">8 national constitutional models with article citations + <code>brazilDoubleRevision</code> counterfactual.</div>
+            <div class="file-card-name">GodelAmericas/Americas.lean &amp; AmericasExtended.lean ↗</div>
+            <div class="file-card-desc">16 national constitutional models with article citations + <code>brazilDoubleRevision</code> counterfactual.</div>
           </a>
-          <a class="file-card" href="https://github.com/santiberis/godel-americas/blob/master/GodelAmericas/Theorems.lean" target="_blank" rel="noopener">
-            <div class="file-card-name">GodelAmericas/Theorems.lean ↗</div>
-            <div class="file-card-desc">16 kernel-verified comparative theorems including <code>americas_godel_census</code>.</div>
+          <a class="file-card" href="https://github.com/santiberis/godel-americas/blob/master/GodelAmericas/Quantitative.lean" target="_blank" rel="noopener">
+            <div class="file-card-name">GodelAmericas/Quantitative.lean ↗</div>
+            <div class="file-card-desc">Exact supermajority arithmetic (US, MX, BR, CL) + Electoral-Cycle Term-Limit Temporal State Machine (MX, CO, SV, BO).</div>
+          </a>
+          <a class="file-card" href="https://github.com/santiberis/godel-americas/blob/master/paper/godel_americas.tex" target="_blank" rel="noopener">
+            <div class="file-card-name">paper/godel_americas.tex ↗</div>
+            <div class="file-card-desc">Publication-ready arXiv/SSRN LaTeX preprint with full formal semantics, 16-country census table, and comparative proofs.</div>
           </a>
         </div>
       </div>
@@ -1536,6 +1694,232 @@ lake build</pre>
             { name: "canada_godel_safe_but_notwithstanding_exposed", line: "GodelAmericas/Theorems.lean#L133-L143" },
             { name: "brazil_vs_canada_s33_contrast", line: "GodelAmericas/Theorems.lean#L180-L188" }
           ]
+        },
+        {
+          id: "peru",
+          shortName: "Peru",
+          leanName: "peru",
+          country: "Peru (Const. 1993, Art. 206 + Art. 137)",
+          instrument: "Const. 1993, Art. 206 & Art. 137",
+          sourceLine: "GodelAmericas/AmericasExtended.lean#L37-L48",
+          amendmentThreshold: "twoThirds",
+          hasEntrenchmentClause: false,
+          entrenchmentIsSelfAmendable: true,
+          hasExecutiveEmergencyDecree: true,
+          emergencyRequiresLegislativeApproval: false,
+          hasTermLimitEntrenchment: false,
+          judicialRemovalThreshold: "absoluteMajority",
+          presidentialPardonScope: "limited",
+          hasAmendmentJudicialReview: false,
+          hasNotwithstandingOverride: false,
+          summary: "Dual vulnerability: Art. 206 lacks a textual cláusula pétrea and substantive amendment review, while Art. 137 states of emergency take unilateral executive effect ('dando cuenta al Congreso').",
+          citations: [
+            "Art. 206: Constitutional reform by absolute majority + referendum or 2/3 in two consecutive legislatures; no textual cláusula pétrea.",
+            "Art. 137: Estado de Emergencia / Sitio decreed by President + Council of Ministers takes immediate effect without prior Congressional approval.",
+            "Art. 99–100: Acusación constitucional removal of high judges by absolute majority of Congress excluding the Permanent Commission.",
+            "Art. 118 inc. 21: Limited presidential indulto (limited)."
+          ],
+          theorems: [
+            { name: "peru_dual_vulnerability", line: "GodelAmericas/TheoremsExtended.lean#L20-L31" }
+          ]
+        },
+        {
+          id: "uruguay",
+          shortName: "Uruguay",
+          leanName: "uruguay",
+          country: "Uruguay (Const. 1967, Art. 331)",
+          instrument: "Const. 1967, Art. 331 & Art. 85 ord. 14",
+          sourceLine: "GodelAmericas/AmericasExtended.lean#L65-L76",
+          amendmentThreshold: "twoThirds",
+          hasEntrenchmentClause: false,
+          entrenchmentIsSelfAmendable: true,
+          hasExecutiveEmergencyDecree: true,
+          emergencyRequiresLegislativeApproval: true,
+          hasTermLimitEntrenchment: false,
+          judicialRemovalThreshold: "twoThirds",
+          presidentialPardonScope: "none",
+          hasAmendmentJudicialReview: false,
+          hasNotwithstandingOverride: false,
+          summary: "Art. 331 permits total or partial reform ('total o parcialmente') with no textual entrenchment or amendment judicial review, while uniquely withholding presidential pardon authority (Art. 85 ord. 14).",
+          citations: [
+            "Art. 331: Multi-track constitutional reform ('total o parcialmente') including 2/3 General Assembly + mandatory plebiscite.",
+            "Art. 256–261: Suprema Corte de Justicia reviews statutes ('leyes'), not substantive constitutional amendments.",
+            "Art. 168 ord. 17: Medidas prontas de seguridad submitted within 24 hours to the General Assembly.",
+            "Art. 93 & Art. 102: 2/3 Senate juicio político; Art. 85 ord. 14: amnesty/indulto belongs solely to the General Assembly (none)."
+          ],
+          theorems: [
+            { name: "uruguay_godel_loophole_no_pardon", line: "GodelAmericas/TheoremsExtended.lean#L38-L44" }
+          ]
+        },
+        {
+          id: "costaRica",
+          shortName: "Costa Rica",
+          leanName: "costaRica",
+          country: "Costa Rica (Const. 1949, Art. 195–196 + Sala IV)",
+          instrument: "Const. 1949, Art. 195–196 + Sala IV",
+          sourceLine: "GodelAmericas/AmericasExtended.lean#L92-L103",
+          amendmentThreshold: "twoThirds",
+          hasEntrenchmentClause: true,
+          entrenchmentIsSelfAmendable: false,
+          hasExecutiveEmergencyDecree: true,
+          emergencyRequiresLegislativeApproval: true,
+          hasTermLimitEntrenchment: false,
+          judicialRemovalThreshold: "twoThirds",
+          presidentialPardonScope: "limited",
+          hasAmendmentJudicialReview: true,
+          hasNotwithstandingOverride: false,
+          summary: "Sala Constitucional (Sala IV) jurisprudence (Votos 2003-2771, 2010-13313) enforces substantive limits on derived Art. 195 reforms, achieving unbounded-horizon safety with 2/3 magistrate protection.",
+          citations: [
+            "Art. 195–196: Partial reform requires 2/3 Assembly in two consecutive legislatures; general reform requires Constituent Assembly.",
+            "Sala IV Votos 2003-2771 & 2010-13313: Distinguishes derived reform power from original constituent power.",
+            "Art. 121 inc. 7 & Art. 140 inc. 4: Suspension of guarantees requires 2/3 Legislative Assembly approval.",
+            "Art. 158 & Art. 165: Removal / non-reelection of Supreme Court and Sala IV magistrates requires 2/3 Assembly."
+          ],
+          theorems: [
+            { name: "costa_rica_safe_against_autocracy", line: "GodelAmericas/TheoremsExtended.lean#L50-L53" }
+          ]
+        },
+        {
+          id: "panama",
+          shortName: "Panama",
+          leanName: "panama",
+          country: "Panama (Const. 1972, Art. 313–314 + Art. 55)",
+          instrument: "Const. 1972, Art. 313–314 & Art. 55",
+          sourceLine: "GodelAmericas/AmericasExtended.lean#L119-L130",
+          amendmentThreshold: "absoluteMajority",
+          hasEntrenchmentClause: false,
+          entrenchmentIsSelfAmendable: true,
+          hasExecutiveEmergencyDecree: true,
+          emergencyRequiresLegislativeApproval: false,
+          hasTermLimitEntrenchment: false,
+          judicialRemovalThreshold: "twoThirds",
+          presidentialPardonScope: "limited",
+          hasAmendmentJudicialReview: false,
+          hasNotwithstandingOverride: false,
+          summary: "Dual vulnerability: Art. 313–314 allow self-amendment by absolute majority without entrenchment or judicial review, and Art. 55 Estado de Urgencia takes unilateral effect for up to 10 days.",
+          citations: [
+            "Art. 313–314: Amendment by absolute majority of two consecutive National Assemblies or one Assembly + referendum; self-amendable.",
+            "Art. 206: Corte Suprema de Justicia reviews laws and decrees, not substantive constitutional amendments.",
+            "Art. 55: Estado de Urgencia decreed by Cabinet Council takes unilateral effect for up to 10 days without prior Assembly approval.",
+            "Art. 160: 2/3 National Assembly judicial removal; Art. 184 num. 12: indulto limited to political offenses."
+          ],
+          theorems: [
+            { name: "panama_dual_vulnerability", line: "GodelAmericas/TheoremsExtended.lean#L59-L70" }
+          ]
+        },
+        {
+          id: "ecuador",
+          shortName: "Ecuador",
+          leanName: "ecuador",
+          country: "Ecuador (Const. 2008, Art. 441–444 + Art. 164–166)",
+          instrument: "Const. 2008, Art. 441–444 & Art. 164–166",
+          sourceLine: "GodelAmericas/AmericasExtended.lean#L147-L158",
+          amendmentThreshold: "twoThirds",
+          hasEntrenchmentClause: true,
+          entrenchmentIsSelfAmendable: false,
+          hasExecutiveEmergencyDecree: true,
+          emergencyRequiresLegislativeApproval: false,
+          hasTermLimitEntrenchment: false,
+          judicialRemovalThreshold: "twoThirds",
+          presidentialPardonScope: "limited",
+          hasAmendmentJudicialReview: true,
+          hasNotwithstandingOverride: false,
+          summary: "Tiered Art. 441–444 entrenchment + mandatory prior Corte Constitucional dictamen (Art. 443) + Art. 431 judicial immunity secure unbounded amendment safety, yet Art. 164–166 expose unilateral executive emergency decrees.",
+          citations: [
+            "Art. 441–442: Enmienda and Reforma parcial prohibit altering State structure, restricting rights, or altering amendment rules.",
+            "Art. 443: Mandatory prior binding ruling (dictamen previo) by the Corte Constitucional.",
+            "Art. 164–166: Estado de Excepción decreed unilaterally by President takes immediate effect without prior legislative approval.",
+            "Art. 431: Corte Constitucional judges immune from legislative juicio político; removal requires 2/3 of the Court itself."
+          ],
+          theorems: [
+            { name: "ecuador_safe_from_amendment_but_emergency_exposed", line: "GodelAmericas/TheoremsExtended.lean#L78-L88" }
+          ]
+        },
+        {
+          id: "paraguay",
+          shortName: "Paraguay",
+          leanName: "paraguay",
+          country: "Paraguay (Const. 1992, Art. 289–290)",
+          instrument: "Const. 1992, Art. 289–290",
+          sourceLine: "GodelAmericas/AmericasExtended.lean#L173-L184",
+          amendmentThreshold: "twoThirds",
+          hasEntrenchmentClause: false,
+          entrenchmentIsSelfAmendable: true,
+          hasExecutiveEmergencyDecree: true,
+          emergencyRequiresLegislativeApproval: true,
+          hasTermLimitEntrenchment: false,
+          judicialRemovalThreshold: "twoThirds",
+          presidentialPardonScope: "limited",
+          hasAmendmentJudicialReview: false,
+          hasNotwithstandingOverride: false,
+          summary: "While Art. 290 (Enmienda) restricts core changes, Art. 289 (Reforma) empowers 2/3 of both Chambers to convene a Convención Nacional Constituyente with no textual cláusula pétrea or substantive review.",
+          citations: [
+            "Art. 289–290: Two-track reform; Art. 289 Reforma via 2/3 Congress + Convención Nacional Constituyente has no textual cláusula pétrea.",
+            "Art. 260: Sala Constitucional of CSJ exercises no substantive review over an Art. 289 Reforma.",
+            "Art. 288: Estado de Excepción must be approved or rejected by Congress within 48 hours.",
+            "Art. 225: 2/3 Senate juicio político; Art. 238 num. 10: limited presidential indulto with Supreme Court report."
+          ],
+          theorems: [
+            { name: "paraguay_has_godel_loophole_and_one_step", line: "GodelAmericas/TheoremsExtended.lean#L94-L98" }
+          ]
+        },
+        {
+          id: "dominicanRepublic",
+          shortName: "Dominican Republic",
+          leanName: "dominicanRepublic",
+          country: "Dominican Republic (Const. 2015, Art. 268–272 Cláusula Pétrea)",
+          instrument: "Const. 2015, Art. 268–272 & Art. 124",
+          sourceLine: "GodelAmericas/AmericasExtended.lean#L201-L212",
+          amendmentThreshold: "twoThirds",
+          hasEntrenchmentClause: true,
+          entrenchmentIsSelfAmendable: false,
+          hasExecutiveEmergencyDecree: true,
+          emergencyRequiresLegislativeApproval: true,
+          hasTermLimitEntrenchment: true,
+          judicialRemovalThreshold: "twoThirds",
+          presidentialPardonScope: "limited",
+          hasAmendmentJudicialReview: true,
+          hasNotwithstandingOverride: false,
+          summary: "Explicit Art. 268 cláusula pétrea ('civil, republicano, democrático y representativo'), Tribunal Constitucional supremacy (Art. 185), entrenched 2-term limit (Art. 124), and 2/3 Senate removal achieve unbounded formal safety.",
+          citations: [
+            "Art. 268 (explicit cláusula pétrea): No constitutional modification may alter the civil, republican, democratic, representative form of government.",
+            "Art. 270–272: 2/3 Asamblea Nacional Revisora + mandatory approving referendum (Art. 272) for rights or reform procedures.",
+            "Art. 185: Tribunal Constitucional enforces constitutional supremacy and Art. 268 limits; Art. 124 entrenches 2-term limit.",
+            "Art. 262–266: Estados de Excepción require prior Congressional authorization; Art. 80/83: 2/3 Senate juicio político."
+          ],
+          theorems: [
+            { name: "dominican_republic_clausula_petrea_safe", line: "GodelAmericas/TheoremsExtended.lean#L105-L110" }
+          ]
+        },
+        {
+          id: "bolivia",
+          shortName: "Bolivia",
+          leanName: "bolivia",
+          country: "Bolivia (Const. 2009, Art. 411 + Art. 168 + 2017 TCP)",
+          instrument: "Const. 2009, Art. 411, Art. 168 & 2017 TCP",
+          sourceLine: "GodelAmericas/AmericasExtended.lean#L233-L244",
+          amendmentThreshold: "twoThirds",
+          hasEntrenchmentClause: true,
+          entrenchmentIsSelfAmendable: false,
+          hasExecutiveEmergencyDecree: true,
+          emergencyRequiresLegislativeApproval: true,
+          hasTermLimitEntrenchment: true,
+          judicialRemovalThreshold: "simpleMajority",
+          presidentialPardonScope: "limited",
+          hasAmendmentJudicialReview: true,
+          hasNotwithstandingOverride: false,
+          summary: "Structurally parallel to El Salvador: Art. 411.I entrenchment blocks 1-step capture and Gödel self-amendment, yet simple-majority judicial suspension (Art. 159 / Law 044) enabled TCP SCP 0084/2017 to neutralize Art. 168 term limits.",
+          citations: [
+            "Art. 411.I–II: Fundamental bases, rights, and supremacy entrenched against ordinary reform; partial reform requires 2/3 Assembly + referendum.",
+            "Art. 168: Presidential two-term limit reaffirmed by the Feb. 2016 referendum (hasTermLimitEntrenchment = true).",
+            "Art. 159 num. 11, Law 044 & TCP SCP 0084/2017: Simple majority in Deputies suspends magistrates; 2017 TCP ruling waived Art. 168 as a 'human right'.",
+            "Art. 137–140: Estado de Excepción requires Assembly ratification within 72 hours; Art. 172 num. 14: indulto requires Assembly approval."
+          ],
+          theorems: [
+            { name: "bolivia_court_capture_pathway", line: "GodelAmericas/TheoremsExtended.lean#L117-L143" },
+            { name: "el_salvador_bolivia_court_capture_parallel", line: "GodelAmericas/TheoremsExtended.lean#L150-L162" },
+            { name: "bolivia_2017_tcp_indefinite_reelection", line: "GodelAmericas/Quantitative.lean#L555-L589" }
+          ]
         }
       ];
 
@@ -1550,25 +1934,47 @@ lake build</pre>
       });
 
       const ALL_THEOREMS = [
-        { ref: "Meta 1", name: "godel_loophole_iff", summary: "HasGodelLoophole c ↔ (entrenchmentIsSelfAmendable = true ∧ hasAmendmentJudicialReview = false)", link: "GodelAmericas/Kernel.lean#L262-L282", file: "Kernel.lean#L262" },
-        { ref: "Meta 2", name: "one_step_capture_iff", summary: "CanReachAutocracyIn 1 c ↔ (hasEntrenchmentClause = false ∧ hasAmendmentJudicialReview = false)", link: "GodelAmericas/Kernel.lean#L289-L335", file: "Kernel.lean#L289" },
-        { ref: "Meta 3", name: "constitutional_safety_theorem", summary: "Non-self-amendable entrenchment + judicial review + non-simple-majority judicial removal ⇒ ¬ CanReachAutocracy c", link: "GodelAmericas/Kernel.lean#L393-L404", file: "Kernel.lean#L393" },
-        { ref: "Thm 1", name: "us_has_godel_loophole", summary: "HasGodelLoophole unitedStates (Gödel's 1947 Art. V loophole)", link: "GodelAmericas/Theorems.lean#L13-L15", file: "Theorems.lean#L13" },
-        { ref: "Thm 2", name: "us_one_step_capture", summary: "CanReachAutocracyIn 1 unitedStates (1-step direct Art. V capture)", link: "GodelAmericas/Theorems.lean#L18-L20", file: "Theorems.lean#L18" },
-        { ref: "Thm 3", name: "mexico_has_godel_loophole", summary: "HasGodelLoophole mexico (CPEUM Art. 135 + Oct. 2024 Art. 105/107)", link: "GodelAmericas/Theorems.lean#L26-L28", file: "Theorems.lean#L26" },
-        { ref: "Thm 4", name: "mexico_one_step_capture", summary: "CanReachAutocracyIn 1 mexico (1-step direct constitutional capture)", link: "GodelAmericas/Theorems.lean#L31-L33", file: "Theorems.lean#L31" },
-        { ref: "Thm 5", name: "brazil_safe_against_autocracy", summary: "¬ CanReachAutocracy brazil (unbounded safety via STF Art. 60 §4° doctrine)", link: "GodelAmericas/Theorems.lean#L39-L40", file: "Theorems.lean#L39" },
-        { ref: "Thm 6", name: "brazil_no_godel_loophole", summary: "¬ HasGodelLoophole brazil", link: "GodelAmericas/Theorems.lean#L43-L45", file: "Theorems.lean#L43" },
-        { ref: "Thm 7", name: "brazil_double_revision_opens_godel_loophole", summary: "HasGodelLoophole brazilDoubleRevision ∧ ¬ CanReachAutocracyIn 1 ∧ CanReachAutocracyIn 2", link: "GodelAmericas/Theorems.lean#L53-L63", file: "Theorems.lean#L53" },
-        { ref: "Thm 8", name: "colombia_safe_against_autocracy", summary: "¬ CanReachAutocracy colombia (1991 Charter + substitution doctrine)", link: "GodelAmericas/Theorems.lean#L69-L70", file: "Theorems.lean#L69" },
-        { ref: "Thm 9", name: "chile_has_godel_loophole_and_one_step", summary: "HasGodelLoophole chile ∧ CanReachAutocracyIn 1 chile", link: "GodelAmericas/Theorems.lean#L73-L77", file: "Theorems.lean#L73" },
-        { ref: "Thm 10", name: "argentina_dual_vulnerability", summary: "HasGodelLoophole argentina ∧ HasUnilateralEmergencyPathway argentina", link: "GodelAmericas/Theorems.lean#L84-L92", file: "Theorems.lean#L84" },
-        { ref: "Thm 11", name: "el_salvador_court_capture_pathway", summary: "¬ HasGodelLoophole ∧ ¬ CanReachAutocracyIn 1 ∧ HasCourtCaptureBypass ∧ CanReachAutocracyIn 3", link: "GodelAmericas/Theorems.lean#L100-L126", file: "Theorems.lean#L100" },
-        { ref: "Thm 12", name: "canada_godel_safe_but_notwithstanding_exposed", summary: "¬ CanReachAutocracy canada ∧ ¬ HasGodelLoophole canada ∧ HasNotwithstandingPathway canada", link: "GodelAmericas/Theorems.lean#L133-L143", file: "Theorems.lean#L133" },
-        { ref: "Thm 13", name: "us_vs_mexico_comparison", summary: "Both admit Gödel + 1-step capture; Mexico additionally holds Art. 29 emergency decree authority", link: "GodelAmericas/Theorems.lean#L150-L158", file: "Theorems.lean#L150" },
-        { ref: "Thm 14", name: "us_vs_brazil_entrenchment_asymmetry", summary: "US admits Gödel & autocracy; Brazil's self-entrenched Art. 60 §4° blocks both", link: "GodelAmericas/Theorems.lean#L165-L173", file: "Theorems.lean#L165" },
-        { ref: "Thm 15", name: "brazil_vs_canada_s33_contrast", summary: "Both immune to legal autocracy; Canada's s. 33 adds 1-step rights-override absent in Brazil", link: "GodelAmericas/Theorems.lean#L180-L188", file: "Theorems.lean#L180" },
-        { ref: "Thm 16", name: "americas_godel_census", summary: "americasCatalog.length = 8 ∧ exactly 4 admit Gödel's 2-step self-amendment loophole", link: "GodelAmericas/Theorems.lean#L196-L199", file: "Theorems.lean#L196" }
+        { cat: "kernel", ref: "Meta 1", name: "godel_loophole_iff", summary: "HasGodelLoophole c ↔ (entrenchmentIsSelfAmendable = true ∧ hasAmendmentJudicialReview = false)", link: "GodelAmericas/Kernel.lean#L262-L282", file: "Kernel.lean#L262" },
+        { cat: "kernel", ref: "Meta 2", name: "one_step_capture_iff", summary: "CanReachAutocracyIn 1 c ↔ (hasEntrenchmentClause = false ∧ hasAmendmentJudicialReview = false)", link: "GodelAmericas/Kernel.lean#L289-L335", file: "Kernel.lean#L289" },
+        { cat: "kernel", ref: "Meta 3", name: "constitutional_safety_theorem", summary: "Non-self-amendable entrenchment + judicial review + non-simple-majority judicial removal ⇒ ¬ CanReachAutocracy c", link: "GodelAmericas/Kernel.lean#L393-L404", file: "Kernel.lean#L393" },
+        { cat: "core8", ref: "Thm 1", name: "us_has_godel_loophole", summary: "HasGodelLoophole unitedStates (Gödel's 1947 Art. V loophole)", link: "GodelAmericas/Theorems.lean#L13-L15", file: "Theorems.lean#L13" },
+        { cat: "core8", ref: "Thm 2", name: "us_one_step_capture", summary: "CanReachAutocracyIn 1 unitedStates (1-step direct Art. V capture)", link: "GodelAmericas/Theorems.lean#L18-L20", file: "Theorems.lean#L18" },
+        { cat: "core8", ref: "Thm 3", name: "mexico_has_godel_loophole", summary: "HasGodelLoophole mexico (CPEUM Art. 135 + Oct. 2024 Art. 105/107)", link: "GodelAmericas/Theorems.lean#L26-L28", file: "Theorems.lean#L26" },
+        { cat: "core8", ref: "Thm 4", name: "mexico_one_step_capture", summary: "CanReachAutocracyIn 1 mexico (1-step direct constitutional capture)", link: "GodelAmericas/Theorems.lean#L31-L33", file: "Theorems.lean#L31" },
+        { cat: "core8", ref: "Thm 5", name: "brazil_safe_against_autocracy", summary: "¬ CanReachAutocracy brazil (unbounded safety via STF Art. 60 §4° doctrine)", link: "GodelAmericas/Theorems.lean#L39-L40", file: "Theorems.lean#L39" },
+        { cat: "core8", ref: "Thm 6", name: "brazil_no_godel_loophole", summary: "¬ HasGodelLoophole brazil", link: "GodelAmericas/Theorems.lean#L43-L45", file: "Theorems.lean#L43" },
+        { cat: "core8", ref: "Thm 7", name: "brazil_double_revision_opens_godel_loophole", summary: "HasGodelLoophole brazilDoubleRevision ∧ ¬ CanReachAutocracyIn 1 ∧ CanReachAutocracyIn 2", link: "GodelAmericas/Theorems.lean#L53-L63", file: "Theorems.lean#L53" },
+        { cat: "core8", ref: "Thm 8", name: "colombia_safe_against_autocracy", summary: "¬ CanReachAutocracy colombia (1991 Charter + substitution doctrine)", link: "GodelAmericas/Theorems.lean#L69-L70", file: "Theorems.lean#L69" },
+        { cat: "core8", ref: "Thm 9", name: "chile_has_godel_loophole_and_one_step", summary: "HasGodelLoophole chile ∧ CanReachAutocracyIn 1 chile", link: "GodelAmericas/Theorems.lean#L73-L77", file: "Theorems.lean#L73" },
+        { cat: "core8", ref: "Thm 10", name: "argentina_dual_vulnerability", summary: "HasGodelLoophole argentina ∧ HasUnilateralEmergencyPathway argentina", link: "GodelAmericas/Theorems.lean#L84-L92", file: "Theorems.lean#L84" },
+        { cat: "core8", ref: "Thm 11", name: "el_salvador_court_capture_pathway", summary: "¬ HasGodelLoophole ∧ ¬ CanReachAutocracyIn 1 ∧ HasCourtCaptureBypass ∧ CanReachAutocracyIn 3", link: "GodelAmericas/Theorems.lean#L100-L126", file: "Theorems.lean#L100" },
+        { cat: "core8", ref: "Thm 12", name: "canada_godel_safe_but_notwithstanding_exposed", summary: "¬ CanReachAutocracy canada ∧ ¬ HasGodelLoophole canada ∧ HasNotwithstandingPathway canada", link: "GodelAmericas/Theorems.lean#L133-L143", file: "Theorems.lean#L133" },
+        { cat: "core8", ref: "Thm 13", name: "us_vs_mexico_comparison", summary: "Both admit Gödel + 1-step capture; Mexico additionally holds Art. 29 emergency decree authority", link: "GodelAmericas/Theorems.lean#L150-L158", file: "Theorems.lean#L150" },
+        { cat: "core8", ref: "Thm 14", name: "us_vs_brazil_entrenchment_asymmetry", summary: "US admits Gödel & autocracy; Brazil's self-entrenched Art. 60 §4° blocks both", link: "GodelAmericas/Theorems.lean#L165-L173", file: "Theorems.lean#L165" },
+        { cat: "core8", ref: "Thm 15", name: "brazil_vs_canada_s33_contrast", summary: "Both immune to legal autocracy; Canada's s. 33 adds 1-step rights-override absent in Brazil", link: "GodelAmericas/Theorems.lean#L180-L188", file: "Theorems.lean#L180" },
+        { cat: "core8", ref: "Thm 16", name: "americas_godel_census", summary: "americasCatalog.length = 8 ∧ exactly 4 admit Gödel's 2-step self-amendment loophole", link: "GodelAmericas/Theorems.lean#L196-L199", file: "Theorems.lean#L196" },
+        { cat: "ext8", ref: "Thm 17", name: "peru_dual_vulnerability", summary: "HasGodelLoophole peru ∧ CanReachAutocracyIn 1 peru ∧ HasUnilateralEmergencyPathway peru", link: "GodelAmericas/TheoremsExtended.lean#L20-L31", file: "TheoremsExtended.lean#L20" },
+        { cat: "ext8", ref: "Thm 18", name: "uruguay_godel_loophole_no_pardon", summary: "HasGodelLoophole uruguay ∧ CanReachAutocracyIn 1 uruguay ∧ presidentialPardonScope = .none", link: "GodelAmericas/TheoremsExtended.lean#L38-L44", file: "TheoremsExtended.lean#L38" },
+        { cat: "ext8", ref: "Thm 19", name: "costa_rica_safe_against_autocracy", summary: "¬ CanReachAutocracy costaRica ∧ ¬ HasGodelLoophole costaRica (Sala IV doctrine)", link: "GodelAmericas/TheoremsExtended.lean#L50-L53", file: "TheoremsExtended.lean#L50" },
+        { cat: "ext8", ref: "Thm 20", name: "panama_dual_vulnerability", summary: "HasGodelLoophole panama ∧ CanReachAutocracyIn 1 panama ∧ HasUnilateralEmergencyPathway panama", link: "GodelAmericas/TheoremsExtended.lean#L59-L70", file: "TheoremsExtended.lean#L59" },
+        { cat: "ext8", ref: "Thm 21", name: "ecuador_safe_from_amendment_but_emergency_exposed", summary: "¬ CanReachAutocracy ecuador ∧ ¬ HasGodelLoophole ecuador ∧ HasUnilateralEmergencyPathway ecuador", link: "GodelAmericas/TheoremsExtended.lean#L78-L88", file: "TheoremsExtended.lean#L78" },
+        { cat: "ext8", ref: "Thm 22", name: "paraguay_has_godel_loophole_and_one_step", summary: "HasGodelLoophole paraguay ∧ CanReachAutocracyIn 1 paraguay (Art. 289 Reforma)", link: "GodelAmericas/TheoremsExtended.lean#L94-L98", file: "TheoremsExtended.lean#L94" },
+        { cat: "ext8", ref: "Thm 23", name: "dominican_republic_clausula_petrea_safe", summary: "¬ CanReachAutocracy dominicanRepublic ∧ ¬ HasGodelLoophole ∧ hasTermLimitEntrenchment = true", link: "GodelAmericas/TheoremsExtended.lean#L105-L110", file: "TheoremsExtended.lean#L105" },
+        { cat: "ext8", ref: "Thm 24", name: "bolivia_court_capture_pathway", summary: "¬ HasGodelLoophole ∧ ¬ CanReachAutocracyIn 1 ∧ HasCourtCaptureBypass ∧ CanReachAutocracyIn 3", link: "GodelAmericas/TheoremsExtended.lean#L117-L143", file: "TheoremsExtended.lean#L117" },
+        { cat: "ext8", ref: "Thm 25", name: "el_salvador_bolivia_court_capture_parallel", summary: "El Salvador (2021) and Bolivia (2017) share the exact 3-step court-capture bypass structure", link: "GodelAmericas/TheoremsExtended.lean#L150-L162", file: "TheoremsExtended.lean#L150" },
+        { cat: "ext8", ref: "Thm 26", name: "full_americas_16_country_census", summary: "16 countries: 8 Gödel loophole, 6 unboundedly safe, 2 court-capture bypass, 4 unilateral emergency, 1 notwithstanding", link: "GodelAmericas/TheoremsExtended.lean#L179-L193", file: "TheoremsExtended.lean#L179" },
+        { cat: "quant", ref: "Quant 1–4", name: "minQuorum_meetsFraction / minimal / veto_minority_blocks_amendment", summary: "Exact integer ceiling-division soundness, minimality, and blocking-minority impossibility theorem", link: "GodelAmericas/Quantitative.lean#L129-L189", file: "Quantitative.lean#L129" },
+        { cat: "quant", ref: "Quant 5", name: "us_art_v_exact_quorums", summary: "US Art. V: 290/435 House (veto 146), 67/100 Senate (veto 34), 38/50 States (veto 13)", link: "GodelAmericas/Quantitative.lean#L197-L206", file: "Quantitative.lean#L197" },
+        { cat: "quant", ref: "Quant 6", name: "mexico_art_135_exact_quorums", summary: "Mexico Art. 135: 334/500 Deputies, 86/128 Senate, 17/32 States (strictly lower federal ratio than US 38/50)", link: "GodelAmericas/Quantitative.lean#L215-L224", file: "Quantitative.lean#L215" },
+        { cat: "quant", ref: "Quant 7", name: "brazil_art_60_exact_quorums", summary: "Brazil Art. 60 §2°: 308/513 Câmara, 49/81 Senado × 2 rounds = 4 supermajority votes", link: "GodelAmericas/Quantitative.lean#L232-L240", file: "Quantitative.lean#L232" },
+        { cat: "quant", ref: "Quant 8", name: "chile_art_127_and_hemispheric_ordering", summary: "Chile Art. 127: 89/155 Deputies, 29/50 Senate; strict ordering 4/7 < 3/5 < 2/3", link: "GodelAmericas/Quantitative.lean#L248-L256", file: "Quantitative.lean#L248" },
+        { cat: "quant", ref: "Quant 9", name: "godel_step1_threshold_collapse", summary: "Step-1 Gödel self-amendment cuts required seats by 72 House / 16 Senate (US) and 83 Deputies / 21 Senate (MX)", link: "GodelAmericas/Quantitative.lean#L265-L279", file: "Quantitative.lean#L265" },
+        { cat: "quant", ref: "Quant 10–13", name: "electoral_safety_theorem", summary: "Unbounded-horizon temporal invariant: ¬incumbentCanSelfExtend ∧ ¬courtCanReinterpret ⇒ ¬CanExceedTermLimit", link: "GodelAmericas/Quantitative.lean#L425-L440", file: "Quantitative.lean#L425" },
+        { cat: "quant", ref: "Quant 14", name: "mexico_art_83_no_reelection_vs_art_135", summary: "Art. 83 blocks ordinary 2nd term and court waiver, yet Art. 135 self-amendment breaches the 1-term cap", link: "GodelAmericas/Quantitative.lean#L510-L518", file: "Quantitative.lean#L510" },
+        { cat: "quant", ref: "Quant 15", name: "colombia_c141_blocks_third_term", summary: "Colombia permits 2nd term, yet provably blocks 3rd consecutive term across ALL finite electoral traces (C-141/2010)", link: "GodelAmericas/Quantitative.lean#L525-L531", file: "Quantitative.lean#L525" },
+        { cat: "quant", ref: "Quant 16", name: "el_salvador_2021_sala_term_limit_bypass", summary: "Art. 152/248 block election and legislative extension, yet 2021 Sala Res. 1-2021 breaches 1-term cap", link: "GodelAmericas/Quantitative.lean#L538-L546", file: "Quantitative.lean#L538" },
+        { cat: "quant", ref: "Quant 17", name: "bolivia_2017_tcp_indefinite_reelection", summary: "Bolivia Art. 168 blocks self-extension, yet 2017 TCP SCP 0084/2017 unlocks arbitrary k+1 consecutive terms", link: "GodelAmericas/Quantitative.lean#L555-L589", file: "Quantitative.lean#L555" },
+        { cat: "quant", ref: "Quant 18", name: "comparative_term_limit_quad_synthesis", summary: "Four-way temporal synthesis contrasting Mexico, Colombia, El Salvador, and Bolivia", link: "GodelAmericas/Quantitative.lean#L597-L606", file: "Quantitative.lean#L597" }
       ];
 
       /* =====================================================================
@@ -1779,11 +2185,12 @@ lake build</pre>
       let selectedCountryId = "brazil";
 
       const FILTERS = [
-        { id: "all", label: "All (8)" },
-        { id: "godel", label: "Gödel Loophole (4)" },
-        { id: "safe", label: "Unboundedly Safe (3)" },
-        { id: "court", label: "Court-Capture Bypass (1)" },
-        { id: "special", label: "Notwithstanding / Emergency (2)" }
+        { id: "all", label: "All (16)" },
+        { id: "godel", label: "Gödel Loophole (8)" },
+        { id: "safe", label: "Unboundedly Safe (6)" },
+        { id: "court", label: "Court-Capture Bypass (2)" },
+        { id: "emergency", label: "Unilateral Emergency (4)" },
+        { id: "notwithstanding", label: "Notwithstanding (1)" }
       ];
 
       function matchesFilter(c, filterId) {
@@ -1792,7 +2199,8 @@ lake build</pre>
         if (filterId === "godel") return ev.hasGodelLoophole;
         if (filterId === "safe") return ev.safeTheoremHolds;
         if (filterId === "court") return ev.hasCourtCaptureBypass;
-        if (filterId === "special") return ev.hasNotwithstanding || ev.hasUnilateralEmergency;
+        if (filterId === "emergency") return ev.hasUnilateralEmergency;
+        if (filterId === "notwithstanding") return ev.hasNotwithstanding;
         return true;
       }
 
@@ -1879,7 +2287,7 @@ lake build</pre>
             '</div>' +
             '<div style="display:flex; gap:0.5rem; flex-wrap:wrap;">' +
               '<button type="button" class="btn btn-primary" id="loadInLabBtn">Load in Flip-One-Bit Lab →</button>' +
-              '<a class="btn" href="' + REPO + '/' + c.sourceLine + '" target="_blank" rel="noopener">Americas.lean ↗</a>' +
+              '<a class="btn" href="' + REPO + '/' + c.sourceLine + '" target="_blank" rel="noopener">' + (c.sourceLine.indexOf("Extended") >= 0 ? "AmericasExtended.lean ↗" : "Americas.lean ↗") + '</a>' +
             '</div>' +
           '</div>' +
           '<div class="inspector-grid">' +
@@ -2239,11 +2647,153 @@ lake build</pre>
       }
 
       /* =====================================================================
+         Side-by-Side Country Diff Panel
+         ===================================================================== */
+      let diffCountryA = "unitedStates";
+      let diffCountryB = "brazil";
+
+      const DIFF_PRESETS = [
+        { label: "US vs Brazil", a: "unitedStates", b: "brazil" },
+        { label: "El Salvador vs Bolivia", a: "elSalvador", b: "bolivia" },
+        { label: "Mexico vs Colombia", a: "mexico", b: "colombia" },
+        { label: "Brazil vs Canada", a: "brazil", b: "canada" },
+        { label: "Ecuador vs Peru", a: "ecuador", b: "peru" },
+        { label: "Dominican Rep. vs Uruguay", a: "dominicanRepublic", b: "uruguay" }
+      ];
+
+      function initDiff() {
+        const selA = document.getElementById("diffSelectA");
+        const selB = document.getElementById("diffSelectB");
+        const opts = CONSTITUTIONS.map(function (c) {
+          return '<option value="' + c.id + '">' + c.shortName + ' — ' + c.instrument + '</option>';
+        }).join("");
+        selA.innerHTML = opts;
+        selB.innerHTML = opts;
+        selA.value = diffCountryA;
+        selB.value = diffCountryB;
+
+        selA.addEventListener("change", function () {
+          diffCountryA = selA.value;
+          renderDiff();
+        });
+        selB.addEventListener("change", function () {
+          diffCountryB = selB.value;
+          renderDiff();
+        });
+        document.getElementById("diffSwapBtn").addEventListener("click", function () {
+          const tmp = diffCountryA;
+          diffCountryA = diffCountryB;
+          diffCountryB = tmp;
+          selA.value = diffCountryA;
+          selB.value = diffCountryB;
+          renderDiff();
+        });
+
+        const presetsEl = document.getElementById("diffPresets");
+        presetsEl.innerHTML = DIFF_PRESETS.map(function (p, idx) {
+          return '<button type="button" class="preset-btn" data-diff-idx="' + idx + '">' + p.label + '</button>';
+        }).join("");
+        presetsEl.querySelectorAll("button").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const p = DIFF_PRESETS[Number(btn.getAttribute("data-diff-idx"))];
+            diffCountryA = p.a;
+            diffCountryB = p.b;
+            selA.value = diffCountryA;
+            selB.value = diffCountryB;
+            renderDiff();
+          });
+        });
+
+        renderDiff();
+      }
+
+      function renderDiff() {
+        const a = CONSTITUTIONS.find(function (c) { return c.id === diffCountryA; }) || CONSTITUTIONS[0];
+        const b = CONSTITUTIONS.find(function (c) { return c.id === diffCountryB; }) || CONSTITUTIONS[2];
+        const evA = evaluateConstitution(a);
+        const evB = evaluateConstitution(b);
+
+        document.getElementById("diffHeadA").textContent = a.shortName;
+        document.getElementById("diffHeadB").textContent = b.shortName;
+
+        function fmtTrace(ev) {
+          if (!ev.shortestAutocracyTrace) return "None (Unboundedly Safe)";
+          return ev.shortestAutocracyTrace.length + "-step: [" + ev.shortestAutocracyTrace.map(function (m) { return "." + m; }).join(", ") + "]";
+        }
+
+        document.getElementById("diffSummaryGrid").innerHTML =
+          '<div class="diff-card">' +
+            '<div style="font-family:var(--font-serif); font-size:1.12rem; font-weight:700; margin-bottom:0.35rem;">' + a.country + '</div>' +
+            renderBadgesHTML(getBadges(evA)) +
+            '<div style="font-family:var(--font-mono); font-size:0.75rem; color:var(--ink-muted); margin-top:0.55rem;">Autocracy trace: ' + fmtTrace(evA) + '</div>' +
+          '</div>' +
+          '<div class="diff-card">' +
+            '<div style="font-family:var(--font-serif); font-size:1.12rem; font-weight:700; margin-bottom:0.35rem;">' + b.country + '</div>' +
+            renderBadgesHTML(getBadges(evB)) +
+            '<div style="font-family:var(--font-mono); font-size:0.75rem; color:var(--ink-muted); margin-top:0.55rem;">Autocracy trace: ' + fmtTrace(evB) + '</div>' +
+          '</div>';
+
+        const rows = [
+          { label: "amendmentThreshold", va: THRESHOLD_LABELS[a.amendmentThreshold], vb: THRESHOLD_LABELS[b.amendmentThreshold] },
+          { label: "hasEntrenchmentClause", va: String(a.hasEntrenchmentClause), vb: String(b.hasEntrenchmentClause) },
+          { label: "entrenchmentIsSelfAmendable", va: String(a.entrenchmentIsSelfAmendable), vb: String(b.entrenchmentIsSelfAmendable) },
+          { label: "hasAmendmentJudicialReview", va: String(a.hasAmendmentJudicialReview), vb: String(b.hasAmendmentJudicialReview) },
+          { label: "judicialRemovalThreshold", va: THRESHOLD_LABELS[a.judicialRemovalThreshold], vb: THRESHOLD_LABELS[b.judicialRemovalThreshold] },
+          { label: "hasTermLimitEntrenchment", va: String(a.hasTermLimitEntrenchment), vb: String(b.hasTermLimitEntrenchment) },
+          { label: "hasExecutiveEmergencyDecree", va: String(a.hasExecutiveEmergencyDecree), vb: String(b.hasExecutiveEmergencyDecree) },
+          { label: "emergencyRequiresLegislativeApproval", va: String(a.emergencyRequiresLegislativeApproval), vb: String(b.emergencyRequiresLegislativeApproval) },
+          { label: "presidentialPardonScope", va: PARDON_LABELS[a.presidentialPardonScope], vb: PARDON_LABELS[b.presidentialPardonScope] },
+          { label: "hasNotwithstandingOverride", va: String(a.hasNotwithstandingOverride), vb: String(b.hasNotwithstandingOverride) },
+          { label: "HasGodelLoophole (Kernel)", va: String(evA.hasGodelLoophole), vb: String(evB.hasGodelLoophole) },
+          { label: "CanReachAutocracyIn 1 (Kernel)", va: String(evA.canOneStep), vb: String(evB.canOneStep) },
+          { label: "HasCourtCaptureBypass (Kernel)", va: String(evA.hasCourtCaptureBypass), vb: String(evB.hasCourtCaptureBypass) },
+          { label: "SafeInvariant Holds (Kernel)", va: String(evA.safeTheoremHolds), vb: String(evB.safeTheoremHolds) }
+        ];
+
+        document.getElementById("diffTableBody").innerHTML = rows.map(function (r) {
+          const changed = r.va !== r.vb;
+          return (
+            '<tr class="' + (changed ? 'diff-row-changed' : '') + '">' +
+              '<td>' + r.label + (changed ? '<span class="diff-delta-pill">DIFF</span>' : '') + '</td>' +
+              '<td>' + r.va + '</td>' +
+              '<td>' + r.vb + '</td>' +
+            '</tr>'
+          );
+        }).join("");
+      }
+
+      /* =====================================================================
          Theorems Table
          ===================================================================== */
+      let activeTheoremCat = "all";
+      const THEOREM_FILTERS = [
+        { id: "all", label: "All Modules" },
+        { id: "kernel", label: "Kernel Meta-Theorems" },
+        { id: "core8", label: "Core 8 (Theorems.lean)" },
+        { id: "ext8", label: "Extended 8 (TheoremsExtended.lean)" },
+        { id: "quant", label: "Quantitative & Electoral (Quantitative.lean)" }
+      ];
+
+      function renderTheoremFilters() {
+        const bar = document.getElementById("theoremFilterBar");
+        bar.innerHTML = THEOREM_FILTERS.map(function (f) {
+          return '<button type="button" class="pill ' + (f.id === activeTheoremCat ? 'active' : '') + '" data-tcat="' + f.id + '">' + f.label + '</button>';
+        }).join("");
+        bar.querySelectorAll("button").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            activeTheoremCat = btn.getAttribute("data-tcat");
+            renderTheoremFilters();
+            renderTheorems();
+          });
+        });
+      }
+
       function renderTheorems() {
         const tbody = document.getElementById("theoremsBody");
-        tbody.innerHTML = ALL_THEOREMS.map(function (t) {
+        const visible = ALL_THEOREMS.filter(function (t) {
+          return activeTheoremCat === "all" || t.cat === activeTheoremCat;
+        });
+        tbody.innerHTML = visible.map(function (t) {
           return (
             '<tr>' +
               '<td style="font-family:var(--font-mono); font-size:0.76rem; color:var(--ink-muted);">' + t.ref + '</td>' +
@@ -2307,7 +2857,9 @@ lake build</pre>
       renderFilters();
       renderExplorer();
       renderInspector();
+      initDiff();
       loadPreset("brazil");
+      renderTheoremFilters();
       renderTheorems();
 
       document.getElementById("resetPresetBtn").addEventListener("click", function () {

@@ -3,3 +3,4 @@ import GodelAmericas.Americas
 import GodelAmericas.Theorems
 import GodelAmericas.AmericasExtended
 import GodelAmericas.TheoremsExtended
+import GodelAmericas.Quantitative

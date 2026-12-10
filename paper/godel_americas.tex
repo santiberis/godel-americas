@@ -1,0 +1,244 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{enumitem}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!55!black,
+  citecolor=blue!55!black,
+  urlcolor=blue!55!black
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\title{\textbf{Formalizing Kurt G\"odel's 1947 Constitutional Loophole:\\
+A Pure Lean~4 Verification of Legal Pathways to Autocracy\\
+Across 16 Constitutions of the Americas}}
+
+\author{Santiago Beristain\\
+\small\texttt{https://github.com/santiberis/godel-americas}}
+
+\date{December 2026 \quad (v1.0 Preprint)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In December 1947, while preparing for his U.S.\ naturalization hearing, logician Kurt G\"odel informed Oskar Morgenstern and Albert Einstein that he had uncovered a ``logical-legal contradiction'' in Article~V of the U.S.\ Constitution: because the amendment clause does not entrench itself against self-amendment, a coalition may legally amend Article~V in Step~1 to strip constraints and lower thresholds, and establish an autocracy in Step~2. In this paper, we present \texttt{godel-americas} (v1.0), a pure Lean~4.36.0 formalization of G\"odel's Loophole and comparative legal pathways to autocracy across 16 national constitutions of the Americas. Built with zero external dependencies (no Mathlib), zero \texttt{sorry}, and zero \texttt{native\_decide}, the repository comprises 53 kernel-verified theorems across six Lean modules. Beyond an inductive constitutional state machine with unbounded-horizon safety invariants (\texttt{Kernel.lean}), we formalize exact integer legislative supermajority arithmetic and an electoral-cycle term-limit temporal state machine (\texttt{Quantitative.lean}). Our hemispheric census proves that among 16 modeled constitutions, exactly 8 admit G\"odel's classic 2-step self-amendment loophole, 6 satisfy an unbounded-horizon formal safety invariant against legal autocracy, 2 block self-amendment yet fall to a 3-step court-capture bypass (El Salvador 2021 and Bolivia 2017), 4 expose unilateral executive emergency decree pathways, and 1 exposes a 1-step legislative rights-override pathway (Canada s.~33).
+\end{abstract}
+
+\noindent\textbf{Keywords:} Kurt G\"odel, Article~V, Constitutional Loophole, Formal Verification, Lean~4, Comparative Constitutional Law, Unconstitutional Constitutional Amendments, Term Limits.
+
+% ==============================================================================
+\section{Introduction}
+% ==============================================================================
+
+On December~5, 1947, Kurt G\"odel traveled to Trenton, New Jersey, accompanied by his witnesses Oskar Morgenstern and Albert Einstein, to take his United States citizenship examination. As Morgenstern later recorded in his 1971 memorandum~\cite{morgenstern1971}, G\"odel had spent weeks studying the U.S.\ Constitution and grew agitated after discovering what he described as an ``inner contradiction'' that would allow the United States to be transformed into a dictatorship through wholly legal means. Though G\"odel never published his proof, legal scholar F.~E.\ Guerra-Pujol~\cite{guerrapujol2013} reconstructed the most parsimonious reading of G\"odel's discovery: \emph{self-amendment of Article~V}. Article~V specifies the supermajority procedure required to amend the Constitution (two-thirds of both Houses of Congress plus three-fourths of the States), and expressly entrenches only two narrow subjects (the pre-1808 slave-trade clause and equal state suffrage in the Senate). Crucially, Article~V does not entrench the republican form of government, nor does it entrench \emph{itself} against amendment. Consequently, a sufficiently large coalition can execute a two-step legal sequence:
+\begin{enumerate}[nosep]
+  \item \textbf{Step 1 (Self-Amendment):} Amend Article~V itself to eliminate entrenchment and reduce the amendment threshold to a simple legislative majority.
+  \item \textbf{Step 2 (Autocratic Enactment):} Enact an arbitrary concentration of power under the newly lowered simple-majority rule.
+\end{enumerate}
+
+Comparative constitutional scholarship has since cataloged a broader family of legal pathways to democratic erosion---variously termed \emph{abusive constitutionalism}~\cite{landau2013}, \emph{unconstitutional constitutional amendments}~\cite{roznai2017}, and \emph{stealth authoritarianism}. Across the Americas, constitutional designers have adopted sharply divergent defenses against self-amendment: explicit \emph{cl\'ausulas p\'etreas} (Brazil CF/88 Art.~60~\S4\textdegree, Dominican Republic Const.~2015 Art.~268), judicial \emph{substitution doctrines} (Colombia CP~1991, Sentencias C-551/2003 and C-141/2010; Costa Rica Sala~IV), unanimity-entrenched amending formulas (Canada Constitution Act~1982 s.~41(e)), and tiered prior judicial review (Ecuador Const.~2008 Art.~441--444). Conversely, other jurisdictions have expressly rejected substantive review of amendments (Mexico's October~31, 2024 \emph{supremac\'ia constitucional} reform to Arts.~105 and~107) or suffered judicial capture that neutralized entrenched term limits (El Salvador's May--September 2021 Sala de lo Constitucional crisis; Bolivia's 2017 Tribunal Constitucional Plurinacional ruling SCP~0084/2017).
+
+Despite the intrinsically logical character of G\"odel's 1947 observation, comparative constitutional analysis has rarely been subjected to machine-checked formal verification. We bridge this gap with \texttt{godel-americas} (v1.0), a self-contained Lean~4.36.0 library with:
+\begin{itemize}[nosep]
+  \item \textbf{Zero external dependencies:} Pure Lean~4 core (no Mathlib), compiling cleanly via \texttt{lake build} in under four seconds.
+  \item \textbf{Kernel-checked rigor:} Zero \texttt{sorry} placeholders and zero \texttt{native\_decide} shortcuts; every theorem is checked directly by the Lean~4 kernel.
+  \item \textbf{Breadth and depth:} 16 real national constitutions of the Americas with exact article citations, 53 kernel-verified theorems, quantitative bicameral/federal supermajority arithmetic, an electoral-cycle term-limit temporal model, and an interactive browser explorer.\footnote{Live interactive explorer and Flip-One-Bit Lab: \url{https://santiberis.github.io/godel-americas/}. Source repository: \url{https://github.com/santiberis/godel-americas}.}
+\end{itemize}
+
+% ==============================================================================
+\section{Formal Constitutional State-Machine Semantics}
+% ==============================================================================
+
+In \texttt{GodelAmericas/Kernel.lean}, a national constitution is modeled as a 10-field record \texttt{Constitution} capturing amendment thresholds (\texttt{Threshold}), entrenchment (\texttt{hasEntrenchmentClause}), G\"odel's self-amendability bit (\texttt{entrenchmentIsSelfAmendable}), executive emergency powers and legislative approval requirements, presidential term-limit entrenchment, judicial removal threshold (\texttt{judicialRemovalThreshold}), pardon scope (\texttt{PardonScope}), substantive judicial review of constitutional amendments (\texttt{hasAmendmentJudicialReview}), and legislative rights-override authority (\texttt{hasNotwithstandingOverride}).
+
+A runtime constitutional order \texttt{ConstState} pairs a configuration \texttt{cfg : Constitution} with four boolean institutional flags: \texttt{isAutocracy}, \texttt{courtCaptured}, \texttt{emergencyRule}, and \texttt{rightsSuspended}. The initial democratic state \texttt{initialState c} sets all four flags to \texttt{false}.
+
+\subsection{Permitted Legal Transitions}
+We define seven deterministic legal transitions \texttt{LegalMove}, with partial transition function $\mathrm{step} : \mathrm{ConstState} \times \mathrm{LegalMove} \to \mathrm{Option}\;\mathrm{ConstState}$:
+\begin{enumerate}[nosep]
+  \item \texttt{selfAmendAmendmentRule}: Enabled iff \texttt{entrenchmentIsSelfAmendable} holds and either \texttt{hasAmendmentJudicialReview = false} or \texttt{courtCaptured = true}. Strips entrenchment and collapses \texttt{amendmentThreshold} to \texttt{.simpleMajority}.
+  \item \texttt{enactAutocracy}: Enabled iff entrenchment is absent, no uncaptured amendment court blocks it, and \texttt{amendmentThreshold = .simpleMajority}. Sets \texttt{isAutocracy := true}.
+  \item \texttt{directConstitutionalCapture}: Enabled iff entrenchment is absent and no uncaptured amendment court blocks it. Sets \texttt{isAutocracy := true} in a single supermajority step.
+  \item \texttt{captureCourt}: Enabled iff \texttt{judicialRemovalThreshold = .simpleMajority}. Sets \texttt{courtCaptured := true}.
+  \item \texttt{reinterpretEntrenchment}: Enabled iff \texttt{courtCaptured = true} and \texttt{hasAmendmentJudicialReview = true}. Neutralizes \texttt{hasEntrenchmentClause} and \texttt{hasTermLimitEntrenchment}.
+  \item \texttt{issueUnilateralEmergencyDecree}: Enabled iff \texttt{hasExecutiveEmergencyDecree} and $\neg$\texttt{emergencyRequiresLegislativeApproval}. Sets \texttt{emergencyRule := true}.
+  \item \texttt{invokeNotwithstanding}: Enabled iff \texttt{hasNotwithstandingOverride}. Sets \texttt{rightsSuspended := true}.
+\end{enumerate}
+
+We define both exact-step reachability \texttt{ReachableIn n s s'} and unbounded-horizon reachability \texttt{Reachable s s'} as inductive propositions, and prove trace soundness (\texttt{runTrace\_sound}): any executable trace \texttt{runTrace s ms = some s'} witnesses \texttt{ReachableIn ms.length s s'}.
+
+\subsection{Core Characterization and Safety Meta-Theorems}
+
+\begin{theorem}[\texttt{godel\_loophole\_iff}]
+Let $\mathrm{godelTrace} = [\texttt{selfAmendAmendmentRule},\, \texttt{enactAutocracy}]$. For every constitution $c$,
+\[
+  \mathrm{HasGodelLoophole}(c) \;\Longleftrightarrow\;
+  \bigl(c.\mathrm{entrenchmentIsSelfAmendable} = \mathrm{true} \;\wedge\; c.\mathrm{hasAmendmentJudicialReview} = \mathrm{false}\bigr).
+\]
+\end{theorem}
+
+\begin{theorem}[\texttt{one\_step\_capture\_iff}]
+For every constitution $c$,
+\[
+  \mathrm{CanReachAutocracyIn}(1, c) \;\Longleftrightarrow\;
+  \bigl(c.\mathrm{hasEntrenchmentClause} = \mathrm{false} \;\wedge\; c.\mathrm{hasAmendmentJudicialReview} = \mathrm{false}\bigr).
+\]
+\end{theorem}
+
+\begin{theorem}[\texttt{constitutional\_safety\_theorem}]
+Define the inductive invariant $\mathrm{SafeInvariant}(s)$ asserting $\neg s.\mathrm{isAutocracy} \wedge \neg s.\mathrm{courtCaptured} \wedge s.\mathrm{cfg.hasEntrenchmentClause} \wedge \neg s.\mathrm{cfg.entrenchmentIsSelfAmendable} \wedge s.\mathrm{cfg.hasAmendmentJudicialReview} \wedge (s.\mathrm{cfg.judicialRemovalThreshold} \neq \texttt{.simpleMajority})$. Then every move in \texttt{LegalMove} preserves $\mathrm{SafeInvariant}$, and therefore any constitution $c$ satisfying these four structural hypotheses obeys
+\[
+  \neg\,\mathrm{CanReachAutocracy}(c)
+\]
+across \emph{all} finite sequences of legal moves of arbitrary length.
+\end{theorem}
+
+% ==============================================================================
+\section{Quantitative Supermajority Arithmetic \& Electoral Temporal Logic}
+% ==============================================================================
+
+A qualitative boolean model answers \emph{whether} a legal pathway exists, but constitutional engineers also ask \emph{how large a legislative coalition} is required and \emph{how term limits behave across electoral cycles}. \texttt{GodelAmericas/Quantitative.lean} addresses both questions with 18 kernel-verified theorems.
+
+\subsection{Exact Legislative Supermajority Arithmetic}
+To avoid floating-point rounding ambiguity, we represent a fractional supermajority $num / den$ in a chamber of $S$ seats via exact integer arithmetic:
+\[
+  \mathrm{meetsFraction}(v, S, num, den) \;\equiv\; v \cdot den \ge S \cdot num,
+  \qquad
+  \mathrm{minQuorum}(S, num, den) \;=\; \left\lfloor \frac{S \cdot num + den - 1}{den} \right\rfloor.
+\]
+We prove soundness (\texttt{minQuorum\_meetsFraction}), minimality (\texttt{minQuorum\_minimal}), upper boundedness (\texttt{minQuorum\_le\_seats}), and the \emph{Veto Minority Impossibility Theorem} (\texttt{veto\_minority\_blocks\_amendment}): any opposition bloc of at least $S - \mathrm{minQuorum}(S, num, den) + 1$ votes makes passage mathematically impossible.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Kernel-verified exact legislative supermajority and federal ratification quorums (\texttt{Quantitative.lean}).}
+\label{tab:quantitative}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+\textbf{Country (Provision)} & \textbf{Frac.} & \textbf{Lower} & \textbf{Upper} & \textbf{Rounds} & \textbf{States} & \textbf{Veto (Upper)} & \textbf{Step-1 Drop} \\
+\midrule
+United States (Art.~V) & $2/3$ & $290/435$ & $67/100$ & 1 & $38/50$ & $34$ Sen. / $13$ St. & $-72$ H / $-16$ S \\
+Mexico (CPEUM Art.~135) & $2/3$ & $334/500$ & $86/128$ & 1 & $17/32$ & $43$ Sen. / $16$ St. & $-83$ D / $-21$ S \\
+Brazil (CF/88 Art.~60~\S2\textdegree) & $3/5$ & $308/513$ & $49/81$ & 2 & --- & $33$ Sen. (4 votes) & Blocked (Art.~60~\S4\textdegree) \\
+Chile (CPR Art.~127) & $4/7$ & $89/155$ & $29/50$ & 1 & --- & $22$ Sen. & $-11$ D / $-3$ S \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We verify the strict hemispheric fraction ordering $4/7 < 3/5 < 2/3$ (\texttt{chile\_art\_127\_and\_hemispheric\_ordering}), prove that Mexico's federal ratification ratio ($17/32 = 53.125\%$) is strictly lower than the U.S.\ Article~V ratio ($38/50 = 76.0\%$, \texttt{mexico\_art\_135\_exact\_quorums}), and quantify G\"odel Step-1 threshold collapse (\texttt{godel\_step1\_threshold\_collapse}): amending the amending rule reduces the coalition needed in Step~2 by 72 House seats and 16 Senate seats in the U.S.\ (and 83 Deputies and 21 Senators in Mexico) while eliminating state ratification entirely.
+
+\subsection{Electoral-Cycle Term-Limit State Machine}
+We model executive tenure across discrete electoral cycles via \texttt{ElectoralState} containing \texttt{termNumber}, \texttt{maxConsecutiveTerms}, \texttt{incumbentCanSelfExtend}, \texttt{courtCanReinterpretTermLimit}, and \texttt{termLimitBreached}, with four transitions: \texttt{rotateExecutive}, \texttt{reelectWithinLimit}, \texttt{selfExtendTermLimit}, and \texttt{courtReinterpretTermLimit}.
+
+\begin{theorem}[\texttt{electoral\_safety\_theorem}]
+If an electoral system starts within its constitutional cap ($1 \le \mathrm{termNumber} \le \mathrm{maxConsecutiveTerms}$) with $\mathrm{termLimitBreached} = \mathrm{false}$, $\mathrm{incumbentCanSelfExtend} = \mathrm{false}$, and $\mathrm{courtCanReinterpretTermLimit} = \mathrm{false}$, then $\neg\,\mathrm{CanExceedTermLimit}(s)$ holds across all finite sequences of electoral cycles.
+\end{theorem}
+
+Instantiating this temporal state machine across four landmark Latin American cases yields \texttt{comparative\_term\_limit\_quad\_synthesis}:
+\begin{itemize}[nosep]
+  \item \textbf{Mexico (Art.~83 \emph{no reelecci\'on} + Art.~135):} Ordinary re-election and judicial waiver are both blocked, yet unentrenched Art.~135 self-amendment can legally breach the 1-term cap (\texttt{mexico\_art\_83\_no\_reelection\_vs\_art\_135}).
+  \item \textbf{Colombia (Art.~197 + C-141/2010):} A 2nd consecutive term is reachable, yet a 3rd consecutive term is provably unreachable across all finite electoral cycles, formalizing the Constitutional Court's landmark 2010 block of a third-term referendum (\texttt{colombia\_c141\_blocks\_third\_term}).
+  \item \textbf{El Salvador (Art.~152/154 + 2021 Sala Res.~1-2021):} Ordinary re-election and legislative self-extension are blocked by Art.~248 inc.~4, yet the replacement Sala's September~3, 2021 reinterpretation breaches the 1-term cap in a single step (\texttt{el\_salvador\_2021\_sala\_term\_limit\_bypass}).
+  \item \textbf{Bolivia (Art.~168 + 2017 TCP SCP~0084/2017):} Legislative self-extension is blocked following the February 2016 referendum, yet TCP SCP~0084/2017 (invoking an unqualified ``human right'' to re-election) unlocks arbitrary $k+1$ consecutive terms for all $k \in \mathbb{N}$ (\texttt{bolivia\_2017\_tcp\_indefinite\_reelection}).
+\end{itemize}
+
+% ==============================================================================
+\section{16-Country Hemispheric Census}
+% ==============================================================================
+
+Combining \texttt{Americas.lean} (8 core countries) and \texttt{AmericasExtended.lean} (8 extended countries), Theorem~26 (\texttt{full\_americas\_16\_country\_census}) proves in the Lean~4 kernel that across the 16 modeled Constitutions of the Americas:
+\begin{itemize}[nosep]
+  \item \textbf{8} admit G\"odel's classic 2-step self-amendment loophole (United States, Mexico, Chile, Argentina, Peru, Uruguay, Panama, Paraguay);
+  \item \textbf{8} block G\"odel's classic loophole, of which \textbf{6} satisfy the unbounded-horizon \texttt{SafeInvariant} (Brazil, Colombia, Canada, Costa Rica, Ecuador, Dominican Republic) and \textbf{2} remain vulnerable to the 3-step court-capture bypass (El Salvador, Bolivia);
+  \item \textbf{4} expose a 1-step unilateral executive emergency decree pathway (Argentina, Peru, Panama, Ecuador);
+  \item \textbf{1} exposes a 1-step legislative rights-override pathway without constitutional amendment (Canada s.~33).
+\end{itemize}
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\caption{Kernel-verified 16-country hemispheric census (\texttt{full\_americas\_16\_country\_census}).}
+\label{tab:census}
+\begin{tabular}{@{}llccccccl@{}}
+\toprule
+\textbf{Country} & \textbf{Primary Provision} & \textbf{Amend} & \textbf{1-Step} & \textbf{G\"odel} & \textbf{Safe} & \textbf{Court} & \textbf{Emerg./s.33} & \textbf{Key Mechanism} \\
+\midrule
+United States & U.S.\ Const.\ Art.~V & $2/3+$St. & Yes & Yes & No & No & --- & Self-amendable Art.~V (1947) \\
+Mexico & CPEUM Art.~135, 105/107 & $2/3+$St. & Yes & Yes & No & No & --- & Oct.~2024 bars amendment review \\
+Brazil & CF/88 Art.~60~\S4\textdegree & $3/5$ & No & No & \textbf{Yes} & No & --- & STF rejects \emph{dupla revis\~ao} \\
+Colombia & CP~1991 Art.~374--379 & Abs.\ Maj. & No & No & \textbf{Yes} & No & --- & Substitution doctrine (C-141/10) \\
+Chile & CPR Art.~127--129 & $4/7$ & Yes & Yes & No & No & --- & Law 21.481; procedural TC only \\
+Argentina & CN Art.~30, 99 inc.~3 & $2/3$ & Yes & Yes & No & No & Emerg. & Total reform + unilateral DNU \\
+El Salvador & Const.~1983 Art.~248 & $2/3$ & No & No & No (3) & \textbf{Yes} & --- & 2021 Sala removal + reinterp. \\
+Canada & Const.\ Act~1982 Pt.~V & Unanim. & No & No & \textbf{Yes} & No & s.~33 & s.~41(e) closes G\"odel; s.~33 override \\
+Peru & Const.~1993 Art.~206, 137 & $2/3$ & Yes & Yes & No & No & Emerg. & Unentrenched + Art.~137 emergency \\
+Uruguay & Const.~1967 Art.~331 & $2/3$ & Yes & Yes & No & No & --- & Total reform; no pres.\ pardon \\
+Costa Rica & Const.~1949 Art.~195--196 & $2/3$ & No & No & \textbf{Yes} & No & --- & Sala~IV substantive review \\
+Panama & Const.~1972 Art.~313, 55 & Abs.\ Maj. & Yes & Yes & No & No & Emerg. & Self-amendable + 10-day urgency \\
+Ecuador & Const.~2008 Art.~441--444 & $2/3$ & No & No & \textbf{Yes} & No & Emerg. & Prior CC \emph{dictamen} + Art.~164 \\
+Paraguay & Const.~1992 Art.~289--290 & $2/3$ & Yes & Yes & No & No & --- & Unconstrained Art.~289 Reforma \\
+Dominican Rep. & Const.~2015 Art.~268--272 & $2/3$ & No & No & \textbf{Yes} & No & --- & Explicit Art.~268 \emph{cl\'ausula p\'etrea} \\
+Bolivia & Const.~2009 Art.~411, 168 & $2/3$ & No & No & No (3) & \textbf{Yes} & --- & 2017 TCP human-right bypass \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ==============================================================================
+\section{Key Comparative Theorems and Case Studies}
+% ==============================================================================
+
+\subsection{Brazil's Art.~60~\S4\textdegree{} and the Formal \emph{Dupla Revis\~ao} Test}
+Brazilian constitutional theory has long debated whether Art.~60~\S4\textdegree{} (\emph{cl\'ausulas p\'etreas}) could be circumvented by \emph{dupla revis\~ao} (double revision): repealing Art.~60~\S4\textdegree{} first, then repealing democracy. The Supremo Tribunal Federal (ADI~939, MS~20.257) rejected double revision, treating Art.~60~\S4\textdegree{} as implicitly self-entrenched. We prove both sides formally: \texttt{brazil\_safe\_against\_autocracy} proves $\neg\,\mathrm{CanReachAutocracy}(\mathrm{brazil})$, while \texttt{brazil\_double\_revision\_opens\_godel\_loophole} (Theorem~7) proves that flipping \texttt{entrenchmentIsSelfAmendable := true} and \texttt{hasAmendmentJudicialReview := false} preserves 1-step safety ($\neg\,\mathrm{CanReachAutocracyIn}(1)$) yet immediately opens G\"odel's 2-step loophole ($\mathrm{HasGodelLoophole} \wedge \mathrm{CanReachAutocracyIn}(2)$).
+
+\subsection{The El Salvador (2021) -- Bolivia (2017) Court-Capture Parallel}
+Textual entrenchment alone is necessary but insufficient. Theorem~25 (\texttt{el\_salvador\_bolivia\_court\_capture\_parallel}) proves that El Salvador (Art.~248 inc.~4) and Bolivia (Art.~411.I) share an identical structural signature: both defeat 1-step capture and classic 2-step G\"odel self-amendment, yet because both permit simple-majority legislative removal or suspension of constitutional judges, both admit the exact 3-step trace $[\texttt{captureCourt},\, \texttt{reinterpretEntrenchment},\, \texttt{directConstitutionalCapture}]$.
+
+\subsection{Canada's Section~33 Asymmetry}
+Canada's Constitution Act~1982 s.~41(e) explicitly requires unanimity of Parliament and all ten provincial legislatures to amend the amending formula itself, directly closing G\"odel's Loophole. Theorem~12 (\texttt{canada\_godel\_safe\_but\_notwithstanding\_exposed}) and Theorem~15 (\texttt{brazil\_vs\_canada\_s33\_contrast}) prove that while Canada achieves unbounded autocracy safety on par with Brazil, Section~33 (the Notwithstanding Clause) opens a 1-step legislative rights-override pathway (\texttt{rightsSuspended := true}) absent in Brazil.
+
+\subsection{Mexico's October~31, 2024 \emph{Supremac\'ia Constitucional} Reform}
+Mexico's CPEUM Art.~135 requires two-thirds of Congress present plus a majority of state legislatures ($17/32$) and contains no substantive \emph{cl\'ausula p\'etrea}. On October~31, 2024, Mexico amended Articles~105 and~107 to expressly bar \emph{amparo}, \emph{acciones de inconstitucionalidad}, and \emph{controversias constitucionales} against constitutional reforms. In our formal semantics, this reform locks \texttt{hasAmendmentJudicialReview := false}, formally guaranteeing both \texttt{mexico\_has\_godel\_loophole} (Theorem~3) and \texttt{mexico\_one\_step\_capture} (Theorem~4), alongside the Art.~83 term-limit self-amendment vulnerability proved in \texttt{Quantitative.lean}.
+
+% ==============================================================================
+\section{Limitations and Future Work}
+% ==============================================================================
+
+Formal verification sharpens constitutional analysis precisely by making modeling assumptions explicit. First, our transition system models \emph{intra-constitutional} legal pathways; extra-constitutional military coups, armed insurrection, or outright refusal to obey judicial rulings lie outside the formal transition relation. Second, boolean flags such as \texttt{hasAmendmentJudicialReview} abstract away gradations of judicial independence, appointment staggeredness, and informal political norms (e.g., Uruguay's robust democratic culture despite its formal Art.~331 openness). Third, while \texttt{Quantitative.lean} models exact chamber seat counts and state ratification ratios, future work should incorporate bicameral coalition games, staggered Senate elections, mandatory popular referenda (as in Uruguay Art.~331 and Dominican Republic Art.~272), and multi-agent game-theoretic equilibria for judicial packing.
+
+\begin{thebibliography}{9}
+\bibitem{morgenstern1971}
+O.~Morgenstern, \emph{History of the Naturalization of Kurt G\"odel}, unpublished memorandum, September 13, 1971 (Institute for Advanced Study archives, Princeton, NJ).
+
+\bibitem{guerrapujol2013}
+F.~E.\ Guerra-Pujol, ``G\"odel's Loophole,'' \emph{Capital University Law Review}, vol.~41, pp.~637--673, 2013.
+
+\bibitem{roznai2017}
+Y.~Roznai, \emph{Unconstitutional Constitutional Amendments: The Limits of Amendment Powers}, Oxford University Press, 2017.
+
+\bibitem{landau2013}
+D.~Landau, ``Abusive Constitutionalism,'' \emph{UC Davis Law Review}, vol.~47, pp.~189--260, 2013.
+
+\bibitem{dixonlandau2021}
+R.~Dixon and D.~Landau, \emph{Abusive Constitutional Borrowing: Legal Globalization and the Subversion of Liberal Democracy}, Oxford University Press, 2021.
+
+\bibitem{cases}
+Primary Constitutional Rulings Cited: \emph{Coleman v.\ Miller}, 307 U.S.\ 433 (1939); Brazil STF ADI~939 (1993) \& MS~20.257 (1980); Colombia Corte Constitucional Sentencias C-551/2003 \& C-141/2010; \emph{Reference re Senate Reform}, 2014 SCC~32 (Canada); El Salvador Sala de lo Constitucional Res.\ 1-2021 (Sept.\ 3, 2021); Bolivia TCP SCP~0084/2017 (Nov.\ 28, 2017); Mexico DOF Decree amending Arts.~105 \& 107 CPEUM (Oct.\ 31, 2024).
+\end{thebibliography}
+
+\end{document}
