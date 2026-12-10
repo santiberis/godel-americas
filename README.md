@@ -106,12 +106,31 @@ Proven directly in `full_hemisphere_35_census` (`Theorems35.lean`), yielding an 
 - **Gödel Step-1 Threshold Collapse:** Self-amendment cuts required legislative votes by `72` House / `16` Senate seats in the U.S. and `83` Deputies / `21` Senate seats in Mexico while eliminating federal ratification.
 - **Electoral-Cycle Term-Limit Temporal State Machine:** Formalizes Mexico Art. 83 (*no reelección* vs. Art. 135 self-amendment), Colombia C-141/2010 (unboundedly safe against a 3rd consecutive term), El Salvador 2021 Sala Res. 1-2021 (court reinterpretation of 1-term cap), and Bolivia 2017 TCP SCP 0084/2017 (unbounded `k + 1` consecutive terms via judicial waiver).
 
+## Kernel TCB Audit (`#print axioms`)
+
+Running `lake env lean GodelAmericas/VerifyAxioms.lean` produces the following verbatim Lean 4.36.0 kernel output — **zero `sorryAx`, zero `Lean.ofReduceBool`, zero `Lean.trustCompiler`, zero custom axioms**:
+
+```text
+'GodelAmericas.full_hemisphere_35_census' does not depend on any axioms
+'GodelAmericas.brazil_safe_against_autocracy' depends on axioms: [propext]
+'GodelAmericas.brazil_double_revision_opens_godel_loophole' depends on axioms: [propext]
+'GodelAmericas.el_salvador_court_capture_pathway' depends on axioms: [propext]
+'GodelAmericas.bolivia_2017_tcp_indefinite_reelection' depends on axioms: [propext]
+'GodelAmericas.honduras_2015_court_capture_parallel' depends on axioms: [propext]
+'GodelAmericas.belize_bowen_basic_structure_safe' depends on axioms: [propext]
+'GodelAmericas.veto_minority_blocks_amendment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GodelAmericas.godel_step1_threshold_collapse' depends on axioms: [propext]
+'GodelAmericas.electoral_safety_theorem' depends on axioms: [propext, Quot.sound]
+'GodelAmericas.comparative_term_limit_quad_synthesis' depends on axioms: [propext, Quot.sound]
+```
+
 ## Building
 
 Requires Lean `v4.36.0` (via `elan`):
 
 ```bash
 lake clean && lake build
+lake env lean GodelAmericas/VerifyAxioms.lean
 ```
 
 ## License
