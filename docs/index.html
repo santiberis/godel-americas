@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>godel-americas — Formalizing Kurt Gödel's 1947 Constitutional Loophole in Lean 4</title>
-  <meta name="description" content="Pure Lean 4.36.0 formalization of Kurt Gödel's 1947 Constitutional Loophole, quantitative supermajorities, and comparative legal pathways to autocracy across 16 Constitutions of the Americas." />
+  <title>godel-americas v2.0 — Kurt Gödel's 1947 Constitutional Loophole Across All 35 States of the Americas</title>
+  <meta name="description" content="Pure Lean 4.36.0 formalization of Kurt Gödel's 1947 Constitutional Loophole, quantitative supermajorities, and comparative legal pathways to autocracy across all 35 sovereign states of the Americas." />
   <style>
     :root {
       --bg: #FAF8F4;
@@ -1182,13 +1182,13 @@
     <div class="topbar-inner">
       <a class="brand" href="#top">
         <span class="brand-name">godel-americas</span>
-        <span class="brand-tag">v1.0 · Lean 4.36.0</span>
+        <span class="brand-tag">v2.0 · Lean 4.36.0</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
-        <a href="#explorer">16 Constitutions</a>
+        <a href="#explorer">35 States</a>
         <a href="#diff">Country Diff</a>
         <a href="#lab">Flip-One-Bit Lab</a>
-        <a href="#theorems">Theorems</a>
+        <a href="#theorems">64 Theorems</a>
         <a href="#verify">Verify</a>
         <a class="keep-mobile" href="https://github.com/santiberis/godel-americas" target="_blank" rel="noopener">GitHub ↗</a>
         <button id="themeToggle" class="theme-btn" type="button" aria-label="Toggle color theme">Dark</button>
@@ -1199,40 +1199,41 @@
   <main id="top" class="container">
     <!-- Hero -->
     <section class="hero">
-      <p class="kicker">v1.0 · Pure Lean 4 Core · Zero Mathlib · Zero sorry · Zero native_decide</p>
-      <h1>Kurt Gödel's 1947 Constitutional Loophole, Formally Verified Across 16 Constitutions of the Americas</h1>
+      <p class="kicker">v2.0 · 100% Western Hemisphere (All 35 OAS States) · Zero Mathlib · Zero sorry · Zero native_decide</p>
+      <h1>Kurt Gödel's 1947 Constitutional Loophole, Formally Verified Across All 35 Sovereign States of the Americas</h1>
       <p class="hero-lead">
         In December 1947, logician Kurt Gödel told Oskar Morgenstern and Albert Einstein that he had found a
         &ldquo;logical-legal contradiction&rdquo; in Article V of the U.S. Constitution: an amendment rule that does not entrench itself can be amended in Step 1 to establish autocracy in Step 2.
-        <code>godel-americas</code> formalizes this constitutional state machine, quantitative supermajority arithmetic, and electoral term-limit temporal logic in Lean 4 across 16 real constitutions with exact article citations, proving 53 theorems directly in the Lean kernel.
+        <code>godel-americas</code> v2.0 formalizes this constitutional state machine, quantitative supermajority arithmetic, and electoral term-limit temporal logic in Lean 4 across <strong>all 35 sovereign states of the Americas</strong> (zero sampling bias) with exact article citations, proving <strong>64 theorems</strong> directly in the Lean kernel.
       </p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="#lab">Open Flip-One-Bit Lab</a>
-        <a class="btn" href="#explorer">Explore 16 Constitutions</a>
+        <a class="btn" href="#explorer">Explore All 35 States</a>
         <a class="btn" href="#diff">Side-by-Side Diff</a>
-        <a class="btn" href="https://github.com/santiberis/godel-americas/blob/master/paper/godel_americas.tex" target="_blank" rel="noopener">LaTeX Preprint ↗</a>
+        <a class="btn" href="https://github.com/santiberis/godel-americas/blob/master/paper/godel_americas.pdf" target="_blank" rel="noopener">Preprint PDF ↗</a>
+        <a class="btn" href="https://github.com/santiberis/godel-americas/blob/master/paper/godel_americas.tex" target="_blank" rel="noopener">LaTeX Source ↗</a>
       </div>
 
       <div class="stats-grid">
         <div class="stat-card">
-          <div class="stat-num navy">16</div>
-          <div class="stat-label">Modeled Constitutions</div>
-          <div class="stat-sub">fullAmericasCatalog.length = 16</div>
+          <div class="stat-num navy">35</div>
+          <div class="stat-label">Sovereign States (100% OAS)</div>
+          <div class="stat-sub">fullHemisphere35Catalog.length = 35</div>
         </div>
         <div class="stat-card">
-          <div class="stat-num crimson">8</div>
+          <div class="stat-num crimson">22</div>
           <div class="stat-label">Admit Gödel's Loophole</div>
-          <div class="stat-sub">US · MX · CL · AR · PE · UY · PA · PY</div>
+          <div class="stat-sub">62.9% of the Western Hemisphere</div>
         </div>
         <div class="stat-card">
-          <div class="stat-num safe">6</div>
+          <div class="stat-num safe">9</div>
           <div class="stat-label">Unboundedly Safe</div>
-          <div class="stat-sub">BR · CO · CA · CR · EC · DO</div>
+          <div class="stat-sub">BR · CO · CA · CR · EC · DO · GT · HT · BZ</div>
         </div>
         <div class="stat-card">
-          <div class="stat-num">53</div>
+          <div class="stat-num">64</div>
           <div class="stat-label">Kernel-Verified Theorems</div>
-          <div class="stat-sub">6 Lean modules · 0 sorry</div>
+          <div class="stat-sub">8 Lean modules · 0 sorry · 3 Court-Bypass · 1 Textual</div>
         </div>
       </div>
     </section>
@@ -1241,19 +1242,21 @@
     <section id="explorer">
       <div class="section-head">
         <div>
-          <p class="section-kicker">01 · Hemispheric Census (16 Countries)</p>
+          <p class="section-kicker">01 · Complete Hemispheric Census (All 35 Sovereign States)</p>
           <h2>Americas Constitutional Explorer</h2>
           <p class="section-desc">
-            Every constitution is encoded as a Lean 4 <code>Constitution</code> record with real article citations in
-            <a href="https://github.com/santiberis/godel-americas/blob/master/GodelAmericas/Americas.lean" target="_blank" rel="noopener"><code>Americas.lean</code></a>
-            and
-            <a href="https://github.com/santiberis/godel-americas/blob/master/GodelAmericas/AmericasExtended.lean" target="_blank" rel="noopener"><code>AmericasExtended.lean</code></a>.
-            Select any country to inspect its exact struct fields, citations, and kernel-verified theorems.
+            Every sovereign state of the Americas is encoded as a Lean 4 <code>Constitution</code> record with real article citations across
+            <a href="https://github.com/santiberis/godel-americas/blob/master/GodelAmericas/Americas.lean" target="_blank" rel="noopener"><code>Americas.lean</code></a>,
+            <a href="https://github.com/santiberis/godel-americas/blob/master/GodelAmericas/AmericasExtended.lean" target="_blank" rel="noopener"><code>AmericasExtended.lean</code></a>, and
+            <a href="https://github.com/santiberis/godel-americas/blob/master/GodelAmericas/Hemisphere35.lean" target="_blank" rel="noopener"><code>Hemisphere35.lean</code></a>.
+            Filter by region and vulnerability class, then select any country to inspect its exact struct fields, citations, and kernel-verified theorems.
           </p>
         </div>
       </div>
 
-      <div id="filterBar" class="filter-bar" role="tablist" aria-label="Filter constitutions"></div>
+      <div id="regionFilterBar" class="filter-bar" role="tablist" aria-label="Filter by region" style="margin-bottom:0.65rem;"></div>
+      <div id="filterBar" class="filter-bar" role="tablist" aria-label="Filter by vulnerability class"></div>
+      <div id="explorerCount" style="font-family:var(--font-mono); font-size:0.76rem; color:var(--ink-muted); margin-bottom:0.85rem;"></div>
       <div id="explorerGrid" class="explorer-grid"></div>
       <div id="inspector" class="inspector" aria-live="polite"></div>
     </section>
@@ -1265,8 +1268,8 @@
           <p class="section-kicker">02 · Structural Asymmetry Comparison</p>
           <h2>Side-by-Side Country Diff</h2>
           <p class="section-desc">
-            Compare any two of the 16 modeled constitutions field-by-field to isolate the exact constitutional bits
-            that separate unbounded formal safety from 1-step capture, 2-step Gödel self-amendment, or 3-step court capture.
+            Compare any two of the 35 sovereign states of the Americas field-by-field to isolate the exact constitutional bits
+            that separate unbounded formal safety from 1-step capture, 2-step Gödel self-amendment, 3-step court capture, or textual-only entrenchment.
           </p>
         </div>
       </div>
@@ -1315,7 +1318,11 @@
         </div>
       </div>
 
-      <div id="presetStrip" class="preset-strip" aria-label="Load constitutional preset"></div>
+      <div style="display:flex; flex-wrap:wrap; gap:0.75rem; align-items:center; margin-bottom:0.85rem;">
+        <label class="subhead" for="labPresetSelect" style="margin:0;">Load any of 35 States + Counterfactual:</label>
+        <select id="labPresetSelect" class="diff-select" style="max-width:420px;"></select>
+      </div>
+      <div id="presetStrip" class="preset-strip" aria-label="Quick constitutional presets"></div>
 
       <div class="lab-grid">
         <div class="lab-panel">
@@ -1353,12 +1360,13 @@
       <div class="section-head">
         <div>
           <p class="section-kicker">04 · Formal Proof Ledger</p>
-          <h2>53 Kernel-Verified Theorems Across 6 Lean Modules</h2>
+          <h2>64 Kernel-Verified Theorems Across 8 Lean Modules</h2>
           <p class="section-desc">
             Direct links to
             <a href="https://github.com/santiberis/godel-americas/blob/master/GodelAmericas/Kernel.lean" target="_blank" rel="noopener"><code>Kernel.lean</code></a>,
             <a href="https://github.com/santiberis/godel-americas/blob/master/GodelAmericas/Theorems.lean" target="_blank" rel="noopener"><code>Theorems.lean</code></a>,
-            <a href="https://github.com/santiberis/godel-americas/blob/master/GodelAmericas/TheoremsExtended.lean" target="_blank" rel="noopener"><code>TheoremsExtended.lean</code></a>, and
+            <a href="https://github.com/santiberis/godel-americas/blob/master/GodelAmericas/TheoremsExtended.lean" target="_blank" rel="noopener"><code>TheoremsExtended.lean</code></a>,
+            <a href="https://github.com/santiberis/godel-americas/blob/master/GodelAmericas/Theorems35.lean" target="_blank" rel="noopener"><code>Theorems35.lean</code></a>, and
             <a href="https://github.com/santiberis/godel-americas/blob/master/GodelAmericas/Quantitative.lean" target="_blank" rel="noopener"><code>Quantitative.lean</code></a>.
           </p>
         </div>
@@ -1409,17 +1417,17 @@ lake clean && lake build</pre>
             <div class="file-card-name">GodelAmericas/Kernel.lean ↗</div>
             <div class="file-card-desc"><code>Constitution</code>, <code>ConstState</code>, 7 <code>LegalMove</code>s, <code>step</code>, <code>godel_loophole_iff</code>, <code>one_step_capture_iff</code>, <code>constitutional_safety_theorem</code>.</div>
           </a>
-          <a class="file-card" href="https://github.com/santiberis/godel-americas/blob/master/GodelAmericas/Americas.lean" target="_blank" rel="noopener">
-            <div class="file-card-name">GodelAmericas/Americas.lean &amp; AmericasExtended.lean ↗</div>
-            <div class="file-card-desc">16 national constitutional models with article citations + <code>brazilDoubleRevision</code> counterfactual.</div>
+          <a class="file-card" href="https://github.com/santiberis/godel-americas/blob/master/GodelAmericas/Hemisphere35.lean" target="_blank" rel="noopener">
+            <div class="file-card-name">Americas.lean · AmericasExtended.lean · Hemisphere35.lean ↗</div>
+            <div class="file-card-desc">All 35 sovereign states of the Americas with exact constitutional article citations + <code>brazilDoubleRevision</code> counterfactual.</div>
           </a>
-          <a class="file-card" href="https://github.com/santiberis/godel-americas/blob/master/GodelAmericas/Quantitative.lean" target="_blank" rel="noopener">
-            <div class="file-card-name">GodelAmericas/Quantitative.lean ↗</div>
-            <div class="file-card-desc">Exact supermajority arithmetic (US, MX, BR, CL) + Electoral-Cycle Term-Limit Temporal State Machine (MX, CO, SV, BO).</div>
+          <a class="file-card" href="https://github.com/santiberis/godel-americas/blob/master/GodelAmericas/Theorems35.lean" target="_blank" rel="noopener">
+            <div class="file-card-name">GodelAmericas/Theorems35.lean &amp; Quantitative.lean ↗</div>
+            <div class="file-card-desc"><code>full_hemisphere_35_census</code>, Honduras–Bolivia–El Salvador trilogy, Caribbean Westminster guard, supermajority arithmetic &amp; electoral temporal logic.</div>
           </a>
-          <a class="file-card" href="https://github.com/santiberis/godel-americas/blob/master/paper/godel_americas.tex" target="_blank" rel="noopener">
-            <div class="file-card-name">paper/godel_americas.tex ↗</div>
-            <div class="file-card-desc">Publication-ready arXiv/SSRN LaTeX preprint with full formal semantics, 16-country census table, and comparative proofs.</div>
+          <a class="file-card" href="https://github.com/santiberis/godel-americas/blob/master/paper/godel_americas.pdf" target="_blank" rel="noopener">
+            <div class="file-card-name">paper/godel_americas.pdf &amp; godel_americas.tex ↗</div>
+            <div class="file-card-desc">Publication-ready v2.0 arXiv/SSRN preprint (compiled PDF + LaTeX source) covering all 35 sovereign states of the Western Hemisphere.</div>
           </a>
         </div>
       </div>
@@ -1462,6 +1470,7 @@ lake clean && lake build</pre>
       const CONSTITUTIONS = [
         {
           id: "unitedStates",
+          region: "north",
           shortName: "United States",
           leanName: "unitedStates",
           country: "United States (U.S. Const., Art. V)",
@@ -1493,6 +1502,7 @@ lake clean && lake build</pre>
         },
         {
           id: "mexico",
+          region: "north",
           shortName: "Mexico",
           leanName: "mexico",
           country: "Mexico (CPEUM, Art. 135, Art. 29, 2024 Art. 105/107)",
@@ -1523,6 +1533,7 @@ lake clean && lake build</pre>
         },
         {
           id: "brazil",
+          region: "south",
           shortName: "Brazil",
           leanName: "brazil",
           country: "Brazil (CF/88, Art. 60 §4°)",
@@ -1555,6 +1566,7 @@ lake clean && lake build</pre>
         },
         {
           id: "colombia",
+          region: "south",
           shortName: "Colombia",
           leanName: "colombia",
           country: "Colombia (CP 1991, Art. 374–379 + Substitution Doctrine)",
@@ -1584,6 +1596,7 @@ lake clean && lake build</pre>
         },
         {
           id: "chile",
+          region: "south",
           shortName: "Chile",
           leanName: "chile",
           country: "Chile (CPR, Art. 127–129)",
@@ -1612,6 +1625,7 @@ lake clean && lake build</pre>
         },
         {
           id: "argentina",
+          region: "south",
           shortName: "Argentina",
           leanName: "argentina",
           country: "Argentina (CN, Art. 30 + Art. 99 inc. 3 DNU)",
@@ -1640,6 +1654,7 @@ lake clean && lake build</pre>
         },
         {
           id: "elSalvador",
+          region: "central",
           shortName: "El Salvador",
           leanName: "elSalvador",
           country: "El Salvador (Const. 1983, Art. 248 + Art. 152/154 + 2021 Sala)",
@@ -1668,6 +1683,7 @@ lake clean && lake build</pre>
         },
         {
           id: "canada",
+          region: "north",
           shortName: "Canada",
           leanName: "canada",
           country: "Canada (Constitution Act 1982, s. 38–49 + s. 33)",
@@ -1697,6 +1713,7 @@ lake clean && lake build</pre>
         },
         {
           id: "peru",
+          region: "south",
           shortName: "Peru",
           leanName: "peru",
           country: "Peru (Const. 1993, Art. 206 + Art. 137)",
@@ -1725,6 +1742,7 @@ lake clean && lake build</pre>
         },
         {
           id: "uruguay",
+          region: "south",
           shortName: "Uruguay",
           leanName: "uruguay",
           country: "Uruguay (Const. 1967, Art. 331)",
@@ -1753,6 +1771,7 @@ lake clean && lake build</pre>
         },
         {
           id: "costaRica",
+          region: "central",
           shortName: "Costa Rica",
           leanName: "costaRica",
           country: "Costa Rica (Const. 1949, Art. 195–196 + Sala IV)",
@@ -1781,6 +1800,7 @@ lake clean && lake build</pre>
         },
         {
           id: "panama",
+          region: "central",
           shortName: "Panama",
           leanName: "panama",
           country: "Panama (Const. 1972, Art. 313–314 + Art. 55)",
@@ -1809,6 +1829,7 @@ lake clean && lake build</pre>
         },
         {
           id: "ecuador",
+          region: "south",
           shortName: "Ecuador",
           leanName: "ecuador",
           country: "Ecuador (Const. 2008, Art. 441–444 + Art. 164–166)",
@@ -1837,6 +1858,7 @@ lake clean && lake build</pre>
         },
         {
           id: "paraguay",
+          region: "south",
           shortName: "Paraguay",
           leanName: "paraguay",
           country: "Paraguay (Const. 1992, Art. 289–290)",
@@ -1865,6 +1887,7 @@ lake clean && lake build</pre>
         },
         {
           id: "dominicanRepublic",
+          region: "caribbean",
           shortName: "Dominican Republic",
           leanName: "dominicanRepublic",
           country: "Dominican Republic (Const. 2015, Art. 268–272 Cláusula Pétrea)",
@@ -1893,6 +1916,7 @@ lake clean && lake build</pre>
         },
         {
           id: "bolivia",
+          region: "south",
           shortName: "Bolivia",
           leanName: "bolivia",
           country: "Bolivia (Const. 2009, Art. 411 + Art. 168 + 2017 TCP)",
@@ -1918,7 +1942,552 @@ lake clean && lake build</pre>
           theorems: [
             { name: "bolivia_court_capture_pathway", line: "GodelAmericas/TheoremsExtended.lean#L117-L143" },
             { name: "el_salvador_bolivia_court_capture_parallel", line: "GodelAmericas/TheoremsExtended.lean#L150-L162" },
+            { name: "honduras_2015_court_capture_parallel", line: "GodelAmericas/Theorems35.lean#L61-L79" },
             { name: "bolivia_2017_tcp_indefinite_reelection", line: "GodelAmericas/Quantitative.lean#L555-L589" }
+          ]
+        },
+        {
+          id: "guatemala",
+          region: "central",
+          shortName: "Guatemala",
+          leanName: "guatemala",
+          country: "Guatemala (Const. 1985, Art. 277–281 Cláusula Pétrea)",
+          instrument: "Const. 1985, Art. 277–281 & Art. 187",
+          sourceLine: "GodelAmericas/Hemisphere35.lean#L49-L60",
+          amendmentThreshold: "twoThirds",
+          hasEntrenchmentClause: true,
+          entrenchmentIsSelfAmendable: false,
+          hasExecutiveEmergencyDecree: true,
+          emergencyRequiresLegislativeApproval: true,
+          hasTermLimitEntrenchment: true,
+          judicialRemovalThreshold: "twoThirds",
+          presidentialPardonScope: "none",
+          hasAmendmentJudicialReview: true,
+          hasNotwithstandingOverride: false,
+          summary: "Explicit Art. 281 cláusula pétrea declares form of government, no-reelection (Art. 187), and Art. 281 itself non-reformable; enforced by the Corte de Constitucionalidad with 2/3 magistrate protection.",
+          citations: [
+            "Art. 277–280: 2/3 Congress + popular referendum (or Constituent Assembly for core rights).",
+            "Art. 281 (Artículos no reformables): Explicitly entrenches republican democracy, Art. 187 no-reelection, and Art. 281 itself.",
+            "Art. 268 & Art. 272: Corte de Constitucionalidad enforces constitutional supremacy and Art. 281 limits.",
+            "Art. 165 lit. h & Art. 270: 2/3 Congress magistrate removal; Art. 171 lit. g: no general presidential pardon (none)."
+          ],
+          theorems: [
+            { name: "guatemala_art281_entrenchment", line: "GodelAmericas/Theorems35.lean#L22-L28" },
+            { name: "full_hemisphere_35_census", line: "GodelAmericas/Theorems35.lean#L194-L212" }
+          ]
+        },
+        {
+          id: "honduras",
+          region: "central",
+          shortName: "Honduras",
+          leanName: "honduras",
+          country: "Honduras (Const. 1982, Art. 373–374 + 2015 Sala)",
+          instrument: "Const. 1982, Art. 373–374 & 2015 Sala Crisis",
+          sourceLine: "GodelAmericas/Hemisphere35.lean#L78-L89",
+          amendmentThreshold: "twoThirds",
+          hasEntrenchmentClause: true,
+          entrenchmentIsSelfAmendable: false,
+          hasExecutiveEmergencyDecree: true,
+          emergencyRequiresLegislativeApproval: true,
+          hasTermLimitEntrenchment: true,
+          judicialRemovalThreshold: "simpleMajority",
+          presidentialPardonScope: "limited",
+          hasAmendmentJudicialReview: true,
+          hasNotwithstandingOverride: false,
+          summary: "Completes the hemispheric Court-Capture Trilogy alongside El Salvador (2021) and Bolivia (2017): Art. 374 cláusula pétrea blocks Gödel self-amendment, yet 2012 Sala dismissal and 2015 reinterpretation bypassed Art. 239/374.",
+          citations: [
+            "Art. 373–374 (explicit cláusula pétrea): Prohibits amending Art. 374 itself, form of government, and Art. 239 re-election ban.",
+            "Dec. 2012 & April 22, 2015 (RI-1343-2014 / RI-0243-2015): Congress removed 4 of 5 Sala magistrates by simple majority; replacement Sala declared Art. 239/374 inapplicable.",
+            "Art. 187–188: Suspension of guarantees requires Congressional ratification.",
+            "Art. 245 num. 24: Limited presidential indulto."
+          ],
+          theorems: [
+            { name: "honduras_court_capture_pathway", line: "GodelAmericas/Theorems35.lean#L35-L55" },
+            { name: "honduras_2015_court_capture_parallel", line: "GodelAmericas/Theorems35.lean#L61-L79" }
+          ]
+        },
+        {
+          id: "nicaragua",
+          region: "central",
+          shortName: "Nicaragua",
+          leanName: "nicaragua",
+          country: "Nicaragua (Const. 1987, Art. 191–195)",
+          instrument: "Const. 1987, Art. 191–195",
+          sourceLine: "GodelAmericas/Hemisphere35.lean#L105-L116",
+          amendmentThreshold: "threeFifths",
+          hasEntrenchmentClause: false,
+          entrenchmentIsSelfAmendable: true,
+          hasExecutiveEmergencyDecree: true,
+          emergencyRequiresLegislativeApproval: true,
+          hasTermLimitEntrenchment: false,
+          judicialRemovalThreshold: "threeFifths",
+          presidentialPardonScope: "none",
+          hasAmendmentJudicialReview: false,
+          hasNotwithstandingOverride: false,
+          summary: "Art. 191–195 permit partial (60%) or total (2/3 Constituent Assembly) reform without a cláusula pétrea or substantive judicial review, admitting both 1-step capture and 2-step Gödel self-amendment.",
+          citations: [
+            "Art. 191–195: Partial reform by 60% National Assembly in two sessions; total reform via Constituent Assembly; self-amendable.",
+            "Art. 187 & CSJ Sentencia 504/2009: No substantive judicial review blocking constitutional amendments.",
+            "Art. 150 num. 9 & Art. 185: Estado de Emergencia submitted to National Assembly within 72 hours.",
+            "Art. 138 num. 3 & 7: 60% magistrate removal; amnesty/indulto vested in National Assembly (none)."
+          ],
+          theorems: [
+            { name: "nicaragua_has_godel_loophole_and_one_step", line: "GodelAmericas/Theorems35.lean#L85-L89" }
+          ]
+        },
+        {
+          id: "venezuela",
+          region: "south",
+          shortName: "Venezuela",
+          leanName: "venezuela",
+          country: "Venezuela (Const. 1999, Art. 340–349 Constituent Assembly)",
+          instrument: "Const. 1999, Art. 340–349",
+          sourceLine: "GodelAmericas/Hemisphere35.lean#L132-L143",
+          amendmentThreshold: "twoThirds",
+          hasEntrenchmentClause: false,
+          entrenchmentIsSelfAmendable: true,
+          hasExecutiveEmergencyDecree: true,
+          emergencyRequiresLegislativeApproval: true,
+          hasTermLimitEntrenchment: false,
+          judicialRemovalThreshold: "twoThirds",
+          presidentialPardonScope: "limited",
+          hasAmendmentJudicialReview: false,
+          hasNotwithstandingOverride: false,
+          summary: "Art. 347–349 authorize convening an Asamblea Nacional Constituyente with unbounded original constituent power that constituted powers may not impede (Art. 349), opening both 1-step capture and Gödel self-amendment.",
+          citations: [
+            "Art. 347–349: Asamblea Nacional Constituyente (2/3 Assembly, President, or 15% voters) exercises original constituent power immune from constituted powers.",
+            "Art. 340–346: Enmienda and Reforma tracks co-exist with the unconstrained Art. 347–349 replacement pathway.",
+            "Art. 337–339: Estados de Excepción submitted within 8 days to National Assembly and TSJ.",
+            "Art. 265: 2/3 National Assembly TSJ magistrate removal; Art. 236 num. 19: limited indulto."
+          ],
+          theorems: [
+            { name: "venezuela_constituent_assembly_pathway", line: "GodelAmericas/Theorems35.lean#L96-L105" }
+          ]
+        },
+        {
+          id: "cuba",
+          region: "caribbean",
+          shortName: "Cuba",
+          leanName: "cuba",
+          country: "Cuba (Const. 2019, Art. 226–229 Cláusula Pétrea)",
+          instrument: "Const. 2019, Art. 226–229 & Art. 108(c)",
+          sourceLine: "GodelAmericas/Hemisphere35.lean#L160-L171",
+          amendmentThreshold: "twoThirds",
+          hasEntrenchmentClause: true,
+          entrenchmentIsSelfAmendable: false,
+          hasExecutiveEmergencyDecree: true,
+          emergencyRequiresLegislativeApproval: true,
+          hasTermLimitEntrenchment: false,
+          judicialRemovalThreshold: "simpleMajority",
+          presidentialPardonScope: "limited",
+          hasAmendmentJudicialReview: false,
+          hasNotwithstandingOverride: false,
+          summary: "Unique hemispheric regime: Art. 229 explicit socialism cláusula pétrea textually blocks 1-step capture and Gödel self-amendment, yet Art. 108(c) vests constitutionality review in the National Assembly itself (no independent judicial review).",
+          citations: [
+            "Art. 226–228: 2/3 Asamblea Nacional del Poder Popular (+ referendum for total reform or rights/structure).",
+            "Art. 229 (explicit cláusula pétrea): Declares irrevocable the socialist system (Art. 4) and prohibition on coercion (Art. 16(a)).",
+            "Art. 108(c) & (o): National Assembly decides constitutionality itself (no independent amendment court) and revokes TSP judges by simple majority.",
+            "Art. 222–225: Exceptional situations subject to National Assembly / Council of State; Art. 128(ñ): limited indulto."
+          ],
+          theorems: [
+            { name: "cuba_art229_entrenchment", line: "GodelAmericas/Theorems35.lean#L113-L122" },
+            { name: "full_hemisphere_35_census", line: "GodelAmericas/Theorems35.lean#L194-L212" }
+          ]
+        },
+        {
+          id: "haiti",
+          region: "caribbean",
+          shortName: "Haiti",
+          leanName: "haiti",
+          country: "Haiti (Const. 1987/2011, Art. 282–284 Cláusula Pétrea)",
+          instrument: "Const. 1987/2011, Art. 282–284 & Art. 190 bis",
+          sourceLine: "GodelAmericas/Hemisphere35.lean#L186-L197",
+          amendmentThreshold: "twoThirds",
+          hasEntrenchmentClause: true,
+          entrenchmentIsSelfAmendable: false,
+          hasExecutiveEmergencyDecree: true,
+          emergencyRequiresLegislativeApproval: true,
+          hasTermLimitEntrenchment: false,
+          judicialRemovalThreshold: "twoThirds",
+          presidentialPardonScope: "limited",
+          hasAmendmentJudicialReview: true,
+          hasNotwithstandingOverride: false,
+          summary: "Art. 284.4 explicit cláusula pétrea ('caractère démocratique et républicain de l'État'), Art. 190 bis Conseil Constitutionnel, and 2/3 Senate High Court removal satisfy SafeInvariant on paper (a sharp text-vs-practice contrast).",
+          citations: [
+            "Art. 282–284: Two-legislature 2/3 amendment; Art. 284.3 prohibits amendment by referendum.",
+            "Art. 284.4 (explicit cláusula pétrea): No revision may impair the democratic and republican character of the State.",
+            "Art. 190 bis (2011): Textually establishes the Conseil Constitutionnel with constitutional review power.",
+            "Art. 186: 2/3 Senate High Court of Justice removal; Art. 278: state of siege requires legislative ratification."
+          ],
+          theorems: [
+            { name: "haiti_art284_textual_entrenchment_safe", line: "GodelAmericas/Theorems35.lean#L129-L132" }
+          ]
+        },
+        {
+          id: "jamaica",
+          region: "caribbean",
+          shortName: "Jamaica",
+          leanName: "jamaica",
+          country: "Jamaica (Const. 1962, s. 49)",
+          instrument: "Const. 1962, s. 49 (Westminster)",
+          sourceLine: "GodelAmericas/Hemisphere35.lean#L211-L222",
+          amendmentThreshold: "twoThirds",
+          hasEntrenchmentClause: false,
+          entrenchmentIsSelfAmendable: true,
+          hasExecutiveEmergencyDecree: true,
+          emergencyRequiresLegislativeApproval: true,
+          hasTermLimitEntrenchment: false,
+          judicialRemovalThreshold: "twoThirds",
+          presidentialPardonScope: "limited",
+          hasAmendmentJudicialReview: false,
+          hasNotwithstandingOverride: false,
+          summary: "Westminster supermajority guard: s. 49 deeply entrenched provisions require 2/3 of both Houses + referendum and independent tribunal/JCPC judicial tenure blocks court capture, yet s. 49 itself is self-amendable.",
+          citations: [
+            "s. 49(2)–(4): Entrenched provisions require 2/3 of both Houses; deeply entrenched (including s. 49) require 2/3 + referendum.",
+            "s. 100 / s. 106: Judicial removal solely via independent tribunal + Privy Council (non-simple-majority).",
+            "s. 20 / s. 26: State of public emergency expires after 14 days without parliamentary approval.",
+            "s. 90: Prerogative of mercy on Privy Council of Jamaica advice (limited)."
+          ],
+          theorems: [
+            { name: "caribbean_westminster_supermajority_guard", line: "GodelAmericas/Theorems35.lean#L152-L163" }
+          ]
+        },
+        {
+          id: "trinidadTobago",
+          region: "caribbean",
+          shortName: "Trinidad & Tobago",
+          leanName: "trinidadTobago",
+          country: "Trinidad & Tobago (Const. 1976, s. 54)",
+          instrument: "Const. 1976, s. 54 (Westminster)",
+          sourceLine: "GodelAmericas/Hemisphere35.lean#L235-L246",
+          amendmentThreshold: "threeQuarters",
+          hasEntrenchmentClause: false,
+          entrenchmentIsSelfAmendable: true,
+          hasExecutiveEmergencyDecree: true,
+          emergencyRequiresLegislativeApproval: true,
+          hasTermLimitEntrenchment: false,
+          judicialRemovalThreshold: "threeQuarters",
+          presidentialPardonScope: "limited",
+          hasAmendmentJudicialReview: false,
+          hasNotwithstandingOverride: false,
+          summary: "Deeply entrenched s. 54 provisions require 3/4 House + 2/3 Senate and s. 137 tribunal/JCPC judicial tenure blocks court capture, yet s. 54 itself remains self-amendable without a cláusula pétrea.",
+          citations: [
+            "s. 54(2)–(3): Deeply entrenched provisions (including s. 54) require 3/4 House of Representatives + 2/3 Senate.",
+            "s. 137: Judicial removal solely via independent tribunal + Privy Council.",
+            "s. 8–10: State of emergency requires House approval after 15 days; s. 87: limited pardon."
+          ],
+          theorems: [
+            { name: "caribbean_westminster_supermajority_guard", line: "GodelAmericas/Theorems35.lean#L152-L163" }
+          ]
+        },
+        {
+          id: "barbados",
+          region: "caribbean",
+          shortName: "Barbados",
+          leanName: "barbados",
+          country: "Barbados (Const. 1966, s. 49)",
+          instrument: "Const. 1966 (2021 Rep.), s. 49",
+          sourceLine: "GodelAmericas/Hemisphere35.lean#L259-L270",
+          amendmentThreshold: "twoThirds",
+          hasEntrenchmentClause: false,
+          entrenchmentIsSelfAmendable: true,
+          hasExecutiveEmergencyDecree: true,
+          emergencyRequiresLegislativeApproval: true,
+          hasTermLimitEntrenchment: false,
+          judicialRemovalThreshold: "twoThirds",
+          presidentialPardonScope: "limited",
+          hasAmendmentJudicialReview: false,
+          hasNotwithstandingOverride: false,
+          summary: "s. 49 requires 2/3 of all members of both Houses for entrenched provisions and s. 84 protects judges via tribunal + CCJ, yet s. 49 is self-amendable with no unamendable cláusula pétrea.",
+          citations: [
+            "s. 49(2): Entrenched provisions (including s. 49 itself, rights, judiciary) require 2/3 of both Houses.",
+            "s. 84: Judicial removal solely via independent tribunal + Caribbean Court of Justice (CCJ).",
+            "s. 25: Emergency requires parliamentary approval within 30 days; s. 78: limited pardon."
+          ],
+          theorems: [
+            { name: "caribbean_westminster_supermajority_guard", line: "GodelAmericas/Theorems35.lean#L152-L163" }
+          ]
+        },
+        {
+          id: "bahamas",
+          region: "caribbean",
+          shortName: "Bahamas",
+          leanName: "bahamas",
+          country: "Bahamas (Const. 1973, Art. 54)",
+          instrument: "Const. 1973, Art. 54 (Westminster)",
+          sourceLine: "GodelAmericas/Hemisphere35.lean#L283-L294",
+          amendmentThreshold: "threeQuarters",
+          hasEntrenchmentClause: false,
+          entrenchmentIsSelfAmendable: true,
+          hasExecutiveEmergencyDecree: true,
+          emergencyRequiresLegislativeApproval: true,
+          hasTermLimitEntrenchment: false,
+          judicialRemovalThreshold: "threeQuarters",
+          presidentialPardonScope: "limited",
+          hasAmendmentJudicialReview: false,
+          hasNotwithstandingOverride: false,
+          summary: "Art. 54(3) deeply entrenches core provisions under 3/4 of both Houses + referendum and Art. 96/102 protect judicial tenure via tribunal + JCPC, yet Art. 54 itself is self-amendable.",
+          citations: [
+            "Art. 54(2)–(3): Deeply entrenched provisions (including Art. 54) require 3/4 of both Houses + referendum.",
+            "Art. 96 / Art. 102: Judicial removal solely via independent tribunal + Privy Council.",
+            "Art. 29: Emergency proclamation requires parliamentary approval within 14 days; Art. 90: limited mercy."
+          ],
+          theorems: [
+            { name: "caribbean_westminster_supermajority_guard", line: "GodelAmericas/Theorems35.lean#L152-L163" }
+          ]
+        },
+        {
+          id: "belize",
+          region: "central",
+          shortName: "Belize",
+          leanName: "belize",
+          country: "Belize (Const. 1981, s. 69 + Bowen Basic Structure)",
+          instrument: "Const. 1981, s. 69 + Bowen v. AG (2009)",
+          sourceLine: "GodelAmericas/Hemisphere35.lean#L310-L321",
+          amendmentThreshold: "threeQuarters",
+          hasEntrenchmentClause: true,
+          entrenchmentIsSelfAmendable: false,
+          hasExecutiveEmergencyDecree: true,
+          emergencyRequiresLegislativeApproval: true,
+          hasTermLimitEntrenchment: false,
+          judicialRemovalThreshold: "threeQuarters",
+          presidentialPardonScope: "limited",
+          hasAmendmentJudicialReview: true,
+          hasNotwithstandingOverride: false,
+          summary: "Uniquely among the 11 Commonwealth Caribbean Westminster states, Belize's judiciary (Bowen v. AG 2009; British Caribbean Bank v. AG 2012) adopted the basic structure doctrine, achieving unbounded formal safety.",
+          citations: [
+            "s. 69(3)–(4): Schedule 2 entrenched provisions require 3/4 House of Representatives + 90-day waiting period.",
+            "Bowen v. AG (2009) & British Caribbean Bank v. AG (2012): Basic structure doctrine bars amendments destroying democracy, separation of powers, or rule of law.",
+            "s. 98 / s. 102: Judicial removal solely via independent tribunal + CCJ.",
+            "s. 18: Emergency requires National Assembly approval; s. 52: limited prerogative of mercy."
+          ],
+          theorems: [
+            { name: "belize_bowen_basic_structure_safe", line: "GodelAmericas/Theorems35.lean#L139-L142" },
+            { name: "caribbean_westminster_supermajority_guard", line: "GodelAmericas/Theorems35.lean#L152-L163" }
+          ]
+        },
+        {
+          id: "guyana",
+          region: "south",
+          shortName: "Guyana",
+          leanName: "guyana",
+          country: "Guyana (Const. 1980, Art. 164)",
+          instrument: "Const. 1980, Art. 164",
+          sourceLine: "GodelAmericas/Hemisphere35.lean#L334-L345",
+          amendmentThreshold: "twoThirds",
+          hasEntrenchmentClause: false,
+          entrenchmentIsSelfAmendable: true,
+          hasExecutiveEmergencyDecree: true,
+          emergencyRequiresLegislativeApproval: true,
+          hasTermLimitEntrenchment: false,
+          judicialRemovalThreshold: "twoThirds",
+          presidentialPardonScope: "broad",
+          hasAmendmentJudicialReview: false,
+          hasNotwithstandingOverride: false,
+          summary: "Art. 164 requires 2/3 National Assembly (or majority + referendum) for deeply entrenched clauses and Art. 197 protects judicial tenure, yet Art. 164 itself is self-amendable with broad presidential pardon power (Art. 188).",
+          citations: [
+            "Art. 164(2): Deeply entrenched provisions require 2/3 National Assembly or majority + referendum; self-amendable.",
+            "Art. 197: Judicial removal solely via independent tribunal.",
+            "Art. 150: State of emergency expires after 14 days without National Assembly approval; Art. 188: broad pardon."
+          ],
+          theorems: [
+            { name: "guiana_shield_self_amendable", line: "GodelAmericas/Theorems35.lean#L170-L181" }
+          ]
+        },
+        {
+          id: "suriname",
+          region: "south",
+          shortName: "Suriname",
+          leanName: "suriname",
+          country: "Suriname (Const. 1987, Art. 114)",
+          instrument: "Grondwet 1987, Art. 114",
+          sourceLine: "GodelAmericas/Hemisphere35.lean#L359-L370",
+          amendmentThreshold: "twoThirds",
+          hasEntrenchmentClause: false,
+          entrenchmentIsSelfAmendable: true,
+          hasExecutiveEmergencyDecree: true,
+          emergencyRequiresLegislativeApproval: true,
+          hasTermLimitEntrenchment: false,
+          judicialRemovalThreshold: "twoThirds",
+          presidentialPardonScope: "limited",
+          hasAmendmentJudicialReview: false,
+          hasNotwithstandingOverride: false,
+          summary: "Art. 114 allows constitutional amendment by 2/3 of the National Assembly with no textual cláusula pétrea or substantive amendment review (Art. 144 reviews statutes/treaties), while Art. 141–142 protect life-tenured judges.",
+          citations: [
+            "Art. 114: Constitutional amendment by 2/3 of the National Assembly; no textual cláusula pétrea.",
+            "Art. 144: Constitutional Court reviews statutes and treaties, not substantive constitutional amendments.",
+            "Art. 141–142: Life-tenured judges removable only by High Court; Art. 72(c)/102: emergency requires Assembly approval."
+          ],
+          theorems: [
+            { name: "guiana_shield_self_amendable", line: "GodelAmericas/Theorems35.lean#L170-L181" }
+          ]
+        },
+        {
+          id: "antiguaBarbuda",
+          region: "caribbean",
+          shortName: "Antigua & Barbuda",
+          leanName: "antiguaBarbuda",
+          country: "Antigua & Barbuda (Const. 1981, s. 47)",
+          instrument: "Const. 1981, s. 47 (Westminster)",
+          sourceLine: "GodelAmericas/Hemisphere35.lean#L383-L394",
+          amendmentThreshold: "twoThirds",
+          hasEntrenchmentClause: false,
+          entrenchmentIsSelfAmendable: true,
+          hasExecutiveEmergencyDecree: true,
+          emergencyRequiresLegislativeApproval: true,
+          hasTermLimitEntrenchment: false,
+          judicialRemovalThreshold: "twoThirds",
+          presidentialPardonScope: "limited",
+          hasAmendmentJudicialReview: false,
+          hasNotwithstandingOverride: false,
+          summary: "s. 47 requires 2/3 House + 90-day delay + 2/3 referendum for deeply entrenched clauses and ECSC tribunal/JCPC tenure guards judges, yet s. 47 itself is self-amendable.",
+          citations: [
+            "s. 47(2)–(5): Deeply entrenched provisions (including s. 47) require 2/3 House + 90-day delay + 2/3 referendum.",
+            "ECSC judicial removal solely via independent tribunal + Privy Council.",
+            "s. 20: Emergency requires parliamentary approval; s. 84: limited prerogative of mercy."
+          ],
+          theorems: [
+            { name: "caribbean_westminster_supermajority_guard", line: "GodelAmericas/Theorems35.lean#L152-L163" }
+          ]
+        },
+        {
+          id: "dominica",
+          region: "caribbean",
+          shortName: "Dominica",
+          leanName: "dominica",
+          country: "Dominica (Const. 1978, s. 42)",
+          instrument: "Const. 1978, s. 42 (Westminster)",
+          sourceLine: "GodelAmericas/Hemisphere35.lean#L407-L418",
+          amendmentThreshold: "threeQuarters",
+          hasEntrenchmentClause: false,
+          entrenchmentIsSelfAmendable: true,
+          hasExecutiveEmergencyDecree: true,
+          emergencyRequiresLegislativeApproval: true,
+          hasTermLimitEntrenchment: false,
+          judicialRemovalThreshold: "threeQuarters",
+          presidentialPardonScope: "limited",
+          hasAmendmentJudicialReview: false,
+          hasNotwithstandingOverride: false,
+          summary: "s. 42(2)–(3) deeply entrenches core clauses under 3/4 of elected House members + referendum and ECSC tribunal/CCJ tenure guards judges, yet s. 42 itself is self-amendable.",
+          citations: [
+            "s. 42(2)–(3): Deeply entrenched provisions (including s. 42) require 3/4 elected House members + referendum.",
+            "ECSC judicial removal solely via independent tribunal + CCJ.",
+            "s. 17: Emergency requires House approval; s. 73: limited presidential pardon."
+          ],
+          theorems: [
+            { name: "caribbean_westminster_supermajority_guard", line: "GodelAmericas/Theorems35.lean#L152-L163" }
+          ]
+        },
+        {
+          id: "grenada",
+          region: "caribbean",
+          shortName: "Grenada",
+          leanName: "grenada",
+          country: "Grenada (Const. 1973, s. 39)",
+          instrument: "Const. 1973, s. 39 (Westminster)",
+          sourceLine: "GodelAmericas/Hemisphere35.lean#L431-L442",
+          amendmentThreshold: "twoThirds",
+          hasEntrenchmentClause: false,
+          entrenchmentIsSelfAmendable: true,
+          hasExecutiveEmergencyDecree: true,
+          emergencyRequiresLegislativeApproval: true,
+          hasTermLimitEntrenchment: false,
+          judicialRemovalThreshold: "twoThirds",
+          presidentialPardonScope: "limited",
+          hasAmendmentJudicialReview: false,
+          hasNotwithstandingOverride: false,
+          summary: "s. 39 requires 2/3 House + 90-day delay + 2/3 referendum for deeply entrenched clauses and ECSC tribunal/JCPC tenure guards judges, yet s. 39 itself is self-amendable.",
+          citations: [
+            "s. 39(2)–(5): Deeply entrenched provisions (including s. 39) require 2/3 House + 90-day delay + 2/3 referendum.",
+            "ECSC judicial removal solely via independent tribunal + Privy Council.",
+            "s. 17: Emergency requires parliamentary approval; s. 72: limited prerogative of mercy."
+          ],
+          theorems: [
+            { name: "caribbean_westminster_supermajority_guard", line: "GodelAmericas/Theorems35.lean#L152-L163" }
+          ]
+        },
+        {
+          id: "saintKittsNevis",
+          region: "caribbean",
+          shortName: "Saint Kitts & Nevis",
+          leanName: "saintKittsNevis",
+          country: "Saint Kitts & Nevis (Const. 1983, s. 38)",
+          instrument: "Const. 1983, s. 38 (Westminster)",
+          sourceLine: "GodelAmericas/Hemisphere35.lean#L455-L466",
+          amendmentThreshold: "twoThirds",
+          hasEntrenchmentClause: false,
+          entrenchmentIsSelfAmendable: true,
+          hasExecutiveEmergencyDecree: true,
+          emergencyRequiresLegislativeApproval: true,
+          hasTermLimitEntrenchment: false,
+          judicialRemovalThreshold: "twoThirds",
+          presidentialPardonScope: "limited",
+          hasAmendmentJudicialReview: false,
+          hasNotwithstandingOverride: false,
+          summary: "s. 38 requires 2/3 Representatives + 90-day delay + 2/3 referendum for deeply entrenched clauses (including Nevis autonomy) and ECSC tribunal/JCPC tenure guards judges, yet s. 38 is self-amendable.",
+          citations: [
+            "s. 38(2)–(3): Deeply entrenched provisions (including s. 38 and Nevis autonomy) require 2/3 Representatives + 90-day delay + 2/3 referendum.",
+            "ECSC judicial removal solely via independent tribunal + Privy Council.",
+            "s. 19: Emergency requires National Assembly approval; s. 66: limited prerogative of mercy."
+          ],
+          theorems: [
+            { name: "caribbean_westminster_supermajority_guard", line: "GodelAmericas/Theorems35.lean#L152-L163" }
+          ]
+        },
+        {
+          id: "saintLucia",
+          region: "caribbean",
+          shortName: "Saint Lucia",
+          leanName: "saintLucia",
+          country: "Saint Lucia (Const. 1978, s. 41)",
+          instrument: "Const. 1978, s. 41 (Westminster)",
+          sourceLine: "GodelAmericas/Hemisphere35.lean#L479-L490",
+          amendmentThreshold: "threeQuarters",
+          hasEntrenchmentClause: false,
+          entrenchmentIsSelfAmendable: true,
+          hasExecutiveEmergencyDecree: true,
+          emergencyRequiresLegislativeApproval: true,
+          hasTermLimitEntrenchment: false,
+          judicialRemovalThreshold: "threeQuarters",
+          presidentialPardonScope: "limited",
+          hasAmendmentJudicialReview: false,
+          hasNotwithstandingOverride: false,
+          summary: "s. 41 requires 3/4 House of Assembly + 90-day delay + referendum for deeply entrenched clauses and ECSC tribunal/CCJ tenure guards judges, yet s. 41 itself is self-amendable.",
+          citations: [
+            "s. 41(2)–(6): Deeply entrenched provisions (including s. 41) require 3/4 House + 90-day delay + referendum.",
+            "ECSC judicial removal solely via independent tribunal + CCJ.",
+            "s. 17: Emergency requires parliamentary approval; s. 74: limited prerogative of mercy."
+          ],
+          theorems: [
+            { name: "caribbean_westminster_supermajority_guard", line: "GodelAmericas/Theorems35.lean#L152-L163" }
+          ]
+        },
+        {
+          id: "saintVincentGrenadines",
+          region: "caribbean",
+          shortName: "St. Vincent & the Grenadines",
+          leanName: "saintVincentGrenadines",
+          country: "Saint Vincent & the Grenadines (Const. 1979, s. 38)",
+          instrument: "Const. 1979, s. 38 (Westminster)",
+          sourceLine: "GodelAmericas/Hemisphere35.lean#L503-L514",
+          amendmentThreshold: "twoThirds",
+          hasEntrenchmentClause: false,
+          entrenchmentIsSelfAmendable: true,
+          hasExecutiveEmergencyDecree: true,
+          emergencyRequiresLegislativeApproval: true,
+          hasTermLimitEntrenchment: false,
+          judicialRemovalThreshold: "twoThirds",
+          presidentialPardonScope: "limited",
+          hasAmendmentJudicialReview: false,
+          hasNotwithstandingOverride: false,
+          summary: "s. 38 requires 2/3 House of Assembly + 90-day delay + 2/3 referendum for deeply entrenched clauses and ECSC tribunal/JCPC tenure guards judges, yet s. 38 itself is self-amendable.",
+          citations: [
+            "s. 38(2)–(3): Deeply entrenched provisions (including s. 38) require 2/3 House + 90-day delay + 2/3 referendum.",
+            "ECSC judicial removal solely via independent tribunal + Privy Council.",
+            "s. 17: Emergency requires House approval; s. 65: limited prerogative of mercy."
+          ],
+          theorems: [
+            { name: "caribbean_westminster_supermajority_guard", line: "GodelAmericas/Theorems35.lean#L152-L163" }
           ]
         }
       ];
@@ -1974,7 +2543,18 @@ lake clean && lake build</pre>
         { cat: "quant", ref: "Quant 15", name: "colombia_c141_blocks_third_term", summary: "Colombia permits 2nd term, yet provably blocks 3rd consecutive term across ALL finite electoral traces (C-141/2010)", link: "GodelAmericas/Quantitative.lean#L525-L531", file: "Quantitative.lean#L525" },
         { cat: "quant", ref: "Quant 16", name: "el_salvador_2021_sala_term_limit_bypass", summary: "Art. 152/248 block election and legislative extension, yet 2021 Sala Res. 1-2021 breaches 1-term cap", link: "GodelAmericas/Quantitative.lean#L538-L546", file: "Quantitative.lean#L538" },
         { cat: "quant", ref: "Quant 17", name: "bolivia_2017_tcp_indefinite_reelection", summary: "Bolivia Art. 168 blocks self-extension, yet 2017 TCP SCP 0084/2017 unlocks arbitrary k+1 consecutive terms", link: "GodelAmericas/Quantitative.lean#L555-L589", file: "Quantitative.lean#L555" },
-        { cat: "quant", ref: "Quant 18", name: "comparative_term_limit_quad_synthesis", summary: "Four-way temporal synthesis contrasting Mexico, Colombia, El Salvador, and Bolivia", link: "GodelAmericas/Quantitative.lean#L597-L606", file: "Quantitative.lean#L597" }
+        { cat: "quant", ref: "Quant 18", name: "comparative_term_limit_quad_synthesis", summary: "Four-way temporal synthesis contrasting Mexico, Colombia, El Salvador, and Bolivia", link: "GodelAmericas/Quantitative.lean#L597-L606", file: "Quantitative.lean#L597" },
+        { cat: "hemi35", ref: "Thm 27", name: "guatemala_art281_entrenchment", summary: "¬ CanReachAutocracy guatemala ∧ ¬ HasGodelLoophole ∧ Art. 187/281 term-limit entrenchment ∧ pardon = .none", link: "GodelAmericas/Theorems35.lean#L22-L28", file: "Theorems35.lean#L22" },
+        { cat: "hemi35", ref: "Thm 28", name: "honduras_court_capture_pathway", summary: "Art. 374 blocks 1-step & Gödel, yet 2012/2015 Sala removal opens 2-step court bypass & 3-step autocracy", link: "GodelAmericas/Theorems35.lean#L35-L55", file: "Theorems35.lean#L35" },
+        { cat: "hemi35", ref: "Thm 29", name: "honduras_2015_court_capture_parallel", summary: "Hemispheric Court-Capture Trilogy: Honduras (2015), Bolivia (2017), and El Salvador (2021) share identical 3-step bypass", link: "GodelAmericas/Theorems35.lean#L61-L79", file: "Theorems35.lean#L61" },
+        { cat: "hemi35", ref: "Thm 30", name: "nicaragua_has_godel_loophole_and_one_step", summary: "HasGodelLoophole nicaragua ∧ CanReachAutocracyIn 1 nicaragua (Art. 191–195)", link: "GodelAmericas/Theorems35.lean#L85-L89", file: "Theorems35.lean#L85" },
+        { cat: "hemi35", ref: "Thm 31", name: "venezuela_constituent_assembly_pathway", summary: "HasGodelLoophole venezuela ∧ CanReachAutocracyIn 1 venezuela ∧ CanReachAutocracy venezuela (Art. 347–349)", link: "GodelAmericas/Theorems35.lean#L96-L105", file: "Theorems35.lean#L96" },
+        { cat: "hemi35", ref: "Thm 32", name: "cuba_art229_entrenchment", summary: "Art. 229 socialism cláusula pétrea blocks 1-step & Gödel textually, yet lacks independent judicial review (Art. 108(c))", link: "GodelAmericas/Theorems35.lean#L113-L122", file: "Theorems35.lean#L113" },
+        { cat: "hemi35", ref: "Thm 33", name: "haiti_art284_textual_entrenchment_safe", summary: "¬ CanReachAutocracy haiti ∧ ¬ HasGodelLoophole haiti (Art. 284.4 cláusula pétrea + Art. 190 bis)", link: "GodelAmericas/Theorems35.lean#L129-L132", file: "Theorems35.lean#L129" },
+        { cat: "hemi35", ref: "Thm 34", name: "belize_bowen_basic_structure_safe", summary: "¬ CanReachAutocracy belize ∧ ¬ HasGodelLoophole belize (s. 69 + Bowen v. AG basic structure)", link: "GodelAmericas/Theorems35.lean#L139-L142", file: "Theorems35.lean#L139" },
+        { cat: "hemi35", ref: "Thm 35", name: "caribbean_westminster_supermajority_guard", summary: "All 11 Caribbean Westminster states require 2/3 or 3/4 + non-simple judicial removal; 1 safe (Belize), 10 Gödel-open", link: "GodelAmericas/Theorems35.lean#L152-L163", file: "Theorems35.lean#L152" },
+        { cat: "hemi35", ref: "Thm 36", name: "guiana_shield_self_amendable", summary: "Guyana (Art. 164) & Suriname (Art. 114) admit Gödel + 1-step capture while protecting judicial tenure", link: "GodelAmericas/Theorems35.lean#L170-L181", file: "Theorems35.lean#L170" },
+        { cat: "hemi35", ref: "Thm 37", name: "full_hemisphere_35_census", summary: "ALL 35 OAS states: 22 Gödel loophole, 9 unboundedly safe, 3 court-capture bypass, 1 textual-only (22+9+3+1=35), 4 emergency, 1 s.33", link: "GodelAmericas/Theorems35.lean#L194-L212", file: "Theorems35.lean#L194" }
       ];
 
       /* =====================================================================
@@ -2135,11 +2715,17 @@ lake clean && lake build</pre>
         const hasNotwithstanding = cfg.hasNotwithstandingOverride === true;
         const shortestAutocracyTrace = findShortestAutocracyTrace(cfg);
 
+        const hasTextualOnlyEntrenchment =
+          cfg.hasEntrenchmentClause === true &&
+          cfg.entrenchmentIsSelfAmendable === false &&
+          cfg.hasAmendmentJudicialReview === false;
+
         return {
           hasGodelLoophole: hasGodelLoophole,
           canOneStep: canOneStep,
           safeTheoremHolds: safeTheoremHolds,
           hasCourtCaptureBypass: hasCourtCaptureBypass,
+          hasTextualOnlyEntrenchment: hasTextualOnlyEntrenchment,
           hasUnilateralEmergency: hasUnilateralEmergency,
           hasNotwithstanding: hasNotwithstanding,
           shortestAutocracyTrace: shortestAutocracyTrace
@@ -2156,6 +2742,9 @@ lake clean && lake build</pre>
         }
         if (ev.hasCourtCaptureBypass) {
           badges.push({ label: "Court-Capture Bypass", cls: "badge-amber" });
+        }
+        if (ev.hasTextualOnlyEntrenchment) {
+          badges.push({ label: "Textual Entrenchment (No Review)", cls: "badge-amber" });
         }
         if (ev.hasNotwithstanding) {
           badges.push({ label: "Notwithstanding Exposed", cls: "badge-navy" });
@@ -2179,29 +2768,61 @@ lake clean && lake build</pre>
       }
 
       /* =====================================================================
-         Explorer Rendering
+         Explorer Rendering (All 35 Sovereign States · Region + Class Filters)
          ===================================================================== */
+      let activeRegion = "all";
       let activeFilter = "all";
       let selectedCountryId = "brazil";
 
+      const REGION_FILTERS = [
+        { id: "all", label: "All Regions (35)" },
+        { id: "north", label: "North America (3)" },
+        { id: "central", label: "Central America (7)" },
+        { id: "south", label: "South America (12)" },
+        { id: "caribbean", label: "Caribbean (13)" }
+      ];
+
       const FILTERS = [
-        { id: "all", label: "All (16)" },
-        { id: "godel", label: "Gödel Loophole (8)" },
-        { id: "safe", label: "Unboundedly Safe (6)" },
-        { id: "court", label: "Court-Capture Bypass (2)" },
+        { id: "all", label: "All Classes (35)" },
+        { id: "godel", label: "Gödel Loophole (22)" },
+        { id: "safe", label: "Unboundedly Safe (9)" },
+        { id: "court", label: "Court-Capture Bypass (3)" },
+        { id: "textual", label: "Textual Only / No Review (1)" },
         { id: "emergency", label: "Unilateral Emergency (4)" },
         { id: "notwithstanding", label: "Notwithstanding (1)" }
       ];
 
       function matchesFilter(c, filterId) {
+        if (activeRegion !== "all" && c.region !== activeRegion) return false;
         const ev = evaluateConstitution(c);
         if (filterId === "all") return true;
         if (filterId === "godel") return ev.hasGodelLoophole;
         if (filterId === "safe") return ev.safeTheoremHolds;
         if (filterId === "court") return ev.hasCourtCaptureBypass;
+        if (filterId === "textual") return ev.hasTextualOnlyEntrenchment;
         if (filterId === "emergency") return ev.hasUnilateralEmergency;
         if (filterId === "notwithstanding") return ev.hasNotwithstanding;
         return true;
+      }
+
+      function renderRegionFilters() {
+        const bar = document.getElementById("regionFilterBar");
+        bar.innerHTML = REGION_FILTERS.map(function (r) {
+          return '<button type="button" class="pill ' + (r.id === activeRegion ? 'active' : '') + '" data-region="' + r.id + '">' + r.label + '</button>';
+        }).join("");
+
+        bar.querySelectorAll("button").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            activeRegion = btn.getAttribute("data-region");
+            const visible = CONSTITUTIONS.filter(function (c) { return matchesFilter(c, activeFilter); });
+            if (visible.length > 0 && !visible.some(function (c) { return c.id === selectedCountryId; })) {
+              selectedCountryId = visible[0].id;
+            }
+            renderRegionFilters();
+            renderExplorer();
+            renderInspector();
+          });
+        });
       }
 
       function renderFilters() {
@@ -2226,7 +2847,11 @@ lake clean && lake build</pre>
 
       function renderExplorer() {
         const grid = document.getElementById("explorerGrid");
+        const countEl = document.getElementById("explorerCount");
         const visible = CONSTITUTIONS.filter(function (c) { return matchesFilter(c, activeFilter); });
+        if (countEl) {
+          countEl.textContent = "Showing " + visible.length + " of " + CONSTITUTIONS.length + " sovereign states of the Americas";
+        }
 
         grid.innerHTML = visible.map(function (c) {
           const ev = evaluateConstitution(c);
@@ -2287,7 +2912,7 @@ lake clean && lake build</pre>
             '</div>' +
             '<div style="display:flex; gap:0.5rem; flex-wrap:wrap;">' +
               '<button type="button" class="btn btn-primary" id="loadInLabBtn">Load in Flip-One-Bit Lab →</button>' +
-              '<a class="btn" href="' + REPO + '/' + c.sourceLine + '" target="_blank" rel="noopener">' + (c.sourceLine.indexOf("Extended") >= 0 ? "AmericasExtended.lean ↗" : "Americas.lean ↗") + '</a>' +
+              '<a class="btn" href="' + REPO + '/' + c.sourceLine + '" target="_blank" rel="noopener">' + (c.sourceLine.indexOf("Hemisphere35") >= 0 ? "Hemisphere35.lean ↗" : (c.sourceLine.indexOf("Extended") >= 0 ? "AmericasExtended.lean ↗" : "Americas.lean ↗")) + '</a>' +
             '</div>' +
           '</div>' +
           '<div class="inspector-grid">' +
@@ -2350,9 +2975,28 @@ lake clean && lake build</pre>
         renderLab();
       }
 
+      const FEATURED_PRESET_IDS = [
+        "brazil", "brazilDoubleRevision", "unitedStates", "mexico",
+        "elSalvador", "honduras", "cuba", "belize", "canada", "venezuela"
+      ];
+
+      function initLabSelect() {
+        const sel = document.getElementById("labPresetSelect");
+        if (!sel) return;
+        sel.innerHTML = PRESETS.map(function (p) {
+          return '<option value="' + p.id + '">' + p.shortName + ' — ' + p.country + '</option>';
+        }).join("");
+        sel.addEventListener("change", function () {
+          loadPreset(sel.value);
+        });
+      }
+
       function renderPresetStrip() {
+        const sel = document.getElementById("labPresetSelect");
+        if (sel) sel.value = labPresetId;
         const strip = document.getElementById("presetStrip");
-        strip.innerHTML = PRESETS.map(function (p) {
+        const featured = PRESETS.filter(function (p) { return FEATURED_PRESET_IDS.indexOf(p.id) >= 0; });
+        strip.innerHTML = featured.map(function (p) {
           const isDupla = p.id === "brazilDoubleRevision";
           const cls = "preset-btn" + (isDupla ? " dupla" : "") + (p.id === labPresetId ? " active" : "");
           return '<button type="button" class="' + cls + '" data-preset="' + p.id + '">' + p.shortName + '</button>';
@@ -2654,11 +3298,11 @@ lake clean && lake build</pre>
 
       const DIFF_PRESETS = [
         { label: "US vs Brazil", a: "unitedStates", b: "brazil" },
-        { label: "El Salvador vs Bolivia", a: "elSalvador", b: "bolivia" },
+        { label: "El Salvador vs Honduras", a: "elSalvador", b: "honduras" },
+        { label: "Belize vs Jamaica", a: "belize", b: "jamaica" },
+        { label: "Cuba vs Guatemala", a: "cuba", b: "guatemala" },
         { label: "Mexico vs Colombia", a: "mexico", b: "colombia" },
-        { label: "Brazil vs Canada", a: "brazil", b: "canada" },
-        { label: "Ecuador vs Peru", a: "ecuador", b: "peru" },
-        { label: "Dominican Rep. vs Uruguay", a: "dominicanRepublic", b: "uruguay" }
+        { label: "Brazil vs Canada", a: "brazil", b: "canada" }
       ];
 
       function initDiff() {
@@ -2767,10 +3411,11 @@ lake clean && lake build</pre>
          ===================================================================== */
       let activeTheoremCat = "all";
       const THEOREM_FILTERS = [
-        { id: "all", label: "All Modules" },
+        { id: "all", label: "All Modules (64)" },
         { id: "kernel", label: "Kernel Meta-Theorems" },
         { id: "core8", label: "Core 8 (Theorems.lean)" },
         { id: "ext8", label: "Extended 8 (TheoremsExtended.lean)" },
+        { id: "hemi35", label: "Hemisphere 35 (Theorems35.lean)" },
         { id: "quant", label: "Quantitative & Electoral (Quantitative.lean)" }
       ];
 
@@ -2854,10 +3499,12 @@ lake clean && lake build</pre>
          ===================================================================== */
       initTheme();
       initCopyButton();
+      renderRegionFilters();
       renderFilters();
       renderExplorer();
       renderInspector();
       initDiff();
+      initLabSelect();
       loadPreset("brazil");
       renderTheoremFilters();
       renderTheorems();

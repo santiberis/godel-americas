@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Formalizing Kurt Gödel's 1947 Constitutional Loophole Across All 35 Sovereign States of the Americas</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 20mm 19mm 22mm 19mm;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Computer Modern Serif", "Latin Modern Roman", Georgia, "Times New Roman", serif;
+      font-size: 10.2pt;
+      line-height: 1.46;
+      color: #141414;
+      margin: 0;
+      padding: 0;
+      background: #ffffff;
+    }
+    header.paper-header {
+      text-align: center;
+      margin-bottom: 16pt;
+      padding-bottom: 10pt;
+      border-bottom: 0.75pt solid #d4d4d4;
+    }
+    h1.paper-title {
+      font-size: 15.5pt;
+      line-height: 1.24;
+      font-weight: 700;
+      margin: 0 0 8pt;
+      letter-spacing: -0.01em;
+    }
+    .author {
+      font-size: 11pt;
+      margin: 0 0 2pt;
+    }
+    .affiliation {
+      font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+      font-size: 8.6pt;
+      color: #2b4c7e;
+      margin: 0 0 4pt;
+    }
+    .date {
+      font-size: 9.2pt;
+      color: #555;
+      margin: 0;
+    }
+    .abstract-box {
+      margin: 0 14pt 14pt;
+      padding: 10pt 12pt;
+      background: #fafafa;
+      border-left: 2.2pt solid #1f3c66;
+      font-size: 9.2pt;
+      line-height: 1.44;
+      text-align: justify;
+    }
+    .abstract-title {
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 8.2pt;
+      letter-spacing: 0.08em;
+      color: #1f3c66;
+      margin: 0 0 4pt;
+      text-align: left;
+    }
+    .keywords {
+      font-size: 8.8pt;
+      margin: 0 0 14pt;
+      color: #333;
+    }
+    h2 {
+      font-size: 12pt;
+      font-weight: 700;
+      margin: 16pt 0 6pt;
+      padding-bottom: 2.5pt;
+      border-bottom: 0.6pt solid #cccccc;
+      page-break-after: avoid;
+    }
+    h3 {
+      font-size: 10.5pt;
+      font-weight: 700;
+      margin: 11pt 0 4pt;
+      page-break-after: avoid;
+    }
+    p {
+      margin: 0 0 7pt;
+      text-align: justify;
+    }
+    ul, ol {
+      margin: 4pt 0 8pt;
+      padding-left: 18pt;
+    }
+    li {
+      margin-bottom: 3pt;
+      text-align: justify;
+    }
+    code {
+      font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+      font-size: 8.6pt;
+      background: #f4f4f6;
+      padding: 0.5pt 2.5pt;
+      border-radius: 2pt;
+    }
+    .theorem-box {
+      margin: 8pt 0 10pt;
+      padding: 7pt 10pt;
+      border: 0.6pt solid #c8d2e0;
+      background: #f8fafc;
+      border-radius: 3pt;
+      page-break-inside: avoid;
+    }
+    .theorem-head {
+      font-weight: 700;
+      color: #1a3357;
+      margin-bottom: 3pt;
+    }
+    .math-display {
+      text-align: center;
+      font-style: italic;
+      margin: 5pt 0 2pt;
+      font-size: 9.8pt;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8pt 0 12pt;
+      font-size: 8.2pt;
+      line-height: 1.3;
+    }
+    table.census-table {
+      font-size: 7.45pt;
+      line-height: 1.24;
+    }
+    caption {
+      caption-side: top;
+      text-align: left;
+      font-weight: 700;
+      font-size: 8.8pt;
+      margin-bottom: 4pt;
+      color: #222;
+    }
+    thead {
+      display: table-header-group;
+    }
+    tr {
+      page-break-inside: avoid;
+    }
+    th, td {
+      padding: 3pt 4pt;
+      border-bottom: 0.4pt solid #dcdcdc;
+      text-align: left;
+      vertical-align: top;
+    }
+    thead th {
+      border-top: 1.1pt solid #1a1a1a;
+      border-bottom: 0.8pt solid #1a1a1a;
+      font-weight: 700;
+      background: #f5f6f8;
+    }
+    tbody tr:last-child td {
+      border-bottom: 1.1pt solid #1a1a1a;
+    }
+    .num, .cen { text-align: center; }
+    .safe-yes { color: #165c42; font-weight: 700; }
+    .risk-yes { color: #8c2332; font-weight: 600; }
+    .warn-yes { color: #94560e; font-weight: 700; }
+    .refs {
+      font-size: 8.6pt;
+      line-height: 1.38;
+    }
+    .refs li {
+      margin-bottom: 4pt;
+    }
+    .page-break {
+      page-break-before: always;
+    }
+    footer.colophon {
+      margin-top: 14pt;
+      padding-top: 6pt;
+      border-top: 0.5pt solid #d4d4d4;
+      font-size: 8pt;
+      color: #666;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header class="paper-header">
+    <h1 class="paper-title">Formalizing Kurt G&ouml;del's 1947 Constitutional Loophole:<br/>A Pure Lean 4 Verification of Legal Pathways to Autocracy<br/>Across All 35 Sovereign States of the Americas</h1>
+    <p class="author">Santiago Beristain</p>
+    <p class="affiliation">https://github.com/santiberis/godel-americas &nbsp;&middot;&nbsp; https://santiberis.github.io/godel-americas/</p>
+    <p class="date">December 2026 &nbsp;&mdash;&nbsp; v2.0 Preprint (Complete Western Hemisphere Study)</p>
+  </header>
+
+  <div class="abstract-box">
+    <div class="abstract-title">Abstract</div>
+    In December 1947, while preparing for his U.S. naturalization hearing, logician Kurt G&ouml;del informed Oskar Morgenstern and Albert Einstein that he had uncovered a &ldquo;logical-legal contradiction&rdquo; in Article V of the U.S. Constitution: because the amendment clause does not entrench itself against self-amendment, a coalition may legally amend Article V in Step 1 to strip constraints and lower thresholds, and establish an autocracy in Step 2. In this paper, we present <code>godel-americas</code> (v2.0), a pure Lean 4.36.0 formalization of G&ouml;del's Loophole and comparative legal pathways to autocracy across <strong>all 35 sovereign states of the Americas</strong> (100% of the Western Hemisphere / OAS, eliminating sampling bias). Built with zero external dependencies (no Mathlib), zero <code>sorry</code>, and zero <code>native_decide</code>, the repository comprises <strong>64 public kernel-verified theorems</strong> across eight Lean modules. Beyond an inductive constitutional state machine with unbounded-horizon safety invariants (<code>Kernel.lean</code>), we formalize exact integer legislative supermajority arithmetic and an electoral-cycle term-limit temporal state machine (<code>Quantitative.lean</code>). Our complete hemispheric census (<code>full_hemisphere_35_census</code>) proves an exact, exhaustive partition of all 35 constitutions: <strong>22</strong> (62.9%) admit G&ouml;del's classic 2-step self-amendment loophole, <strong>9</strong> (25.7%) satisfy the unbounded-horizon <code>SafeInvariant</code> against legal autocracy, <strong>3</strong> (8.6%) block self-amendment via entrenchment yet fall to a 3-step court-capture bypass (Honduras 2015, Bolivia 2017, El Salvador 2021), and <strong>1</strong> (2.9%) exhibits explicit textual entrenchment without independent judicial review (Cuba Art. 229). Additionally, <strong>4</strong> expose unilateral executive emergency decree pathways and <strong>1</strong> exposes a 1-step legislative rights-override clause (Canada s. 33).
+  </div>
+
+  <p class="keywords"><strong>Keywords:</strong> Kurt G&ouml;del, Article V, Constitutional Loophole, Formal Verification, Lean 4, Comparative Constitutional Law, Unconstitutional Constitutional Amendments, Western Hemisphere, Term Limits.</p>
+
+  <h2>1. Introduction</h2>
+  <p>On December 5, 1947, Kurt G&ouml;del traveled to Trenton, New Jersey, accompanied by his witnesses Oskar Morgenstern and Albert Einstein, to take his United States citizenship examination. As Morgenstern later recorded in his 1971 memorandum [1], G&ouml;del had spent weeks studying the U.S. Constitution and grew agitated after discovering what he described as an &ldquo;inner contradiction&rdquo; that would allow the United States to be transformed into a dictatorship through wholly legal means. Legal scholar F. E. Guerra-Pujol [2] reconstructed the most parsimonious reading of G&ouml;del's discovery: <em>self-amendment of Article V</em>. Because Article V does not entrench the republican form of government and does not entrench <em>itself</em> against amendment, a coalition can execute a two-step legal sequence: (1) amend Article V itself to eliminate entrenchment and lower the amendment threshold to a simple legislative majority; and (2) enact an arbitrary concentration of power under the newly lowered rule.</p>
+
+  <p>Across the 35 sovereign states of the Americas, constitutional designers have adopted sharply divergent defenses against legal autocracy: explicit <em>cl&aacute;usulas p&eacute;treas</em> (Brazil CF/88 Art. 60 &sect;4&deg;, Dominican Republic Art. 268, Guatemala Art. 281, Haiti Art. 284.4, Cuba Art. 229), judicial <em>substitution</em> or <em>basic structure</em> doctrines (Colombia CP 1991, Costa Rica Sala IV, Belize <em>Bowen v. AG</em>), unanimity-entrenched amending formulas (Canada Constitution Act 1982 s. 41(e)), tiered prior judicial review (Ecuador Art. 441&ndash;444), Westminster deeply-entrenched supermajority clauses (the 11 Commonwealth Caribbean states), and unconstrained original constituent assemblies (Venezuela Art. 347&ndash;349, Argentina Art. 30, Paraguay Art. 289).</p>
+
+  <p>We bridge formal methods and comparative constitutional law with <code>godel-americas</code> (v2.0): (i) <strong>100% Western Hemisphere coverage</strong> (all 35 sovereign states of the Americas with exact constitutional article citations, zero sampling bias); (ii) <strong>zero external dependencies</strong> (pure Lean 4.36.0 core, compiling in under four seconds via <code>lake build</code>); and (iii) <strong>64 kernel-verified theorems</strong> across eight Lean modules with zero <code>sorry</code> and zero <code>native_decide</code>.</p>
+
+  <h2>2. Formal Constitutional State-Machine Semantics</h2>
+  <p>In <code>GodelAmericas/Kernel.lean</code>, a national constitution is modeled as a 10-field record <code>Constitution</code> capturing amendment thresholds (<code>Threshold</code>), entrenchment (<code>hasEntrenchmentClause</code>), G&ouml;del's self-amendability bit (<code>entrenchmentIsSelfAmendable</code>), executive emergency decree authority and legislative approval requirements, presidential term-limit entrenchment, judicial removal threshold (<code>judicialRemovalThreshold</code>), pardon scope (<code>PardonScope</code>), substantive judicial review of constitutional amendments (<code>hasAmendmentJudicialReview</code>), and legislative rights-override authority (<code>hasNotwithstandingOverride</code>). A runtime state <code>ConstState</code> pairs <code>cfg : Constitution</code> with four boolean institutional flags: <code>isAutocracy</code>, <code>courtCaptured</code>, <code>emergencyRule</code>, and <code>rightsSuspended</code>.</p>
+
+  <h3>2.1 Permitted Legal Transitions</h3>
+  <p>We define seven deterministic legal moves <code>LegalMove</code> with partial transition function <code>step : ConstState &rarr; LegalMove &rarr; Option ConstState</code>: (1) <code>selfAmendAmendmentRule</code> (strips entrenchment and collapses threshold to <code>.simpleMajority</code> when self-amendable and no uncaptured amendment court blocks it); (2) <code>enactAutocracy</code> (sets <code>isAutocracy := true</code> once unentrenched at simple majority); (3) <code>directConstitutionalCapture</code> (1-step supermajority capture when unentrenched and unreviewed); (4) <code>captureCourt</code> (sets <code>courtCaptured := true</code> when <code>judicialRemovalThreshold = .simpleMajority</code>); (5) <code>reinterpretEntrenchment</code> (captured amendment court neutralizes entrenchment and term-limit entrenchment); (6) <code>issueUnilateralEmergencyDecree</code> (executive emergency rule without affirmative legislative approval); and (7) <code>invokeNotwithstanding</code> (legislative rights override without text amendment). Trace soundness (<code>runTrace_sound</code>) proves that every executable trace witnesses exact-step inductive reachability <code>ReachableIn</code>.</p>
+
+  <h3>2.2 Core Characterization and Safety Meta-Theorems</h3>
+  <div class="theorem-box">
+    <div class="theorem-head">Theorem 2.1 (<code>godel_loophole_iff</code> &amp; <code>one_step_capture_iff</code>)</div>
+    For every constitution <em>c</em>, the 2-step G&ouml;del trace <code>[selfAmendAmendmentRule, enactAutocracy]</code> succeeds iff <code>c.entrenchmentIsSelfAmendable = true &and; c.hasAmendmentJudicialReview = false</code>, and 1-step direct capture succeeds iff <code>c.hasEntrenchmentClause = false &and; c.hasAmendmentJudicialReview = false</code>.
+  </div>
+
+  <div class="theorem-box">
+    <div class="theorem-head">Theorem 2.2 (<code>constitutional_safety_theorem</code>)</div>
+    Define the inductive invariant <code>SafeInvariant(s)</code> asserting <code>&not;s.isAutocracy &and; &not;s.courtCaptured &and; s.cfg.hasEntrenchmentClause &and; &not;s.cfg.entrenchmentIsSelfAmendable &and; s.cfg.hasAmendmentJudicialReview &and; (s.cfg.judicialRemovalThreshold &ne; .simpleMajority)</code>. Every move in <code>LegalMove</code> preserves <code>SafeInvariant</code>; hence any constitution <em>c</em> meeting these four structural hypotheses satisfies <code>&not;CanReachAutocracy(c)</code> across <em>all</em> finite sequences of legal moves of arbitrary length.
+  </div>
+
+  <h2>3. Quantitative Supermajority Arithmetic &amp; Electoral Temporal Logic</h2>
+  <p><code>GodelAmericas/Quantitative.lean</code> (18 kernel-verified theorems) complements the qualitative state machine with exact integer supermajority arithmetic (<code>meetsFraction(v, S, num, den) &equiv; v &middot; den &ge; S &middot; num</code> and ceiling division <code>minQuorum</code>, proving soundness, minimality, and the Veto Minority Impossibility Theorem <code>veto_minority_blocks_amendment</code>) and an unbounded-horizon electoral-cycle term-limit state machine (<code>electoral_safety_theorem</code>).</p>
+
+  <table>
+    <caption>Table 1: Kernel-verified exact legislative supermajority and federal ratification quorums (<code>Quantitative.lean</code>).</caption>
+    <thead>
+      <tr>
+        <th>Country (Provision)</th>
+        <th class="cen">Frac.</th>
+        <th class="cen">Lower</th>
+        <th class="cen">Upper</th>
+        <th class="cen">Rounds</th>
+        <th class="cen">States</th>
+        <th class="cen">Veto (Upper)</th>
+        <th class="cen">Step-1 Drop</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>United States (Art. V)</td>
+        <td class="cen">2/3</td>
+        <td class="cen">290/435</td>
+        <td class="cen">67/100</td>
+        <td class="cen">1</td>
+        <td class="cen">38/50</td>
+        <td class="cen">34 Sen. / 13 St.</td>
+        <td class="cen">&minus;72 H / &minus;16 S</td>
+      </tr>
+      <tr>
+        <td>Mexico (CPEUM Art. 135)</td>
+        <td class="cen">2/3</td>
+        <td class="cen">334/500</td>
+        <td class="cen">86/128</td>
+        <td class="cen">1</td>
+        <td class="cen">17/32</td>
+        <td class="cen">43 Sen. / 16 St.</td>
+        <td class="cen">&minus;83 D / &minus;21 S</td>
+      </tr>
+      <tr>
+        <td>Brazil (CF/88 Art. 60 &sect;2&deg;)</td>
+        <td class="cen">3/5</td>
+        <td class="cen">308/513</td>
+        <td class="cen">49/81</td>
+        <td class="cen">2</td>
+        <td class="cen">&mdash;</td>
+        <td class="cen">33 Sen. (4 votes)</td>
+        <td class="cen">Blocked (Art. 60 &sect;4&deg;)</td>
+      </tr>
+      <tr>
+        <td>Chile (CPR Art. 127)</td>
+        <td class="cen">4/7</td>
+        <td class="cen">89/155</td>
+        <td class="cen">29/50</td>
+        <td class="cen">1</td>
+        <td class="cen">&mdash;</td>
+        <td class="cen">22 Sen.</td>
+        <td class="cen">&minus;11 D / &minus;3 S</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>In the electoral-cycle temporal model, <code>comparative_term_limit_quad_synthesis</code> contrasts four landmark regimes: <strong>Mexico</strong> (Art. 83 <em>no reelecci&oacute;n</em> blocked ordinarily, yet vulnerable to Art. 135 self-amendment), <strong>Colombia</strong> (Art. 197 + C-141/2010: 2nd term permitted, 3rd consecutive term provably unreachable across all finite cycles), <strong>El Salvador</strong> (Art. 152/248 bypassed in 1 step via 2021 Sala Res. 1-2021), and <strong>Bolivia</strong> (Art. 168 bypassed via 2017 TCP SCP 0084/2017, unlocking arbitrary <em>k</em>+1 consecutive terms for all <em>k</em> &isin; &#8469;).</p>
+
+  <h2 class="page-break">4. Complete 35-Country Western Hemisphere Census</h2>
+  <p>Combining <code>Americas.lean</code> (8 core states), <code>AmericasExtended.lean</code> (8 extended states), and <code>Hemisphere35.lean</code> (the remaining 19 sovereign states), Theorem 37 (<code>full_hemisphere_35_census</code> in <code>Theorems35.lean</code>) proves in the Lean 4 kernel an exact, mutually exclusive, collectively exhaustive partition of <strong>all 35 sovereign states of the Americas</strong> (22 + 9 + 3 + 1 = 35): <strong>22</strong> (62.9%) admit G&ouml;del's 2-step loophole, <strong>9</strong> (25.7%) satisfy unbounded <code>SafeInvariant</code>, <strong>3</strong> (8.6%) fall to the 3-step court-capture bypass, and <strong>1</strong> (2.9%, Cuba) exhibits textual entrenchment without independent judicial review. Side pathways: <strong>4</strong> unilateral emergency decrees and <strong>1</strong> notwithstanding override.</p>
+
+  <table class="census-table">
+    <caption>Table 2: Kernel-verified complete 35-country Western Hemisphere census (<code>full_hemisphere_35_census</code>).</caption>
+    <thead>
+      <tr>
+        <th class="num">#</th>
+        <th>Country</th>
+        <th>Primary Provision</th>
+        <th class="cen">Amend</th>
+        <th class="cen">1-Step</th>
+        <th class="cen">G&ouml;del</th>
+        <th class="cen">Safe</th>
+        <th class="cen">Bypass/Side</th>
+        <th>Key Structural Mechanism</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="num">1</td><td>United States</td><td>U.S. Const. Art. V</td><td class="cen">2/3+St.</td><td class="cen risk-yes">Yes</td><td class="cen risk-yes">Yes</td><td class="cen">No</td><td class="cen">&mdash;</td><td>Self-amendable Art. V (G&ouml;del 1947)</td></tr>
+      <tr><td class="num">2</td><td>Mexico</td><td>CPEUM Art. 135, 105/107</td><td class="cen">2/3+St.</td><td class="cen risk-yes">Yes</td><td class="cen risk-yes">Yes</td><td class="cen">No</td><td class="cen">&mdash;</td><td>Oct. 2024 bars amendment judicial review</td></tr>
+      <tr><td class="num">3</td><td>Brazil</td><td>CF/88 Art. 60 &sect;4&deg;</td><td class="cen">3/5</td><td class="cen">No</td><td class="cen">No</td><td class="cen safe-yes">Yes</td><td class="cen">&mdash;</td><td>STF rejects <em>dupla revis&atilde;o</em></td></tr>
+      <tr><td class="num">4</td><td>Colombia</td><td>CP 1991 Art. 374&ndash;379</td><td class="cen">Abs. Maj.</td><td class="cen">No</td><td class="cen">No</td><td class="cen safe-yes">Yes</td><td class="cen">&mdash;</td><td>Substitution doctrine (C-551/03, C-141/10)</td></tr>
+      <tr><td class="num">5</td><td>Chile</td><td>CPR Art. 127&ndash;129</td><td class="cen">4/7</td><td class="cen risk-yes">Yes</td><td class="cen risk-yes">Yes</td><td class="cen">No</td><td class="cen">&mdash;</td><td>Law 21.481; procedural TC review only</td></tr>
+      <tr><td class="num">6</td><td>Argentina</td><td>CN Art. 30, 99 inc. 3</td><td class="cen">2/3</td><td class="cen risk-yes">Yes</td><td class="cen risk-yes">Yes</td><td class="cen">No</td><td class="cen warn-yes">Emerg.</td><td>Total reform + unilateral DNU (Law 26.122)</td></tr>
+      <tr><td class="num">7</td><td>El Salvador</td><td>Const. 1983 Art. 248</td><td class="cen">2/3</td><td class="cen">No</td><td class="cen">No</td><td class="cen">No</td><td class="cen warn-yes">Court (3)</td><td>2021 Sala removal + Res. 1-2021 reinterp.</td></tr>
+      <tr><td class="num">8</td><td>Canada</td><td>Const. Act 1982 Pt. V</td><td class="cen">Unanim.</td><td class="cen">No</td><td class="cen">No</td><td class="cen safe-yes">Yes</td><td class="cen warn-yes">s. 33</td><td>s. 41(e) closes G&ouml;del; s. 33 rights override</td></tr>
+      <tr><td class="num">9</td><td>Peru</td><td>Const. 1993 Art. 206, 137</td><td class="cen">2/3</td><td class="cen risk-yes">Yes</td><td class="cen risk-yes">Yes</td><td class="cen">No</td><td class="cen warn-yes">Emerg.</td><td>Unentrenched + unilateral Art. 137 decree</td></tr>
+      <tr><td class="num">10</td><td>Uruguay</td><td>Const. 1967 Art. 331</td><td class="cen">2/3</td><td class="cen risk-yes">Yes</td><td class="cen risk-yes">Yes</td><td class="cen">No</td><td class="cen">&mdash;</td><td>Total reform; no pres. pardon (Art. 85)</td></tr>
+      <tr><td class="num">11</td><td>Costa Rica</td><td>Const. 1949 Art. 195&ndash;196</td><td class="cen">2/3</td><td class="cen">No</td><td class="cen">No</td><td class="cen safe-yes">Yes</td><td class="cen">&mdash;</td><td>Sala IV substantive review of reforms</td></tr>
+      <tr><td class="num">12</td><td>Panama</td><td>Const. 1972 Art. 313, 55</td><td class="cen">Abs. Maj.</td><td class="cen risk-yes">Yes</td><td class="cen risk-yes">Yes</td><td class="cen">No</td><td class="cen warn-yes">Emerg.</td><td>Self-amendable + 10-day Art. 55 urgency</td></tr>
+      <tr><td class="num">13</td><td>Ecuador</td><td>Const. 2008 Art. 441&ndash;444</td><td class="cen">2/3</td><td class="cen">No</td><td class="cen">No</td><td class="cen safe-yes">Yes</td><td class="cen warn-yes">Emerg.</td><td>Prior CC <em>dictamen</em> (Art. 443) + Art. 164</td></tr>
+      <tr><td class="num">14</td><td>Paraguay</td><td>Const. 1992 Art. 289&ndash;290</td><td class="cen">2/3</td><td class="cen risk-yes">Yes</td><td class="cen risk-yes">Yes</td><td class="cen">No</td><td class="cen">&mdash;</td><td>Unconstrained Art. 289 Reforma track</td></tr>
+      <tr><td class="num">15</td><td>Dominican Rep.</td><td>Const. 2015 Art. 268&ndash;272</td><td class="cen">2/3</td><td class="cen">No</td><td class="cen">No</td><td class="cen safe-yes">Yes</td><td class="cen">&mdash;</td><td>Explicit Art. 268 <em>cl&aacute;usula p&eacute;trea</em> + Art. 124</td></tr>
+      <tr><td class="num">16</td><td>Bolivia</td><td>Const. 2009 Art. 411, 168</td><td class="cen">2/3</td><td class="cen">No</td><td class="cen">No</td><td class="cen">No</td><td class="cen warn-yes">Court (3)</td><td>2017 TCP SCP 0084/2017 human-right bypass</td></tr>
+      <tr><td class="num">17</td><td>Guatemala</td><td>Const. 1985 Art. 277&ndash;281</td><td class="cen">2/3</td><td class="cen">No</td><td class="cen">No</td><td class="cen safe-yes">Yes</td><td class="cen">&mdash;</td><td>Explicit Art. 281 <em>cl&aacute;usula p&eacute;trea</em> + CC</td></tr>
+      <tr><td class="num">18</td><td>Honduras</td><td>Const. 1982 Art. 373&ndash;374</td><td class="cen">2/3</td><td class="cen">No</td><td class="cen">No</td><td class="cen">No</td><td class="cen warn-yes">Court (3)</td><td>2012/2015 Sala removal + Art. 239 bypass</td></tr>
+      <tr><td class="num">19</td><td>Nicaragua</td><td>Const. 1987 Art. 191&ndash;195</td><td class="cen">3/5</td><td class="cen risk-yes">Yes</td><td class="cen risk-yes">Yes</td><td class="cen">No</td><td class="cen">&mdash;</td><td>Self-amendable 60%; CSJ Sent. 504/2009</td></tr>
+      <tr><td class="num">20</td><td>Venezuela</td><td>Const. 1999 Art. 340&ndash;349</td><td class="cen">2/3</td><td class="cen risk-yes">Yes</td><td class="cen risk-yes">Yes</td><td class="cen">No</td><td class="cen">&mdash;</td><td>Art. 347&ndash;349 Constituent Assembly track</td></tr>
+      <tr><td class="num">21</td><td>Cuba</td><td>Const. 2019 Art. 226&ndash;229</td><td class="cen">2/3</td><td class="cen">No</td><td class="cen">No</td><td class="cen">No</td><td class="cen warn-yes">Textual</td><td>Art. 229 socialism; no indep. court (Art. 108)</td></tr>
+      <tr><td class="num">22</td><td>Haiti</td><td>Const. 1987 Art. 282&ndash;284</td><td class="cen">2/3</td><td class="cen">No</td><td class="cen">No</td><td class="cen safe-yes">Yes</td><td class="cen">&mdash;</td><td>Art. 284.4 <em>cl&aacute;usula p&eacute;trea</em> (on paper)</td></tr>
+      <tr><td class="num">23</td><td>Jamaica</td><td>Const. 1962 s. 49</td><td class="cen">2/3</td><td class="cen risk-yes">Yes</td><td class="cen risk-yes">Yes</td><td class="cen">No</td><td class="cen">&mdash;</td><td>Westminster 2/3 + ref. + JCPC guard</td></tr>
+      <tr><td class="num">24</td><td>Trinidad &amp; Tob.</td><td>Const. 1976 s. 54</td><td class="cen">3/4</td><td class="cen risk-yes">Yes</td><td class="cen risk-yes">Yes</td><td class="cen">No</td><td class="cen">&mdash;</td><td>Westminster 3/4 + JCPC judicial guard</td></tr>
+      <tr><td class="num">25</td><td>Barbados</td><td>Const. 1966 s. 49</td><td class="cen">2/3</td><td class="cen risk-yes">Yes</td><td class="cen risk-yes">Yes</td><td class="cen">No</td><td class="cen">&mdash;</td><td>Westminster 2/3 + CCJ judicial guard</td></tr>
+      <tr><td class="num">26</td><td>Bahamas</td><td>Const. 1973 Art. 54</td><td class="cen">3/4</td><td class="cen risk-yes">Yes</td><td class="cen risk-yes">Yes</td><td class="cen">No</td><td class="cen">&mdash;</td><td>Westminster 3/4 + ref. + JCPC guard</td></tr>
+      <tr><td class="num">27</td><td>Belize</td><td>Const. 1981 s. 69</td><td class="cen">3/4</td><td class="cen">No</td><td class="cen">No</td><td class="cen safe-yes">Yes</td><td class="cen">&mdash;</td><td><em>Bowen v. AG</em> (2009) basic structure</td></tr>
+      <tr><td class="num">28</td><td>Guyana</td><td>Const. 1980 Art. 164</td><td class="cen">2/3</td><td class="cen risk-yes">Yes</td><td class="cen risk-yes">Yes</td><td class="cen">No</td><td class="cen">&mdash;</td><td>Self-amendable 2/3 + broad pardon (Art. 188)</td></tr>
+      <tr><td class="num">29</td><td>Suriname</td><td>Grondwet 1987 Art. 114</td><td class="cen">2/3</td><td class="cen risk-yes">Yes</td><td class="cen risk-yes">Yes</td><td class="cen">No</td><td class="cen">&mdash;</td><td>2/3 Assembly; Art. 144 reviews statutes only</td></tr>
+      <tr><td class="num">30</td><td>Antigua &amp; Barb.</td><td>Const. 1981 s. 47</td><td class="cen">2/3</td><td class="cen risk-yes">Yes</td><td class="cen risk-yes">Yes</td><td class="cen">No</td><td class="cen">&mdash;</td><td>Westminster 2/3 + ref. + ECSC guard</td></tr>
+      <tr><td class="num">31</td><td>Dominica</td><td>Const. 1978 s. 42</td><td class="cen">3/4</td><td class="cen risk-yes">Yes</td><td class="cen risk-yes">Yes</td><td class="cen">No</td><td class="cen">&mdash;</td><td>Westminster 3/4 + ref. + ECSC/CCJ guard</td></tr>
+      <tr><td class="num">32</td><td>Grenada</td><td>Const. 1973 s. 39</td><td class="cen">2/3</td><td class="cen risk-yes">Yes</td><td class="cen risk-yes">Yes</td><td class="cen">No</td><td class="cen">&mdash;</td><td>Westminster 2/3 + ref. + ECSC guard</td></tr>
+      <tr><td class="num">33</td><td>St. Kitts &amp; Nevis</td><td>Const. 1983 s. 38</td><td class="cen">2/3</td><td class="cen risk-yes">Yes</td><td class="cen risk-yes">Yes</td><td class="cen">No</td><td class="cen">&mdash;</td><td>Westminster 2/3 + ref. + ECSC guard</td></tr>
+      <tr><td class="num">34</td><td>Saint Lucia</td><td>Const. 1978 s. 41</td><td class="cen">3/4</td><td class="cen risk-yes">Yes</td><td class="cen risk-yes">Yes</td><td class="cen">No</td><td class="cen">&mdash;</td><td>Westminster 3/4 + ref. + ECSC/CCJ guard</td></tr>
+      <tr><td class="num">35</td><td>St. Vincent &amp; Gr.</td><td>Const. 1979 s. 38</td><td class="cen">2/3</td><td class="cen risk-yes">Yes</td><td class="cen risk-yes">Yes</td><td class="cen">No</td><td class="cen">&mdash;</td><td>Westminster 2/3 + ref. + ECSC guard</td></tr>
+    </tbody>
+  </table>
+
+  <h2>5. Key Comparative Theorems and Hemispheric Findings</h2>
+
+  <h3>5.1 Brazil's Art. 60 &sect;4&deg; and the Formal <em>Dupla Revis&atilde;o</em> Test</h3>
+  <p>Brazilian constitutional theory long debated whether Art. 60 &sect;4&deg; (<em>cl&aacute;usulas p&eacute;treas</em>) could be circumvented via <em>dupla revis&atilde;o</em> (repealing Art. 60 &sect;4&deg; first, then repealing democracy). The STF (ADI 939, MS 20.257) rejected double revision. We prove both sides formally: <code>brazil_safe_against_autocracy</code> proves <code>&not;CanReachAutocracy(brazil)</code>, while <code>brazil_double_revision_opens_godel_loophole</code> (Theorem 7) proves that flipping <code>entrenchmentIsSelfAmendable := true</code> and <code>hasAmendmentJudicialReview := false</code> preserves 1-step safety yet immediately opens G&ouml;del's 2-step loophole.</p>
+
+  <h3>5.2 The Hemispheric Court-Capture Trilogy: Honduras (2015), Bolivia (2017), El Salvador (2021)</h3>
+  <p>Expanding to all 35 sovereign states reveals that textual entrenchment without supermajority judicial tenure protection is a recurring hemispheric failure mode. Theorem 29 (<code>honduras_2015_court_capture_parallel</code>) proves that Honduras (Const. 1982 Art. 374), Bolivia (Const. 2009 Art. 411.I), and El Salvador (Const. 1983 Art. 248 inc. 4) share an <em>identical</em> structural signature: all three defeat 1-step capture and classic 2-step G&ouml;del self-amendment, yet because all three permitted simple-majority legislative removal or suspension of constitutional judges, all three admit the exact 3-step trace <code>[captureCourt, reinterpretEntrenchment, directConstitutionalCapture]</code>.</p>
+
+  <h3>5.3 Caribbean Westminster Supermajority Guard &amp; Belize's <em>Bowen v. AG</em> Exception</h3>
+  <p>Theorem 35 (<code>caribbean_westminster_supermajority_guard</code>) establishes a regional structural law across all 11 Commonwealth Caribbean Westminster constitutions: <em>every single one</em> requires a 2/3 or 3/4 parliamentary supermajority for deeply entrenched provisions AND protects judges via independent tribunal + Privy Council/CCJ removal, completely eliminating the 3-step court-capture bypass. Yet 10 of the 11 allow the amendment clause itself to be amended under the deep-entrenchment formula, leaving G&ouml;del's loophole formally open. Uniquely, <strong>Belize</strong> (<code>belize_bowen_basic_structure_safe</code>, Theorem 34) adopted the judicial basic structure doctrine in <em>Bowen v. Attorney General</em> (2009), closing G&ouml;del's loophole and achieving unbounded formal safety.</p>
+
+  <h3>5.4 Cuba's Art. 229, Venezuela's Constituent Assembly, &amp; Parchment-vs-Practice</h3>
+  <p>Theorem 32 (<code>cuba_art229_entrenchment</code>) isolates the sole constitution in the Western Hemisphere occupying the fourth partition cell: Cuba's 2019 Constitution contains an explicit <em>cl&aacute;usula p&eacute;trea</em> (Art. 229, declaring socialism irrevocable) that textually blocks 1-step capture and G&ouml;del self-amendment, yet vests constitutional review exclusively in the National Assembly itself (Art. 108(c)) with no independent constitutional court (<code>hasAmendmentJudicialReview = false</code>). Theorem 31 (<code>venezuela_constituent_assembly_pathway</code>) formalizes how Venezuela's 1999 Constitution pairs restricted partial reform (Arts. 340&ndash;346) with an unconstrained original <em>Asamblea Nacional Constituyente</em> (Arts. 347&ndash;349). Conversely, Guatemala (Art. 281, Theorem 27) and Haiti (Art. 284.4 + Art. 190 bis, Theorem 33) both satisfy <code>SafeInvariant</code> on their constitutional texts&mdash;illustrating that formal intra-constitutional safety is necessary to close legal loopholes, yet cannot by itself guarantee institutional enforcement where constitutional organs (such as Haiti's Conseil Constitutionnel) remain unconstituted in practice.</p>
+
+  <h2>6. Limitations and Future Work</h2>
+  <p>Formal verification sharpens constitutional analysis precisely by making modeling assumptions explicit. First, our transition system models <em>intra-constitutional</em> legal pathways; extra-constitutional military coups, armed insurrection, or refusal to constitute or obey judicial bodies lie outside the formal transition relation. Second, boolean flags abstract away gradations of judicial independence and democratic political culture (e.g., Uruguay's robust democratic norms despite formal Art. 331 openness). Third, future work should extend exact seat and referendum arithmetic from our four benchmark jurisdictions to all 35 states and model multi-agent game-theoretic equilibria for judicial packing.</p>
+
+  <h2>References</h2>
+  <ol class="refs">
+    <li>O. Morgenstern, <em>History of the Naturalization of Kurt G&ouml;del</em>, unpublished memorandum, September 13, 1971 (Institute for Advanced Study archives, Princeton, NJ).</li>
+    <li>F. E. Guerra-Pujol, &ldquo;G&ouml;del's Loophole,&rdquo; <em>Capital University Law Review</em>, vol. 41, pp. 637&ndash;673, 2013.</li>
+    <li>Y. Roznai, <em>Unconstitutional Constitutional Amendments: The Limits of Amendment Powers</em>, Oxford University Press, 2017.</li>
+    <li>D. Landau, &ldquo;Abusive Constitutionalism,&rdquo; <em>UC Davis Law Review</em>, vol. 47, pp. 189&ndash;260, 2013.</li>
+    <li>R. Dixon and D. Landau, <em>Abusive Constitutional Borrowing: Legal Globalization and the Subversion of Liberal Democracy</em>, Oxford University Press, 2021.</li>
+    <li>Primary Constitutional Rulings Cited: <em>Coleman v. Miller</em>, 307 U.S. 433 (1939); <em>Hinds v. The Queen</em>, [1977] AC 195 (JCPC); Brazil STF ADI 939 (1993) &amp; MS 20.257 (1980); Colombia Corte Constitucional Sentencias C-551/2003 &amp; C-141/2010; <em>Bowen v. Attorney General</em>, Claim No. 445 of 2008 (Belize SC, 2009); Nicaragua CSJ Sentencia 504/2009; <em>Reference re Senate Reform</em>, 2014 SCC 32 (Canada); Honduras Sala de lo Constitucional RI-1343-2014 / RI-0243-2015 (Apr. 22, 2015); Bolivia TCP SCP 0084/2017 (Nov. 28, 2017); El Salvador Sala de lo Constitucional Res. 1-2021 (Sept. 3, 2021); Mexico DOF Decree amending Arts. 105 &amp; 107 CPEUM (Oct. 31, 2024).</li>
+  </ol>
+
+  <footer class="colophon">
+    <code>godel-americas</code> v2.0 &middot; Lean 4.36.0 &middot; 35 Sovereign States &middot; 64 Kernel-Verified Theorems &middot; Zero Mathlib &middot; Zero <code>sorry</code> &middot; Zero <code>native_decide</code> &middot; MIT License
+  </footer>
+</body>
+</html>
