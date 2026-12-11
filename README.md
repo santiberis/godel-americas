@@ -6,7 +6,8 @@ A compact, pure **Lean 4.36.0** formal state-machine encoding of **Kurt Gödel's
 
 - **Zero external dependencies** (no Mathlib — pure Lean 4 core)
 - **Zero `sorry`**, **zero `native_decide`**
-- **65 kernel-verified public theorems** across **8 Lean modules** (`lake clean && lake build` in ~3.7 seconds)
+- **68 kernel-verified public theorems** across **9 Lean modules** (`lake clean && lake build` in ~4 seconds)
+- **100% 35-State Auditable Clause Provenance (`GodelAmericas/Provenance35.lean`):** Every single one of the 35 OAS sovereign states has a Lean-verified `CountryProvenance` record citing its exact constitution year, amendment clause, entrenchment clause, judicial review authority / landmark case law, executive term-limit rule, and official source portal — proven 1-to-1 aligned with `fullHemisphere35Catalog` (`provenance35_length_eq_35`, `provenance35_all_nonempty`, `provenance35_matches_hemisphere35_names`).
 - **Live Interactive 35-State Explorer, Diff & Flip-One-Bit Lab:** [https://santiberis.github.io/godel-americas/](https://santiberis.github.io/godel-americas/)
 - **Preprint (PDF + LaTeX arXiv/SSRN-ready):** [`paper/godel_americas.pdf`](paper/godel_americas.pdf) · [`paper/godel_americas.tex`](paper/godel_americas.tex)
 
@@ -36,7 +37,7 @@ Evaluated against Michael Bommarito's **L0–L4 legal formalization taxonomy** (
 
 In December 1947, while preparing for his U.S. citizenship exam, logician Kurt Gödel told Oskar Morgenstern and Albert Einstein that he had discovered a "logical-legal contradiction" in the U.S. Constitution: **Article V** governs constitutional amendment, yet Article V does not entrench itself against self-amendment. A coalition can therefore legally amend Article V in Step 1 (lowering the amendment threshold and stripping constraints) and enact an autocracy in Step 2.
 
-`godel-americas` v2.0 encodes this self-amendment mechanism as a compact executable and inductive constitutional state machine (11 structural parameters per constitution), extends it with exact integer supermajority arithmetic and an electoral-cycle term-limit state machine, models the written amendment rules of **all 35 sovereign states of the Americas** with article citations, and proves **65 public theorems** directly in the Lean 4 kernel. It models *de jure* textual structure only—not empirical political reality, court-packing via ordinary statute, or extra-constitutional breakdown.
+`godel-americas` v2.0 encodes this self-amendment mechanism as a compact executable and inductive constitutional state machine (11 structural parameters per constitution), extends it with exact integer supermajority arithmetic and an electoral-cycle term-limit state machine, models the written amendment rules of **all 35 sovereign states of the Americas** with auditable article-and-clause provenance (`Provenance35.lean`), and proves **68 public theorems** directly in the Lean 4 kernel. It models *de jure* textual structure only—not empirical political reality, court-packing via ordinary statute, or extra-constitutional breakdown.
 
 ## Architecture
 
@@ -49,6 +50,7 @@ In December 1947, while preparing for his U.S. citizenship exam, logician Kurt G
 | [`GodelAmericas/TheoremsExtended.lean`](GodelAmericas/TheoremsExtended.lean) | Individual & comparative theorems for the extended 8 constitutions, El Salvador 2021 / Bolivia 2017 court-capture parallel, and `full_americas_16_country_census`. | 10 |
 | [`GodelAmericas/Hemisphere35.lean`](GodelAmericas/Hemisphere35.lean) | Remaining 19 sovereign states (Guatemala, Honduras, Nicaragua, Venezuela, Cuba, Haiti, Jamaica, Trinidad & Tobago, Barbados, Bahamas, Belize, Guyana, Suriname, Antigua & Barbuda, Dominica, Grenada, Saint Kitts & Nevis, Saint Lucia, Saint Vincent & the Grenadines) completing the 35-country `fullHemisphere35Catalog`. | — |
 | [`GodelAmericas/Theorems35.lean`](GodelAmericas/Theorems35.lean) | Guatemala Art. 281, Honduras 2015–Bolivia 2017–El Salvador 2021 Court-Capture Trilogy, Venezuela Constituent Assembly, Cuba Art. 229 textual-only entrenchment, Belize *Bowen v. AG*, Caribbean Westminster supermajority guard, and master `full_hemisphere_35_census`. | 11 |
+| [`GodelAmericas/Provenance35.lean`](GodelAmericas/Provenance35.lean) | Auditable per-country `CountryProvenance` table for all 35 OAS sovereign states (constitution year, amendment, entrenchment, judicial review / case law, term limits, primary portal URL) with formal 1-to-1 alignment (`provenance35_length_eq_35`, `provenance35_all_nonempty`, `provenance35_matches_hemisphere35_names`). | 3 |
 | [`GodelAmericas/Quantitative.lean`](GodelAmericas/Quantitative.lean) | Exact legislative supermajority arithmetic (`minQuorum`, `veto_minority_blocks_amendment`, US Art. V full-attendance + SCOTUS 1920 minimum-quorum present rule, MX/BR/CL quorums, Step-1 threshold collapse) + Electoral-Cycle Term-Limit State Machine (`electoral_safety_theorem`, Mexico Art. 83, Colombia C-141/2010, El Salvador 2021 Sala, Bolivia 2017 TCP). | 19 |
 | [`docs/index.html`](docs/index.html) | Interactive 35-state explorer (filterable by region & vulnerability class), Side-by-Side Country Diff, and Flip-One-Bit Lab executing exact `Kernel.lean` semantics in-browser. | — |
 | [`paper/godel_americas.pdf`](paper/godel_americas.pdf) | Compiled 6-page v2.0 preprint PDF + [`paper/godel_americas.tex`](paper/godel_americas.tex) LaTeX source covering all 35 sovereign states of the Americas. | — |
@@ -131,6 +133,9 @@ Running `lake env lean GodelAmericas/VerifyAxioms.lean` produces the following v
 'GodelAmericas.godel_step1_threshold_collapse' depends on axioms: [propext]
 'GodelAmericas.electoral_safety_theorem' depends on axioms: [propext, Quot.sound]
 'GodelAmericas.comparative_term_limit_quad_synthesis' depends on axioms: [propext, Quot.sound]
+'GodelAmericas.provenance35_length_eq_35' does not depend on any axioms
+'GodelAmericas.provenance35_all_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GodelAmericas.provenance35_matches_hemisphere35_names' does not depend on any axioms
 ```
 
 ## Building

@@ -25,3 +25,6 @@ lake env lean GodelAmericas/VerifyAxioms.lean
 #print axioms GodelAmericas.godel_step1_threshold_collapse
 #print axioms GodelAmericas.electoral_safety_theorem
 #print axioms GodelAmericas.comparative_term_limit_quad_synthesis
+#print axioms GodelAmericas.provenance35_length_eq_35
+#print axioms GodelAmericas.provenance35_all_nonempty
+#print axioms GodelAmericas.provenance35_matches_hemisphere35_names
