@@ -21,6 +21,7 @@ lake env lean GodelAmericas/VerifyAxioms.lean
 #print axioms GodelAmericas.honduras_2015_court_capture_parallel
 #print axioms GodelAmericas.belize_bowen_basic_structure_safe
 #print axioms GodelAmericas.veto_minority_blocks_amendment
+#print axioms GodelAmericas.us_art_v_minimum_quorum_present_rule
 #print axioms GodelAmericas.godel_step1_threshold_collapse
 #print axioms GodelAmericas.electoral_safety_theorem
 #print axioms GodelAmericas.comparative_term_limit_quad_synthesis

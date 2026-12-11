@@ -1436,7 +1436,7 @@
         <a class="nav-anchor" href="#lab">Flip-One-Bit Lab</a>
         <a class="nav-anchor" href="#explorer">35 States</a>
         <a class="nav-anchor" href="#diff">35-State Diff</a>
-        <a class="nav-anchor" href="#theorems">64 Theorems</a>
+        <a class="nav-anchor" href="#theorems">65 Theorems</a>
         <a class="nav-anchor" href="#verify">Verify</a>
         <a class="nav-gh" href="https://github.com/santiberis/godel-americas" target="_blank" rel="noopener">GitHub ↗</a>
 
@@ -1507,7 +1507,7 @@
           <p class="kicker">v2.0 · 100% Western Hemisphere (All 35 OAS States) · Zero Mathlib · Zero native_decide</p>
           <h1>Kurt Gödel's 1947 Constitutional Loophole Across All 35 States of the Americas</h1>
           <p class="hero-lead">
-            Pure Lean 4.36.0 state-machine formalization of self-amendment loopholes, quantitative supermajorities, and court-capture pathways across all 35 sovereign OAS states with exact article citations and 64 kernel-verified theorems.
+            Compact Lean 4.36.0 state-machine encoding of textual self-amendment rules (11 structural parameters per constitution), quantitative supermajorities, and court-capture pathways across all 35 OAS states with 65 kernel-verified theorems. Models <em>de jure</em> written text only—not empirical political stability.
           </p>
         </div>
         <div class="hero-actions">
@@ -1535,7 +1535,7 @@
           <div class="stat-sub">BR · CO · CA · CR · EC · DO · GT · HT · BZ</div>
         </div>
         <div class="stat-card">
-          <div class="stat-num">64</div>
+          <div class="stat-num">65</div>
           <div class="stat-label">Kernel-Verified Theorems</div>
           <div class="stat-sub">8 Lean modules · 3 Court-Bypass · 1 Textual</div>
         </div>
@@ -2416,11 +2416,12 @@ lake clean && lake build</pre>
           presidentialPardonScope: "limited",
           hasAmendmentJudicialReview: true,
           hasNotwithstandingOverride: false,
-          summary: "Art. 284.4 explicit cláusula pétrea ('caractère démocratique et républicain de l'État'), Art. 190 bis Conseil Constitutionnel, and 2/3 Senate High Court removal satisfy SafeInvariant on paper (a sharp text-vs-practice contrast).",
+          summary: "DE FACTO CAVEAT: Art. 284.4 cláusula pétrea and Art. 190 bis Conseil Constitutionnel satisfy SafeInvariant strictly on the written text, NOT in real-world political stability — Art. 190 bis was never constituted in practice and Haiti lacks a functioning parliament or elected president.",
           citations: [
+            "DE FACTO CAVEAT: Models strictly the written constitutional text — Haiti's 2011/2012 Conseil Constitutionnel (Art. 190 bis) was never constituted in practice.",
             "Art. 282–284: Two-legislature 2/3 amendment; Art. 284.3 prohibits amendment by referendum.",
             "Art. 284.4 (explicit cláusula pétrea): No revision may impair the democratic and republican character of the State.",
-            "Art. 190 bis (2011): Textually establishes the Conseil Constitutionnel with constitutional review power.",
+            "Art. 190 bis (2011): Textually establishes the Conseil Constitutionnel (unimplemented de facto).",
             "Art. 186: 2/3 Senate High Court of Justice removal; Art. 278: state of siege requires legislative ratification."
           ],
           theorems: [
@@ -2837,7 +2838,8 @@ lake clean && lake build</pre>
         { cat: "ext8", ref: "Thm 25", name: "el_salvador_bolivia_court_capture_parallel", summary: "El Salvador (2021) and Bolivia (2017) share the exact 3-step court-capture bypass structure", link: "GodelAmericas/TheoremsExtended.lean#L150-L162", file: "TheoremsExtended.lean#L150" },
         { cat: "ext8", ref: "Thm 26", name: "full_americas_16_country_census", summary: "16 countries: 8 Gödel loophole, 6 unboundedly safe, 2 court-capture bypass, 4 unilateral emergency, 1 notwithstanding", link: "GodelAmericas/TheoremsExtended.lean#L179-L193", file: "TheoremsExtended.lean#L179" },
         { cat: "quant", ref: "Quant 1–4", name: "minQuorum_meetsFraction / minimal / veto_minority_blocks_amendment", summary: "Exact integer ceiling-division soundness, minimality, and blocking-minority impossibility theorem", link: "GodelAmericas/Quantitative.lean#L129-L189", file: "Quantitative.lean#L129" },
-        { cat: "quant", ref: "Quant 5", name: "us_art_v_exact_quorums", summary: "US Art. V: 290/435 House (veto 146), 67/100 Senate (veto 34), 38/50 States (veto 13)", link: "GodelAmericas/Quantitative.lean#L197-L206", file: "Quantitative.lean#L197" },
+        { cat: "quant", ref: "Quant 5", name: "us_art_v_exact_quorums", summary: "US Art. V full-attendance bounds: 290/435 House, 67/100 Senate, 38/50 States (SCOTUS 1920 rule is 2/3 of members present)", link: "GodelAmericas/Quantitative.lean#L197-L216", file: "Quantitative.lean#L197" },
+        { cat: "quant", ref: "Quant 5b", name: "us_art_v_minimum_quorum_present_rule", summary: "SCOTUS National Prohibition Cases (1920) Art. V present-quorum floor: 146/218 House present, 34/51 Senate present", link: "GodelAmericas/Quantitative.lean#L218-L237", file: "Quantitative.lean#L218" },
         { cat: "quant", ref: "Quant 6", name: "mexico_art_135_exact_quorums", summary: "Mexico Art. 135: 334/500 Deputies, 86/128 Senate, 17/32 States (strictly lower federal ratio than US 38/50)", link: "GodelAmericas/Quantitative.lean#L215-L224", file: "Quantitative.lean#L215" },
         { cat: "quant", ref: "Quant 7", name: "brazil_art_60_exact_quorums", summary: "Brazil Art. 60 §2°: 308/513 Câmara, 49/81 Senado × 2 rounds = 4 supermajority votes", link: "GodelAmericas/Quantitative.lean#L232-L240", file: "Quantitative.lean#L232" },
         { cat: "quant", ref: "Quant 8", name: "chile_art_127_and_hemispheric_ordering", summary: "Chile Art. 127: 89/155 Deputies, 29/50 Senate; strict ordering 4/7 < 3/5 < 2/3", link: "GodelAmericas/Quantitative.lean#L248-L256", file: "Quantitative.lean#L248" },
@@ -2854,7 +2856,7 @@ lake clean && lake build</pre>
         { cat: "hemi35", ref: "Thm 30", name: "nicaragua_has_godel_loophole_and_one_step", summary: "HasGodelLoophole nicaragua ∧ CanReachAutocracyIn 1 nicaragua (Art. 191–195)", link: "GodelAmericas/Theorems35.lean#L85-L89", file: "Theorems35.lean#L85" },
         { cat: "hemi35", ref: "Thm 31", name: "venezuela_constituent_assembly_pathway", summary: "HasGodelLoophole venezuela ∧ CanReachAutocracyIn 1 venezuela ∧ CanReachAutocracy venezuela (Art. 347–349)", link: "GodelAmericas/Theorems35.lean#L96-L105", file: "Theorems35.lean#L96" },
         { cat: "hemi35", ref: "Thm 32", name: "cuba_art229_entrenchment", summary: "Art. 229 socialism cláusula pétrea blocks 1-step & Gödel textually, yet lacks independent judicial review (Art. 108(c))", link: "GodelAmericas/Theorems35.lean#L113-L122", file: "Theorems35.lean#L113" },
-        { cat: "hemi35", ref: "Thm 33", name: "haiti_art284_textual_entrenchment_safe", summary: "¬ CanReachAutocracy haiti ∧ ¬ HasGodelLoophole haiti (Art. 284.4 cláusula pétrea + Art. 190 bis)", link: "GodelAmericas/Theorems35.lean#L129-L132", file: "Theorems35.lean#L129" },
+        { cat: "hemi35", ref: "Thm 33", name: "haiti_art284_textual_entrenchment_safe", summary: "Strictly written-text model (Art. 284.4 + Art. 190 bis; Conseil Constitutionnel never constituted de facto — NOT political stability)", link: "GodelAmericas/Theorems35.lean#L130-L145", file: "Theorems35.lean#L130" },
         { cat: "hemi35", ref: "Thm 34", name: "belize_bowen_basic_structure_safe", summary: "¬ CanReachAutocracy belize ∧ ¬ HasGodelLoophole belize (s. 69 + Bowen v. AG basic structure)", link: "GodelAmericas/Theorems35.lean#L139-L142", file: "Theorems35.lean#L139" },
         { cat: "hemi35", ref: "Thm 35", name: "caribbean_westminster_supermajority_guard", summary: "All 11 Caribbean Westminster states require 2/3 or 3/4 + non-simple judicial removal; 1 safe (Belize), 10 Gödel-open", link: "GodelAmericas/Theorems35.lean#L152-L163", file: "Theorems35.lean#L152" },
         { cat: "hemi35", ref: "Thm 36", name: "guiana_shield_self_amendable", summary: "Guyana (Art. 164) & Suriname (Art. 114) admit Gödel + 1-step capture while protecting judicial tenure", link: "GodelAmericas/Theorems35.lean#L170-L181", file: "Theorems35.lean#L170" },

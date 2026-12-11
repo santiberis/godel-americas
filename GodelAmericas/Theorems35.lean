@@ -129,8 +129,13 @@ theorem cuba_art229_entrenchment :
 
 /--
   Theorem 33: Haiti (Const. 1987/2011 Art. 282–284 explicit cláusula pétrea + Art. 190 bis
-  Conseil Constitutionnel) satisfies unbounded-horizon formal safety on its constitutional text
-  and blocks Gödel's Loophole.
+  Conseil Constitutionnel) satisfies `SafeInvariant` **strictly on the written constitutional text**
+  and blocks Gödel's Loophole in the formal state machine.
+
+  **DE FACTO CAVEAT:** Haiti's 2011/2012 *Conseil Constitutionnel* (Art. 190 bis) was never
+  constituted in practice, and Haiti has lacked a functioning parliament and elected president.
+  This theorem models strictly the *written constitutional text* — NOT real-world political
+  stability or de facto institutional enforcement.
 -/
 theorem haiti_art284_textual_entrenchment_safe :
     ¬ CanReachAutocracy haiti ∧ ¬ HasGodelLoophole haiti := by

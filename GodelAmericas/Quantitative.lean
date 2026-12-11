@@ -67,7 +67,13 @@ def simpleMajorityQuorum (seats : Nat) : Nat :=
 
 /--
   United States (U.S. Const., Art. V):
-  2/3 of the House (435 seats) + 2/3 of the Senate (100 seats) + 38 of 50 States (3/4).
+  Full-attendance seat counts: House (435 seats), Senate (100 seats), and 38 of 50 States (3/4).
+  **Legal caveat (*National Prohibition Cases* (*Rhode Island v. Palmer*), 253 U.S. 350 (1920)):**
+  The U.S. Supreme Court held that Article V's two-thirds requirement means **two-thirds of
+  members present (assuming a quorum)**, NOT two-thirds of the entire membership.
+  Accordingly, `lowerQuorum = 290` and `upperQuorum = 67` represent **full-attendance**
+  upper bounds; see `us_art_v_minimum_quorum_present_rule` for the minimum-quorum floor
+  (`146` of `218` House present; `34` of `51` Senate present).
 -/
 def usSupermajority : SupermajorityRule where
   country := "United States (Art. V)"
@@ -188,9 +194,12 @@ theorem veto_minority_blocks_amendment (yesVotes noVotes seats num den : Nat)
   omega
 
 /--
-  Quantitative Theorem 5 (United States Art. V Exact Supermajority & Veto Arithmetic):
-  - House 2/3 quorum = 290 of 435; veto minority = 146 Representatives
-  - Senate 2/3 quorum = 67 of 100; veto minority = 34 Senators
+  Quantitative Theorem 5 (United States Art. V Full-Attendance Upper Bounds & State Ratification):
+  Under ***National Prohibition Cases* (*Rhode Island v. Palmer*), 253 U.S. 350 (1920)**,
+  Article V requires 2/3 of members **present** (given a quorum), not 2/3 of total seats.
+  This theorem certifies the **full-attendance** thresholds and exact state ratification counts:
+  - Full-attendance House 2/3 = 290 of 435; full-attendance veto minority = 146 Representatives
+  - Full-attendance Senate 2/3 = 67 of 100; full-attendance veto minority = 34 Senators
   - State ratification = 38 of 50 (meets 3/4, whereas 37/50 fails); 13 States block ratification
 -/
 theorem us_art_v_exact_quorums :
@@ -203,6 +212,25 @@ theorem us_art_v_exact_quorums :
     50 - usSupermajority.statesRequired + 1 = 13 := by
   simp [SupermajorityRule.lowerQuorum, SupermajorityRule.upperQuorum,
     vetoMinority, minQuorum, meetsFraction, usSupermajority]
+
+/--
+  Quantitative Theorem 5b (U.S. Art. V Minimum-Quorum Present Rule — *National Prohibition Cases*,
+  253 U.S. 350 (1920)):
+  Under U.S. Const. Art. I § 5 (majority quorum) and *Rhode Island v. Palmer*, 253 U.S. 350 (1920)
+  (2/3 of members present, assuming a quorum):
+  - Minimum House quorum = 218 of 435 → 2/3 of present = 146 votes (145 fails)
+  - Minimum Senate quorum = 51 of 100 → 2/3 of present = 34 votes (33 fails)
+-/
+theorem us_art_v_minimum_quorum_present_rule :
+    simpleMajorityQuorum usSupermajority.chamberSeats = 218 ∧
+    minQuorum 218 2 3 = 146 ∧
+    meetsFraction 146 218 2 3 ∧
+    ¬ meetsFraction 145 218 2 3 ∧
+    simpleMajorityQuorum usSupermajority.upperChamberSeats = 51 ∧
+    minQuorum 51 2 3 = 34 ∧
+    meetsFraction 34 51 2 3 ∧
+    ¬ meetsFraction 33 51 2 3 := by
+  simp [simpleMajorityQuorum, minQuorum, meetsFraction, usSupermajority]
 
 /--
   Quantitative Theorem 6 (Mexico CPEUM Art. 135 Exact Arithmetic & US Federalism Contrast):

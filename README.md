@@ -1,10 +1,12 @@
 # godel-americas (v2.0)
 
-A pure **Lean 4.36.0** formalization of **Kurt Gödel's 1947 Constitutional Loophole**, quantitative legislative supermajority arithmetic, electoral-cycle term-limit temporal logic, and comparative legal pathways to autocracy across **ALL 35 Sovereign States of the Americas** (100% Western Hemisphere / OAS coverage, zero sampling bias).
+A compact, pure **Lean 4.36.0** formal state-machine encoding of **Kurt Gödel's 1947 Constitutional Loophole**, quantitative legislative supermajority arithmetic, and electoral-cycle term-limit transitions over **textual amendment rules** (11 structural parameters per constitution) across all **35 Sovereign States of the Americas**.
+
+> **Scope & Non-Claim:** `godel-americas` is a formal state-machine encoding of **written constitutional text** (11 hand-encoded structural parameters per constitution), **not** an empirical political-science model and **not** a measure of real-world democratic stability or de facto enforcement. See the explicit **Haiti de facto caveat** and **U.S. Article V SCOTUS 1920 present-quorum rule** below.
 
 - **Zero external dependencies** (no Mathlib — pure Lean 4 core)
 - **Zero `sorry`**, **zero `native_decide`**
-- **64 kernel-verified public theorems** across **8 Lean modules** (`lake clean && lake build` in ~3.7 seconds)
+- **65 kernel-verified public theorems** across **8 Lean modules** (`lake clean && lake build` in ~3.7 seconds)
 - **Live Interactive 35-State Explorer, Diff & Flip-One-Bit Lab:** [https://santiberis.github.io/godel-americas/](https://santiberis.github.io/godel-americas/)
 - **Preprint (PDF + LaTeX arXiv/SSRN-ready):** [`paper/godel_americas.pdf`](paper/godel_americas.pdf) · [`paper/godel_americas.tex`](paper/godel_americas.tex)
 
@@ -34,7 +36,7 @@ Evaluated against Michael Bommarito's **L0–L4 legal formalization taxonomy** (
 
 In December 1947, while preparing for his U.S. citizenship exam, logician Kurt Gödel told Oskar Morgenstern and Albert Einstein that he had discovered a "logical-legal contradiction" in the U.S. Constitution: **Article V** governs constitutional amendment, yet Article V does not entrench itself against self-amendment. A coalition can therefore legally amend Article V in Step 1 (lowering the amendment threshold and stripping constraints) and enact an autocracy in Step 2.
 
-`godel-americas` v2.0 formalizes this self-amendment mechanism as an executable and inductive constitutional state machine, extends it with exact integer supermajority arithmetic and an electoral-cycle term-limit temporal state machine, models **all 35 sovereign states of the Americas** with exact real constitutional article citations, and proves **64 public theorems** directly in the Lean 4 kernel.
+`godel-americas` v2.0 encodes this self-amendment mechanism as a compact executable and inductive constitutional state machine (11 structural parameters per constitution), extends it with exact integer supermajority arithmetic and an electoral-cycle term-limit state machine, models the written amendment rules of **all 35 sovereign states of the Americas** with article citations, and proves **65 public theorems** directly in the Lean 4 kernel. It models *de jure* textual structure only—not empirical political reality, court-packing via ordinary statute, or extra-constitutional breakdown.
 
 ## Architecture
 
@@ -47,7 +49,7 @@ In December 1947, while preparing for his U.S. citizenship exam, logician Kurt G
 | [`GodelAmericas/TheoremsExtended.lean`](GodelAmericas/TheoremsExtended.lean) | Individual & comparative theorems for the extended 8 constitutions, El Salvador 2021 / Bolivia 2017 court-capture parallel, and `full_americas_16_country_census`. | 10 |
 | [`GodelAmericas/Hemisphere35.lean`](GodelAmericas/Hemisphere35.lean) | Remaining 19 sovereign states (Guatemala, Honduras, Nicaragua, Venezuela, Cuba, Haiti, Jamaica, Trinidad & Tobago, Barbados, Bahamas, Belize, Guyana, Suriname, Antigua & Barbuda, Dominica, Grenada, Saint Kitts & Nevis, Saint Lucia, Saint Vincent & the Grenadines) completing the 35-country `fullHemisphere35Catalog`. | — |
 | [`GodelAmericas/Theorems35.lean`](GodelAmericas/Theorems35.lean) | Guatemala Art. 281, Honduras 2015–Bolivia 2017–El Salvador 2021 Court-Capture Trilogy, Venezuela Constituent Assembly, Cuba Art. 229 textual-only entrenchment, Belize *Bowen v. AG*, Caribbean Westminster supermajority guard, and master `full_hemisphere_35_census`. | 11 |
-| [`GodelAmericas/Quantitative.lean`](GodelAmericas/Quantitative.lean) | Exact legislative supermajority arithmetic (`minQuorum`, `veto_minority_blocks_amendment`, US/MX/BR/CL exact quorums, Step-1 threshold collapse) + Electoral-Cycle Term-Limit Temporal State Machine (`electoral_safety_theorem`, Mexico Art. 83, Colombia C-141/2010, El Salvador 2021 Sala, Bolivia 2017 TCP). | 18 |
+| [`GodelAmericas/Quantitative.lean`](GodelAmericas/Quantitative.lean) | Exact legislative supermajority arithmetic (`minQuorum`, `veto_minority_blocks_amendment`, US Art. V full-attendance + SCOTUS 1920 minimum-quorum present rule, MX/BR/CL quorums, Step-1 threshold collapse) + Electoral-Cycle Term-Limit State Machine (`electoral_safety_theorem`, Mexico Art. 83, Colombia C-141/2010, El Salvador 2021 Sala, Bolivia 2017 TCP). | 19 |
 | [`docs/index.html`](docs/index.html) | Interactive 35-state explorer (filterable by region & vulnerability class), Side-by-Side Country Diff, and Flip-One-Bit Lab executing exact `Kernel.lean` semantics in-browser. | — |
 | [`paper/godel_americas.pdf`](paper/godel_americas.pdf) | Compiled 6-page v2.0 preprint PDF + [`paper/godel_americas.tex`](paper/godel_americas.tex) LaTeX source covering all 35 sovereign states of the Americas. | — |
 
@@ -56,7 +58,9 @@ In December 1947, while preparing for his U.S. citizenship exam, logician Kurt G
 Proven directly in `full_hemisphere_35_census` (`Theorems35.lean`), yielding an exact, exhaustive partition of **all 35 sovereign states of the Americas (`22 + 9 + 3 + 1 = 35`)**:
 
 - **22 states (62.9%)** admit Gödel's classic 2-step self-amendment loophole
-- **9 states (25.7%)** satisfy the full unbounded-horizon `SafeInvariant` against legal autocracy (**Brazil, Colombia, Canada, Costa Rica, Ecuador, Dominican Republic, Guatemala, Haiti, Belize**)
+- **9 states (25.7%)** satisfy the full unbounded-horizon `SafeInvariant` **on their written constitutional text** (**Brazil, Colombia, Canada, Costa Rica, Ecuador, Dominican Republic, Guatemala, Haiti\*, Belize**)
+
+> **\*Prominent De Facto Caveat — Haiti (`Art. 284` / `haiti_art284_textual_entrenchment_safe`):** Haiti's 2011/2012 *Conseil Constitutionnel* (`Art. 190 bis`) was **never constituted in practice**, and Haiti has lacked a functioning parliament and elected president. `haiti_art284_textual_entrenchment_safe` models strictly the *written constitutional text* — **not** real-world political stability or de facto institutional enforcement. It illustrates the gap between *de jure* textual entrenchment and empirical governance.
 - **3 states (8.6%)** block Gödel's loophole via entrenchment yet fall to the 3-step court-capture bypass (**El Salvador 2021, Bolivia 2017, Honduras 2015** — the Hemispheric Court-Capture Trilogy)
 - **1 state (2.9%)** exhibits explicit textual entrenchment without independent judicial review (**Cuba**, Const. 2019 Art. 229 socialism *cláusula pétrea*, Art. 108(c))
 - **4 states (11.4%)** expose a 1-step unilateral executive emergency decree pathway (**Argentina, Peru, Panama, Ecuador**)
@@ -85,7 +89,7 @@ Proven directly in `full_hemisphere_35_census` (`Theorems35.lean`), yielding an 
 | 19 | **Nicaragua** (Const. 1987 Art. 191–195) | Yes | Yes | No | — | Self-amendable 60% / Constituent Assembly; CSJ 504/2009 |
 | 20 | **Venezuela** (Const. 1999 Art. 340–349) | Yes | Yes | No | — | Unconstrained Art. 347–349 Asamblea Nacional Constituyente |
 | 21 | **Cuba** (Const. 2019 Art. 226–229) | No | No | No | Textual | Explicit Art. 229 socialism *cláusula pétrea*; no indep. court |
-| 22 | **Haiti** (Const. 1987/2011 Art. 282–284) | No | No | **Safe** | — | Art. 284.4 *cláusula pétrea* + Art. 190 bis (on constitutional text) |
+| 22 | **Haiti** (Const. 1987/2011 Art. 282–284) | No | No | **Safe (text only\*)** | — | Art. 284.4 *cláusula pétrea* + Art. 190 bis (*never constituted de facto*; text-only model) |
 | 23 | **Jamaica** (Const. 1962 s. 49) | Yes | Yes | No | — | Westminster 2/3 + referendum + JCPC judicial tenure guard |
 | 24 | **Trinidad & Tobago** (Const. 1976 s. 54) | Yes | Yes | No | — | Westminster 3/4 House + 2/3 Senate + JCPC judicial guard |
 | 25 | **Barbados** (Const. 1966 s. 49) | Yes | Yes | No | — | Westminster 2/3 both Houses + CCJ judicial tenure guard |
@@ -102,7 +106,11 @@ Proven directly in `full_hemisphere_35_census` (`Theorems35.lean`), yielding an 
 
 ## Quantitative & Electoral Highlights (`Quantitative.lean`)
 
-- **Exact Bicameral & Federal Supermajority Quorums:** U.S. Art. V (`290/435` House, `67/100` Senate, `38/50` States; veto minority `34` Senators / `13` States), Mexico Art. 135 (`334/500` Deputies, `86/128` Senate, `17/32` States — strictly lower federal ratio than U.S.), Brazil Art. 60 §2° (`308/513` Câmara, `49/81` Senado × 2 rounds = 4 votes), Chile Art. 127 (`89/155` Deputies, `29/50` Senate; strict fraction ordering `4/7 < 3/5 < 2/3`).
+- **Exact Bicameral & Federal Supermajority Quorums:**
+  - **U.S. Art. V (*National Prohibition Cases* (*Rhode Island v. Palmer*), 253 U.S. 350 (1920)):** SCOTUS held that Article V's 2/3 requirement is **2/3 of members present (given a quorum)**, not 2/3 of total seats. `us_art_v_exact_quorums` proves the **full-attendance** upper bounds (`290/435` House, `67/100` Senate, `38/50` States; veto minority `34` Senators / `13` States), while `us_art_v_minimum_quorum_present_rule` proves the exact **minimum-quorum** floor (`218` House present → `146` votes; `51` Senate present → `34` votes).
+  - **Mexico Art. 135:** `334/500` Deputies, `86/128` Senate (full attendance), `17/32` States — strictly lower federal ratio than U.S.
+  - **Brazil Art. 60 §2°:** `308/513` Câmara, `49/81` Senado × 2 rounds = 4 votes.
+  - **Chile Art. 127:** `89/155` Deputies, `29/50` Senate; strict fraction ordering `4/7 < 3/5 < 2/3`.
 - **Gödel Step-1 Threshold Collapse:** Self-amendment cuts required legislative votes by `72` House / `16` Senate seats in the U.S. and `83` Deputies / `21` Senate seats in Mexico while eliminating federal ratification.
 - **Electoral-Cycle Term-Limit Temporal State Machine:** Formalizes Mexico Art. 83 (*no reelección* vs. Art. 135 self-amendment), Colombia C-141/2010 (unboundedly safe against a 3rd consecutive term), El Salvador 2021 Sala Res. 1-2021 (court reinterpretation of 1-term cap), and Bolivia 2017 TCP SCP 0084/2017 (unbounded `k + 1` consecutive terms via judicial waiver).
 
@@ -119,6 +127,7 @@ Running `lake env lean GodelAmericas/VerifyAxioms.lean` produces the following v
 'GodelAmericas.honduras_2015_court_capture_parallel' depends on axioms: [propext]
 'GodelAmericas.belize_bowen_basic_structure_safe' depends on axioms: [propext]
 'GodelAmericas.veto_minority_blocks_amendment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GodelAmericas.us_art_v_minimum_quorum_present_rule' depends on axioms: [propext, Quot.sound]
 'GodelAmericas.godel_step1_threshold_collapse' depends on axioms: [propext]
 'GodelAmericas.electoral_safety_theorem' depends on axioms: [propext, Quot.sound]
 'GodelAmericas.comparative_term_limit_quad_synthesis' depends on axioms: [propext, Quot.sound]
