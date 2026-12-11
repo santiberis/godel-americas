@@ -195,9 +195,12 @@ def elSalvador : Constitution where
 
 /--
   Canada — Constitution Act, 1982 (Part V s. 38–49 + s. 33 Notwithstanding Clause).
-  - s. 38–49: General 7/50 formula (s. 38), with s. 41(e) explicitly requiring unanimity of
-    Parliament and all 10 provincial legislatures to amend the amending formula itself
-    (`amendmentThreshold = unanimous` for self-amendment, `hasEntrenchmentClause = true`,
+  - General amending formula (`s. 38`): 7/50 formula (Parliament + at least 7 provinces
+    representing ≥ 50% of the population of all provinces).
+  - Self-amendment of Part V (`s. 41(e)`): requires **unanimity** of Parliament and all
+    10 provincial legislatures specifically to amend the amending formula itself
+    (`amendmentThreshold = unanimous` here models the `s. 41(e)` self-amendment rule,
+    distinct from the `s. 38` 7/50 general formula; `hasEntrenchmentClause = true`,
     `entrenchmentIsSelfAmendable = false`).
   - s. 41(d): Supreme Court composition entrenched under unanimity (`judicialRemovalThreshold = unanimous`).
   - Reference re Senate Reform (2014): Substantive Supreme Court review of Part V amendments

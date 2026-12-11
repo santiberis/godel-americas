@@ -1,13 +1,13 @@
 # godel-americas (v2.0)
 
-A compact, pure **Lean 4.36.0** formal state-machine encoding of **Kurt Gödel's 1947 Constitutional Loophole**, quantitative legislative supermajority arithmetic, and electoral-cycle term-limit transitions over **textual amendment rules** (11 structural parameters per constitution) across all **35 Sovereign States of the Americas**.
+A compact, pure **Lean 4.36.0** formal state-machine encoding of **Kurt Gödel's 1947 Constitutional Loophole**, quantitative legislative supermajority arithmetic, and electoral-cycle term-limit transitions over **textual amendment rules** (11 structural parameters per constitution) across all **35 sovereign states of the Americas (33 active OAS members + Nicaragua [withdrew Nov 2023] & Venezuela [contested])**.
 
 > **Scope & Non-Claim:** `godel-americas` is a formal state-machine encoding of **written constitutional text** (11 hand-encoded structural parameters per constitution), **not** an empirical political-science model and **not** a measure of real-world democratic stability or de facto enforcement. See the explicit **Haiti de facto caveat** and **U.S. Article V SCOTUS 1920 present-quorum rule** below.
 
 - **Zero external dependencies** (no Mathlib — pure Lean 4 core)
 - **Zero `sorry`**, **zero `native_decide`**
 - **68 kernel-verified public theorems** across **9 Lean modules** (`lake clean && lake build` in ~4 seconds)
-- **100% 35-State Auditable Clause Provenance (`GodelAmericas/Provenance35.lean`):** Every single one of the 35 OAS sovereign states has a Lean-verified `CountryProvenance` record citing its exact constitution year, amendment clause, entrenchment clause, judicial review authority / landmark case law, executive term-limit rule, and official source portal — proven 1-to-1 aligned with `fullHemisphere35Catalog` (`provenance35_length_eq_35`, `provenance35_all_nonempty`, `provenance35_matches_hemisphere35_names`).
+- **100% 35-State Auditable Clause Provenance (`GodelAmericas/Provenance35.lean`):** Every single one of the 35 sovereign states of the Americas (33 active OAS members + Nicaragua [withdrew Nov 2023] & Venezuela [contested]) has a Lean-verified `CountryProvenance` record citing its exact constitution year, amendment clause, entrenchment clause, judicial review authority / landmark case law, executive term-limit rule, and official source portal — proven 1-to-1 aligned with `fullHemisphere35Catalog` (`provenance35_length_eq_35`, `provenance35_all_nonempty`, `provenance35_matches_hemisphere35_names`).
 - **Live Interactive 35-State Explorer, Diff & Flip-One-Bit Lab:** [https://santiberis.github.io/godel-americas/](https://santiberis.github.io/godel-americas/)
 - **Preprint (PDF + LaTeX arXiv/SSRN-ready):** [`paper/godel_americas.pdf`](paper/godel_americas.pdf) · [`paper/godel_americas.tex`](paper/godel_americas.tex)
 
@@ -50,7 +50,7 @@ In December 1947, while preparing for his U.S. citizenship exam, logician Kurt G
 | [`GodelAmericas/TheoremsExtended.lean`](GodelAmericas/TheoremsExtended.lean) | Individual & comparative theorems for the extended 8 constitutions, El Salvador 2021 / Bolivia 2017 court-capture parallel, and `full_americas_16_country_census`. | 10 |
 | [`GodelAmericas/Hemisphere35.lean`](GodelAmericas/Hemisphere35.lean) | Remaining 19 sovereign states (Guatemala, Honduras, Nicaragua, Venezuela, Cuba, Haiti, Jamaica, Trinidad & Tobago, Barbados, Bahamas, Belize, Guyana, Suriname, Antigua & Barbuda, Dominica, Grenada, Saint Kitts & Nevis, Saint Lucia, Saint Vincent & the Grenadines) completing the 35-country `fullHemisphere35Catalog`. | — |
 | [`GodelAmericas/Theorems35.lean`](GodelAmericas/Theorems35.lean) | Guatemala Art. 281, Honduras 2015–Bolivia 2017–El Salvador 2021 Court-Capture Trilogy, Venezuela Constituent Assembly, Cuba Art. 229 textual-only entrenchment, Belize *Bowen v. AG*, Caribbean Westminster supermajority guard, and master `full_hemisphere_35_census`. | 11 |
-| [`GodelAmericas/Provenance35.lean`](GodelAmericas/Provenance35.lean) | Auditable per-country `CountryProvenance` table for all 35 OAS sovereign states (constitution year, amendment, entrenchment, judicial review / case law, term limits, primary portal URL) with formal 1-to-1 alignment (`provenance35_length_eq_35`, `provenance35_all_nonempty`, `provenance35_matches_hemisphere35_names`). | 3 |
+| `GodelAmericas/Provenance35.lean` | Auditable per-country `CountryProvenance` table for all 35 sovereign states of the Americas (33 active OAS members + Nicaragua [withdrew Nov 2023] & Venezuela [contested]) with formal 1-to-1 alignment (`provenance35_length_eq_35`, `provenance35_all_nonempty`, `provenance35_matches_hemisphere35_names`). | 3 |
 | [`GodelAmericas/Quantitative.lean`](GodelAmericas/Quantitative.lean) | Exact legislative supermajority arithmetic (`minQuorum`, `veto_minority_blocks_amendment`, US Art. V full-attendance + SCOTUS 1920 minimum-quorum present rule, MX/BR/CL quorums, Step-1 threshold collapse) + Electoral-Cycle Term-Limit State Machine (`electoral_safety_theorem`, Mexico Art. 83, Colombia C-141/2010, El Salvador 2021 Sala, Bolivia 2017 TCP). | 19 |
 | [`docs/index.html`](docs/index.html) | Interactive 35-state explorer (filterable by region & vulnerability class), Side-by-Side Country Diff, and Flip-One-Bit Lab executing exact `Kernel.lean` semantics in-browser. | — |
 | [`paper/godel_americas.pdf`](paper/godel_americas.pdf) | Compiled 6-page v2.0 preprint PDF + [`paper/godel_americas.tex`](paper/godel_americas.tex) LaTeX source covering all 35 sovereign states of the Americas. | — |
@@ -77,7 +77,7 @@ Proven directly in `full_hemisphere_35_census` (`Theorems35.lean`), yielding an 
 | 5 | **Chile** (CPR Art. 127–129) | Yes | Yes | No | — | 4/7 quorum (Law 21.481); procedural-only TC review |
 | 6 | **Argentina** (CN Art. 30 + Art. 99 inc. 3) | Yes | Yes | No | Emerg. | Total reform ("en el todo o en cualquiera de sus partes") + DNU |
 | 7 | **El Salvador** (Art. 248 + Art. 152/154 + 2021 Sala) | No | No | No | Court (3) | Textual *cláusula pétrea* bypassed via 2021 Sala capture |
-| 8 | **Canada** (Constitution Act 1982 s. 38–49 + s. 33) | No | No | **Safe** | s. 33 | s. 41(e) unanimity closes Gödel; s. 33 1-step rights override |
+| 8 | **Canada** (Constitution Act 1982 s. 38–49 + s. 33) | No | No | **Safe** | s. 33 | s. 38 general 7/50 formula; s. 41(e) unanimity for Part V closes Gödel; s. 33 override |
 | 9 | **Peru** (Const. 1993 Art. 206 + Art. 137) | Yes | Yes | No | Emerg. | Unentrenched Art. 206 + unilateral Art. 137 emergency decrees |
 | 10 | **Uruguay** (Const. 1967 Art. 331) | Yes | Yes | No | — | Total/partial reform; uniquely withholds presidential pardon |
 | 11 | **Costa Rica** (Const. 1949 Art. 195–196 + Sala IV) | No | No | **Safe** | — | Sala IV enforces substantive limits on derived Art. 195 reforms |
@@ -110,11 +110,11 @@ Proven directly in `full_hemisphere_35_census` (`Theorems35.lean`), yielding an 
 
 - **Exact Bicameral & Federal Supermajority Quorums:**
   - **U.S. Art. V (*National Prohibition Cases* (*Rhode Island v. Palmer*), 253 U.S. 350 (1920)):** SCOTUS held that Article V's 2/3 requirement is **2/3 of members present (given a quorum)**, not 2/3 of total seats. `us_art_v_exact_quorums` proves the **full-attendance** upper bounds (`290/435` House, `67/100` Senate, `38/50` States; veto minority `34` Senators / `13` States), while `us_art_v_minimum_quorum_present_rule` proves the exact **minimum-quorum** floor (`218` House present → `146` votes; `51` Senate present → `34` votes).
-  - **Mexico Art. 135:** `334/500` Deputies, `86/128` Senate (full attendance), `17/32` States — strictly lower federal ratio than U.S.
+  - **Mexico Art. 135:** `334/500` Deputies, `86/128` Senate (full-attendance upper bounds; Art. 135 requires 2/3 of *present* members), `17/32` subnational legislatures (31 States + Ciudad de México since the 2016 Art. 135 reform) — strictly lower federal ratio than U.S.
   - **Brazil Art. 60 §2°:** `308/513` Câmara, `49/81` Senado × 2 rounds = 4 votes.
   - **Chile Art. 127:** `89/155` Deputies, `29/50` Senate; strict fraction ordering `4/7 < 3/5 < 2/3`.
 - **Gödel Step-1 Threshold Collapse:** Self-amendment cuts required legislative votes by `72` House / `16` Senate seats in the U.S. and `83` Deputies / `21` Senate seats in Mexico while eliminating federal ratification.
-- **Electoral-Cycle Term-Limit Temporal State Machine:** Formalizes Mexico Art. 83 (*no reelección* vs. Art. 135 self-amendment), Colombia C-141/2010 (unboundedly safe against a 3rd consecutive term), El Salvador 2021 Sala Res. 1-2021 (court reinterpretation of 1-term cap), and Bolivia 2017 TCP SCP 0084/2017 (unbounded `k + 1` consecutive terms via judicial waiver).
+- **Electoral-Cycle Term-Limit Temporal State Machine:** Formalizes Mexico Art. 83 (*no reelección* vs. Art. 135 self-amendment), Colombia Art. 197 / Acto Legislativo 02 de 2015 + C-141/2010 (`maxConsecutiveTerms = 1`, unboundedly safe against term-limit breach), El Salvador 2021 Sala Res. 1-2021 (court reinterpretation of 1-term cap), and Bolivia 2017 TCP SCP 0084/2017 (unbounded `k + 1` consecutive terms via judicial waiver).
 
 ## Kernel TCB Audit (`#print axioms`)
 

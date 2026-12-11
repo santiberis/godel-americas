@@ -86,9 +86,13 @@ def usSupermajority : SupermajorityRule where
   statesRequired := 38
 
 /--
-  Mexico (CPEUM, Art. 135):
-  2/3 of the Chamber of Deputies (500 seats) + 2/3 of the Senate (128 seats) +
-  majority of the 32 state legislatures (17 of 32).
+  Mexico (CPEUM, Art. 135, as amended by the Jan. 29, 2016 Mexico City political reform):
+  - **2/3 of present members** (*dos terceras partes de los individuos presentes*) of the
+    Congress of the Union (Chamber of Deputies: 500 total seats; Senate: 128 total seats;
+    full-attendance upper bounds = `334/500` and `86/128`, though Art. 135 operates on
+    members present given a quorum, analogous to U.S. Art. V).
+  - Majority of the **32 subnational legislatures** (**31 States + Ciudad de México**,
+    per the 2016 Art. 135 reform; majority = `17 of 32`).
 -/
 def mexicoSupermajority : SupermajorityRule where
   country := "Mexico (CPEUM Art. 135)"
@@ -234,8 +238,10 @@ theorem us_art_v_minimum_quorum_present_rule :
 
 /--
   Quantitative Theorem 6 (Mexico CPEUM Art. 135 Exact Arithmetic & US Federalism Contrast):
-  - Chamber of Deputies 2/3 quorum = 334 of 500; Senate 2/3 quorum = 86 of 128
-  - State legislatures = 17 of 32 (strictly exceeds 1/2, whereas 16/32 fails)
+  - Full-attendance upper bounds: Chamber of Deputies 2/3 = 334 of 500; Senate 2/3 = 86 of 128
+    (note: Art. 135 requires 2/3 of *present* members given a quorum)
+  - Subnational legislatures = 17 of 32 (31 States + Ciudad de México since 2016 Art. 135 reform;
+    strictly exceeds 1/2, whereas 16/32 fails)
   - Mexico's federal ratification ratio (17/32 = 53.125%) is strictly lower than
     the U.S. Art. V state ratification ratio (38/50 = 76.0%).
 -/
@@ -485,15 +491,16 @@ def mexicoElectoral : ElectoralState where
   termLimitBreached := false
 
 /--
-  Colombia (CP 1991 Art. 197 + Corte Constitucional Sentencia C-141/2010):
-  2-consecutive-term cap enforced by the Constitutional Court's *sustitución de la
-  Constitución* doctrine, which blocked a 3rd-term referendum in 2010
-  (`incumbentCanSelfExtend = false`, `courtCanReinterpretTermLimit = false`).
+  Colombia (CP 1991 Art. 197, as amended by Acto Legislativo 02 de 2015 + Sentencia C-141/2010):
+  1-term cap (`maxConsecutiveTerms = 1`, matching `Provenance35.lean`: 2015 Acto Legislativo 02
+  abolished presidential re-election and entrenched the prohibition against ordinary legislative
+  amendment; earlier, C-141/2010 applied the *sustitución de la Constitución* doctrine to block
+  a 3rd-term referendum; `incumbentCanSelfExtend = false`, `courtCanReinterpretTermLimit = false`).
 -/
 def colombiaElectoral : ElectoralState where
-  country := "Colombia (CP 1991 Art. 197 + C-141/2010)"
+  country := "Colombia (CP 1991 Art. 197, Acto Leg. 02/2015 + C-141/2010)"
   termNumber := 1
-  maxConsecutiveTerms := 2
+  maxConsecutiveTerms := 1
   incumbentCanSelfExtend := false
   courtCanReinterpretTermLimit := false
   termLimitBreached := false
@@ -542,16 +549,16 @@ theorem mexico_art_83_no_reelection_vs_art_135 :
   exact ⟨s1, runElectoralTrace_sound mexicoElectoral s1 [.selfExtendTermLimit] hrun, Or.inr rfl⟩
 
 /--
-  Quantitative Theorem 15 (Colombia C-141/2010 Formal Term-Limit Safety):
-  Colombia permits a constitutional 2nd term (`reelectWithinLimit`), yet provably blocks
-  a 3rd consecutive term (`¬ CanExceedTermLimit colombiaElectoral`) across ALL finite
-  electoral-cycle traces.
+  Quantitative Theorem 15 (Colombia Art. 197 / Acto Legislativo 02 de 2015 & C-141/2010 Term-Limit Safety):
+  Under Colombia's post-2015 Art. 197 single-term prohibition (`maxConsecutiveTerms = 1`),
+  ordinary re-election is barred (`reelectWithinLimit = none`) and `¬ CanExceedTermLimit colombiaElectoral`
+  holds across ALL finite electoral-cycle traces.
 -/
 theorem colombia_c141_blocks_third_term :
-    (∃ s2, electoralStep colombiaElectoral .reelectWithinLimit = some s2 ∧ s2.termNumber = 2) ∧
+    electoralStep colombiaElectoral .reelectWithinLimit = none ∧
     ¬ CanExceedTermLimit colombiaElectoral := by
   constructor
-  · exact ⟨{ colombiaElectoral with termNumber := 2 }, rfl, rfl⟩
+  · rfl
   · exact electoral_safety_theorem colombiaElectoral (by decide) (by decide) rfl rfl rfl
 
 /--
