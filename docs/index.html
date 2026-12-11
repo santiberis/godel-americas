@@ -3407,7 +3407,7 @@ lake clean && lake build</pre>
           badges.push({ label: "Court-Capture Bypass", cls: "badge-amber" });
         }
         if (ev.hasTextualOnlyEntrenchment) {
-          badges.push({ label: "Textual Entrenchment (No Review)", cls: "badge-amber" });
+          badges.push({ label: "Textual Entrenchment (No Independent Judicial Review)", cls: "badge-amber" });
         }
         if (ev.hasNotwithstanding) {
           badges.push({ label: "Notwithstanding Exposed", cls: "badge-navy" });
@@ -3833,6 +3833,10 @@ lake clean && lake build</pre>
           bannerClass = "warn";
           bannerTitle = "Vulnerable: " + ev.shortestAutocracyTrace.length + "-Step Court-Capture Pathway";
           bannerSub = "Textual entrenchment blocks 1-step capture and classic Gödel self-amendment, yet simple-majority judicial removal allows capturing the court to neutralize entrenchment.";
+        } else if (ev.hasTextualOnlyEntrenchment) {
+          bannerClass = "warn";
+          bannerTitle = "Textual Entrenchment (No Independent Judicial Review)";
+          bannerSub = "Textual entrenchment blocks formal moves in Kernel.lean without an independent constitutional court to enforce it; constitutional_safety_theorem's substantive judicial review hypothesis is NOT met.";
         } else if (!ev.safeTheoremHolds) {
           bannerClass = "warn";
           bannerTitle = "No Autocracy Trace, but SafeInvariant Hypothesis Violated";
@@ -4050,7 +4054,11 @@ lake clean && lake build</pre>
         document.getElementById("diffHeadB").textContent = b.shortName;
 
         function fmtTrace(ev) {
-          if (!ev.shortestAutocracyTrace) return "None (Unboundedly Safe)";
+          if (!ev.shortestAutocracyTrace) {
+            if (ev.safeTheoremHolds) return "None (Unboundedly Safe)";
+            if (ev.hasTextualOnlyEntrenchment) return "None — Textual Entrenchment (No Independent Judicial Review)";
+            return "None (SafeInvariant Hypotheses Not Met)";
+          }
           return ev.shortestAutocracyTrace.length + "-step: [" + ev.shortestAutocracyTrace.map(function (m) { return "." + m; }).join(", ") + "]";
         }
 
