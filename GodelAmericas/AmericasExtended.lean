@@ -184,22 +184,24 @@ def paraguay : Constitution where
   hasNotwithstandingOverride := false
 
 /--
-  Dominican Republic — Constitución de la República Dominicana (2015).
+  Dominican Republic — Constitución de la República Dominicana (2015, rev. Oct. 2024).
   - Art. 268 (explicit cláusula pétrea): "Ninguna modificación a la Constitución podrá versar
     sobre la forma de gobierno que deberá ser siempre civil, republicano, democrático y
-    representativo." (`hasEntrenchmentClause = true`, `entrenchmentIsSelfAmendable = false`).
+    representativo." The Oct. 2024 constitutional reform extended Art. 268's cláusula pétrea
+    to explicitly entrench presidential term-limit / election rules under Art. 124
+    (`hasEntrenchmentClause = true`, `entrenchmentIsSelfAmendable = false`).
   - Art. 270–272: Asamblea Nacional Revisora requires 2/3 majority (`twoThirds`) plus
     mandatory approving referendum (Art. 272) for rights, nationality, or reform procedures.
   - Art. 185: Tribunal Constitucional enforces constitutional supremacy and Art. 268 limits
     (`hasAmendmentJudicialReview = true`).
   - Art. 262–266: Estados de Excepción require prior Congressional authorization
     (`emergencyRequiresLegislativeApproval = true`).
-  - Art. 124 & Art. 268: Entrenched presidential two-term limit (`hasTermLimitEntrenchment = true`).
+  - Art. 124 & Art. 268 (rev. 2024): Entrenched presidential two-term limit (`hasTermLimitEntrenchment = true`).
   - Art. 80 num. 1 & Art. 83 num. 1: Juicio político requires 2/3 of the Senate (`twoThirds`).
   - Art. 128 num. 1 lit. j: Limited presidential indulto (`limited`).
 -/
 def dominicanRepublic : Constitution where
-  country := "Dominican Republic (Const. 2015, Art. 268–272 Cláusula Pétrea)"
+  country := "Dominican Republic (Const. 2015, rev. 2024, Art. 268–272 Cláusula Pétrea)"
   amendmentThreshold := .twoThirds
   hasEntrenchmentClause := true
   entrenchmentIsSelfAmendable := false
@@ -219,8 +221,9 @@ def dominicanRepublic : Constitution where
     are entrenched against ordinary legislative reform, requiring an original Constituent
     Assembly (`hasEntrenchmentClause = true`, `entrenchmentIsSelfAmendable = false`,
     `hasAmendmentJudicialReview = true`).
-  - Art. 168: Presidential two-term limit entrenched against ordinary amendment
-    (`hasTermLimitEntrenchment = true`).
+  - Art. 168: Presidential two-term limit is amendable via Art. 411.II partial reform
+    (2/3 of the Assembly + referendum, as tested in the 2016 referendum), so it is not
+    textually entrenched (`hasTermLimitEntrenchment = false`).
   - Art. 159 num. 11 & Law 044 (2010/2014) + TCP Sentencia Constitucional Plurinacional
     0084/2017: Simple majority in the Chamber of Deputies suffices to formally accuse and
     suspend high court magistrates (`judicialRemovalThreshold = simpleMajority`), enabling
@@ -237,7 +240,7 @@ def bolivia : Constitution where
   entrenchmentIsSelfAmendable := false
   hasExecutiveEmergencyDecree := true
   emergencyRequiresLegislativeApproval := true
-  hasTermLimitEntrenchment := true
+  hasTermLimitEntrenchment := false
   judicialRemovalThreshold := .simpleMajority
   presidentialPardonScope := .limited
   hasAmendmentJudicialReview := true

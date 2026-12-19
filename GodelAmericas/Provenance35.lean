@@ -166,12 +166,12 @@ def provenance35 : List CountryProvenance :=
       termLimitClause := "Art. 229: single five-year term, no re-election under any circumstance (changeable only via Art. 289 Reforma)"
       sourceUrl := "https://www.constituteproject.org/constitution/Paraguay_2011" },
 
-    { country := "Dominican Republic (Const. 2015, Art. 268–272 Cláusula Pétrea)"
-      constitutionYear := "2015"
+    { country := "Dominican Republic (Const. 2015, rev. 2024, Art. 268–272 Cláusula Pétrea)"
+      constitutionYear := "2015 (rev. Oct. 2024)"
       amendmentClause := "Art. 270–272 (2/3 of Asamblea Nacional Revisora + mandatory approving referendum under Art. 272 for rights, nationality, or reform procedures)"
-      entrenchmentClause := "Art. 268 (explicit cláusula pétrea: form of government must always be civil, republican, democratic, and representative)"
+      entrenchmentClause := "Art. 268 (explicit cláusula pétrea: form of government must always be civil, republican, democratic, and representative; 2024 reform added Art. 124 term-limit rules)"
       judicialReviewClause := "Art. 185 (Tribunal Constitucional enforces constitutional supremacy and Art. 268 limits)"
-      termLimitClause := "Art. 124 & Art. 268: two consecutive four-year terms, never eligible again (entrenched)"
+      termLimitClause := "Art. 124 & Art. 268 (rev. Oct. 2024): two consecutive four-year terms, never eligible again (entrenched by 2024 reform)"
       sourceUrl := "https://www.constituteproject.org/constitution/Dominican_Republic_2015" },
 
     { country := "Bolivia (Const. 2009, Art. 411 + Art. 168 + 2017 TCP)"

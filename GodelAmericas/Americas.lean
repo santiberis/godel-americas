@@ -127,8 +127,8 @@ def colombia : Constitution where
   - Art. 127–129 (as amended by Law 21.481 of 2022): 4/7 quorum in both Chambers (`fourSevenths`).
     No substantive cláusulas pétreas; Chapter XV itself is self-amendable.
   - Art. 39–45: Estados de Excepción Constitucional require Congressional approval.
-  - Art. 53 num. 1: Senate majority removes Supreme Court judges for notable abandonment of duties
-    (`simpleMajority`).
+  - Art. 53 num. 1: Senate absolute majority ("la mayoría de los senadores en ejercicio")
+    removes Supreme Court judges for notable abandonment of duties (`absoluteMajority`).
   - Art. 93 num. 3: Tribunal Constitucional reviews only procedural, not substantive, defects
     in constitutional amendments (`hasAmendmentJudicialReview = false`).
 -/
@@ -140,7 +140,7 @@ def chile : Constitution where
   hasExecutiveEmergencyDecree := true
   emergencyRequiresLegislativeApproval := true
   hasTermLimitEntrenchment := false
-  judicialRemovalThreshold := .simpleMajority
+  judicialRemovalThreshold := .absoluteMajority
   presidentialPardonScope := .limited
   hasAmendmentJudicialReview := false
   hasNotwithstandingOverride := false
